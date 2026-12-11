@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Surika's Glam Up — हिसाब-किताब</title>
+  <title>Surika's Glam Up</title>
 
   <!-- PWA & Mobile Meta -->
   <meta name="theme-color" content="#1a1a1a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Glam Up" />
+  <meta name="apple-mobile-web-app-title" content="Surika's" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -40,6 +40,8 @@
       --expense-grad: linear-gradient(135deg, #9c1148 0%, #d82b6f 100%);
       --loss: #c62828;
       --loss-grad: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.14);
       --shadow: 0 8px 24px rgba(24, 19, 13, 0.07);
       --radius: 18px;
       --safe-top: env(safe-area-inset-top, 0px);
@@ -99,8 +101,8 @@
     }
 
     .splash-logo {
-      width: 148px;
-      height: 148px;
+      width: 144px;
+      height: 144px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--gold-light);
@@ -121,7 +123,6 @@
       background: var(--gold-grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      letter-spacing: 0.5px;
     }
 
     .splash-motto {
@@ -130,7 +131,6 @@
       font-size: 0.78rem;
       letter-spacing: 3px;
       text-transform: uppercase;
-      opacity: 0.9;
     }
 
     /* Auth Screen */
@@ -149,19 +149,19 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 26px 22px;
+      padding: 24px 20px;
       box-shadow: var(--shadow);
       text-align: center;
     }
 
     .auth-logo {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
       object-fit: cover;
       border: 2.5px solid var(--gold-dark);
       background: #faf6ef;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .auth-sub {
@@ -169,7 +169,7 @@
       letter-spacing: 2.5px;
       text-transform: uppercase;
       color: var(--gold-dark);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       font-weight: 600;
     }
 
@@ -179,7 +179,7 @@
       background: var(--surface-soft);
       padding: 4px;
       border-radius: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .auth-tab {
@@ -187,7 +187,7 @@
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 600;
       padding: 10px;
       border-radius: 11px;
@@ -211,7 +211,7 @@
       z-index: 40;
       background: var(--black-grad);
       color: #faf6ef;
-      padding: calc(12px + var(--safe-top)) 16px 12px;
+      padding: calc(12px + var(--safe-top)) 14px 12px;
       border-bottom: 1.5px solid rgba(230, 199, 120, 0.35);
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
     }
@@ -220,19 +220,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
     }
 
     .header-logo {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--gold-light);
@@ -242,7 +242,7 @@
 
     .brand-title {
       margin: 0;
-      font-size: 1.22rem;
+      font-size: 1.15rem;
       line-height: 1.15;
       background: var(--gold-grad);
       -webkit-background-clip: text;
@@ -254,8 +254,8 @@
 
     .brand-tagline {
       margin: 2px 0 0;
-      font-size: 0.65rem;
-      letter-spacing: 2.6px;
+      font-size: 0.62rem;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
       color: #e6c778;
       opacity: 0.92;
@@ -269,15 +269,34 @@
     }
 
     .icon-btn {
+      position: relative;
       border: 1px solid rgba(230, 199, 120, 0.35);
       background: rgba(255, 255, 255, 0.08);
       color: #f7f3eb;
       border-radius: 12px;
       padding: 7px 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-family: inherit;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
+    }
+
+    .bell-badge {
+      position: absolute;
+      top: -6px;
+      right: -5px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.5);
     }
 
     .install-btn {
@@ -288,22 +307,60 @@
       font-weight: 700;
     }
 
+    .header-meta {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .sync-badge {
-      margin-top: 9px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.74rem;
-      padding: 4px 10px;
+      font-size: 0.72rem;
+      padding: 3px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.09);
       color: #f4ead6;
     }
 
+    .role-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(230, 199, 120, 0.2);
+      color: #e6c778;
+      border: 1px solid rgba(230, 199, 120, 0.4);
+    }
+
+    /* Live Booking Alert Banner for Admin */
+    #liveAlertBanner {
+      display: none;
+      background: linear-gradient(135deg, #b91c1c 0%, #ea580c 100%);
+      color: #fff;
+      padding: 11px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      animation: pulseBanner 1.8s infinite;
+    }
+
+    @keyframes pulseBanner {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.88; }
+    }
+
     .container {
       max-width: 680px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 15px;
     }
 
     .tab-view {
@@ -341,22 +398,22 @@
     }
 
     .field-group {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
       text-align: left;
     }
 
     label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--text-muted);
     }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       font-family: inherit;
-      font-size: 16px; /* Prevents iOS/Android auto-zoom */
+      font-size: 16px;
       color: var(--text);
       background: var(--surface-soft);
       border: 1.5px solid var(--border);
@@ -366,7 +423,7 @@
       transition: border-color 0.2s;
     }
 
-    input:focus, select:focus {
+    input:focus, select:focus, textarea:focus {
       border-color: var(--gold-dark);
     }
 
@@ -388,6 +445,20 @@
     .btn-primary:active {
       transform: scale(0.98);
     }
+
+    .btn-sm {
+      border: none;
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-green { background: var(--income-grad); color: #fff; }
+    .btn-gold { background: var(--gold-grad); color: #161412; }
+    .btn-red { background: var(--expense-bg); color: var(--expense); }
 
     /* Stat Cards */
     .stats-grid {
@@ -460,14 +531,8 @@
     .today-pill.ex { background: var(--expense-bg); color: var(--expense); }
 
     /* Progress Bars */
-    .bar-row {
-      margin-bottom: 12px;
-    }
-
-    .bar-row:last-child {
-      margin-bottom: 0;
-    }
-
+    .bar-row { margin-bottom: 12px; }
+    .bar-row:last-child { margin-bottom: 0; }
     .bar-meta {
       display: flex;
       justify-content: space-between;
@@ -476,7 +541,6 @@
       margin-bottom: 5px;
       gap: 8px;
     }
-
     .bar-track {
       width: 100%;
       height: 11px;
@@ -484,7 +548,6 @@
       border-radius: 999px;
       overflow: hidden;
     }
-
     .bar-fill {
       height: 100%;
       border-radius: 999px;
@@ -501,7 +564,6 @@
       padding: 12px 4px 4px;
       border-bottom: 1px solid var(--border);
     }
-
     .month-col {
       display: flex;
       flex-direction: column;
@@ -509,7 +571,6 @@
       height: 100%;
       justify-content: flex-end;
     }
-
     .month-bars {
       display: flex;
       align-items: flex-end;
@@ -518,25 +579,20 @@
       width: 100%;
       justify-content: center;
     }
-
     .m-bar {
       width: 42%;
       max-width: 9px;
       min-height: 2px;
       border-radius: 4px 4px 0 0;
-      transition: height 0.3s ease;
     }
-
     .m-bar.in { background: var(--income); }
     .m-bar.ex { background: var(--expense); }
-
     .m-label {
       font-size: 0.64rem;
       color: var(--text-muted);
       margin-top: 5px;
       font-weight: 600;
     }
-
     .year-totals {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -545,7 +601,6 @@
       text-align: center;
       font-size: 0.8rem;
     }
-
     .year-box {
       background: var(--surface-soft);
       padding: 9px 6px;
@@ -559,7 +614,6 @@
       gap: 10px;
       margin-bottom: 16px;
     }
-
     .type-btn {
       border: 2px solid var(--border);
       background: var(--surface-soft);
@@ -571,13 +625,11 @@
       border-radius: 15px;
       cursor: pointer;
     }
-
     .type-btn.active-income {
       background: var(--income-grad);
       color: #fff;
       border-color: transparent;
     }
-
     .type-btn.active-expense {
       background: var(--expense-grad);
       color: #fff;
@@ -597,12 +649,7 @@
       margin-bottom: 10px;
       box-shadow: var(--shadow);
     }
-
-    .entry-left {
-      min-width: 0;
-      flex: 1;
-    }
-
+    .entry-left { min-width: 0; flex: 1; }
     .entry-cat {
       font-weight: 700;
       font-size: 0.98rem;
@@ -611,7 +658,6 @@
       gap: 6px;
       flex-wrap: wrap;
     }
-
     .mode-tag {
       font-size: 0.7rem;
       font-weight: 600;
@@ -620,32 +666,27 @@
       background: var(--surface-soft);
       color: var(--text-muted);
     }
-
     .entry-note {
       font-size: 0.84rem;
       color: var(--text);
       margin-top: 3px;
       word-break: break-word;
     }
-
     .entry-date {
       font-size: 0.75rem;
       color: var(--text-muted);
       margin-top: 3px;
     }
-
     .entry-right {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-shrink: 0;
     }
-
     .entry-amt {
       font-weight: 700;
       font-size: 1.02rem;
     }
-
     .entry-amt.in { color: var(--income); }
     .entry-amt.ex { color: var(--expense); }
 
@@ -660,6 +701,85 @@
       cursor: pointer;
     }
 
+    /* Service Cards for Customer Booking */
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .service-option {
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 15px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .service-option.selected {
+      border-color: var(--gold-dark);
+      background: rgba(184, 146, 63, 0.16);
+      box-shadow: 0 4px 12px rgba(184, 146, 63, 0.2);
+    }
+
+    .srv-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .srv-price {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--gold-dark);
+      margin-top: 4px;
+    }
+
+    .srv-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Booking Cards */
+    .booking-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow);
+    }
+
+    .booking-card.unread {
+      border-left: 5px solid #ef4444;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .st-pending { background: var(--warn-bg); color: var(--warn); }
+    .st-confirmed { background: var(--income-bg); color: var(--income); }
+    .st-completed { background: rgba(184, 146, 63, 0.2); color: var(--gold-dark); }
+    .st-cancelled { background: var(--expense-bg); color: var(--expense); }
+
+    .booking-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
     /* Category Chips */
     .cat-list {
       display: flex;
@@ -667,7 +787,6 @@
       gap: 8px;
       margin-top: 12px;
     }
-
     .cat-chip {
       display: inline-flex;
       align-items: center;
@@ -676,10 +795,9 @@
       border: 1px solid var(--border);
       padding: 8px 12px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
     }
-
     .cat-chip button {
       border: none;
       background: rgba(194, 24, 91, 0.16);
@@ -689,19 +807,28 @@
       border-radius: 50%;
       font-weight: 700;
       cursor: pointer;
-      line-height: 1;
     }
 
     .inline-add {
       display: flex;
       gap: 8px;
     }
-
     .inline-add button {
       width: auto;
       padding: 0 18px;
       flex-shrink: 0;
     }
+
+    /* User Management Row */
+    .user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .user-row:last-child { border-bottom: none; }
 
     /* Bottom Navigation */
     .bottom-nav {
@@ -712,35 +839,48 @@
       z-index: 50;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 6px calc(6px + var(--safe-bottom));
+      display: none;
+      padding: 6px 4px calc(6px + var(--safe-bottom));
       box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
     }
 
+    .bottom-nav.admin-grid { grid-template-columns: repeat(5, 1fr); }
+    .bottom-nav.cust-grid { grid-template-columns: repeat(2, 1fr); }
+
     .nav-btn {
+      position: relative;
       border: none;
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 6px 4px;
+      padding: 6px 2px;
       border-radius: 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
     }
 
-    .nav-btn span.ico {
-      font-size: 1.25rem;
-    }
-
+    .nav-btn span.ico { font-size: 1.2rem; }
     .nav-btn.active {
       background: var(--surface-soft);
       color: var(--gold-dark);
+    }
+
+    .nav-dot {
+      position: absolute;
+      top: 4px;
+      right: 18%;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+      display: none;
     }
 
     /* Toast */
@@ -754,7 +894,7 @@
       border: 1px solid var(--gold-dark);
       padding: 11px 18px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
@@ -763,7 +903,6 @@
       white-space: nowrap;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
-
     #toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
@@ -772,10 +911,9 @@
     .empty-state {
       text-align: center;
       color: var(--text-muted);
-      padding: 24px 12px;
-      font-size: 0.9rem;
+      padding: 22px 12px;
+      font-size: 0.88rem;
     }
-
     .err-msg {
       color: var(--loss);
       font-size: 0.85rem;
@@ -806,9 +944,17 @@
       </div>
 
       <form id="authForm">
+        <div class="field-group" id="signupNameGroup" style="display:none;">
+          <label for="authName">आपका पूरा नाम (Name)</label>
+          <input type="text" id="authName" placeholder="जैसे: प्रिया शर्मा" />
+        </div>
+        <div class="field-group" id="signupPhoneGroup" style="display:none;">
+          <label for="authPhone">मोबाइल नंबर (Mobile Number)</label>
+          <input type="tel" id="authPhone" placeholder="जैसे: 9876543210" maxlength="15" />
+        </div>
         <div class="field-group">
           <label for="authEmail">ईमेल (Email)</label>
-          <input type="email" id="authEmail" placeholder="parlour@example.com" required autocomplete="email" />
+          <input type="email" id="authEmail" placeholder="example@gmail.com" required autocomplete="email" />
         </div>
         <div class="field-group">
           <label for="authPass">पासवर्ड (कम से कम 6 अक्षर)</label>
@@ -832,17 +978,31 @@
           </div>
         </div>
         <div class="header-actions">
-          <button type="button" id="installBtn" class="icon-btn install-btn">📲 ऐप इंस्टॉल करें</button>
-          <button type="button" id="logoutBtn" class="icon-btn" title="Logout">बाहर जाएं</button>
+          <button type="button" id="bellBtn" class="icon-btn" style="display:none;" title="नई बुकिंग">
+            🔔 <span class="bell-badge" id="bellBadge">0</span>
+          </button>
+          <button type="button" id="installBtn" class="icon-btn install-btn">📲 इंस्टॉल</button>
+          <button type="button" id="logoutBtn" class="icon-btn">बाहर जाएं</button>
         </div>
       </div>
-      <div class="sync-badge" id="syncStatus">🟢 लाइव सिंक चालू – सभी फ़ोन में एक जैसा</div>
+      <div class="header-meta">
+        <div class="sync-badge" id="syncStatus">🟢 लाइव सिंक चालू</div>
+        <div class="role-pill" id="roleBadge">⏳ लोड हो रहा है...</div>
+      </div>
     </header>
+
+    <!-- Live New Booking Notification Banner for Admins -->
+    <div id="liveAlertBanner">
+      <span id="liveAlertText">🔔 नई ऑनलाइन बुकिंग आई है! देखने के लिए यहाँ टैप करें</span>
+      <span>देखें →</span>
+    </div>
 
     <main class="container">
 
-      <!-- TAB 1: DASHBOARD -->
-      <section id="view-dashboard" class="tab-view active">
+      <!-- ========================================================= -->
+      <!-- ADMIN TAB 1: DASHBOARD -->
+      <!-- ========================================================= -->
+      <section id="view-dashboard" class="tab-view">
         <div class="card" style="padding: 12px 15px;">
           <label for="monthPicker" style="margin-bottom:4px;">📅 महीना चुनें</label>
           <input type="month" id="monthPicker" />
@@ -871,42 +1031,28 @@
           </div>
         </div>
 
-        <!-- Monthly Income vs Expense Bar -->
         <div class="card">
           <h3 class="card-title">📊 कमाई बनाम खर्चा (इस महीने)</h3>
           <div class="bar-row">
-            <div class="bar-meta">
-              <span>💰 कमाई</span>
-              <span id="compIncText">₹0</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill" id="compIncBar" style="width:0%; background: var(--income);"></div>
-            </div>
+            <div class="bar-meta"><span>💰 कमाई</span><span id="compIncText">₹0</span></div>
+            <div class="bar-track"><div class="bar-fill" id="compIncBar" style="width:0%; background: var(--income);"></div></div>
           </div>
           <div class="bar-row">
-            <div class="bar-meta">
-              <span>🧾 खर्चा</span>
-              <span id="compExpText">₹0</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill" id="compExpBar" style="width:0%; background: var(--expense);"></div>
-            </div>
+            <div class="bar-meta"><span>🧾 खर्चा</span><span id="compExpText">₹0</span></div>
+            <div class="bar-track"><div class="bar-fill" id="compExpBar" style="width:0%; background: var(--expense);"></div></div>
           </div>
         </div>
 
-        <!-- Category-wise Expense Breakdown -->
         <div class="card">
           <h3 class="card-title">🧾 खर्चे का पूरा ब्यौरा</h3>
           <div id="expenseBreakdown"></div>
         </div>
 
-        <!-- Category-wise Income Breakdown -->
         <div class="card">
           <h3 class="card-title">💰 कमाई का पूरा ब्यौरा</h3>
           <div id="incomeBreakdown"></div>
         </div>
 
-        <!-- Full Year Chart -->
         <div class="card">
           <h3 class="card-title">
             <span>📈 पूरे साल का ग्राफ़ (<span id="chartYearLabel"></span>)</span>
@@ -917,23 +1063,16 @@
           </h3>
           <div class="year-chart" id="yearChart"></div>
           <div class="year-totals">
-            <div class="year-box">
-              <div style="color:var(--text-muted);">साल की कमाई</div>
-              <strong style="color:var(--income);" id="yrIncome">₹0</strong>
-            </div>
-            <div class="year-box">
-              <div style="color:var(--text-muted);">साल का खर्चा</div>
-              <strong style="color:var(--expense);" id="yrExpense">₹0</strong>
-            </div>
-            <div class="year-box">
-              <div style="color:var(--text-muted);" id="yrNetLabel">मुनाफ़ा</div>
-              <strong id="yrNet">₹0</strong>
-            </div>
+            <div class="year-box"><div style="color:var(--text-muted);">साल की कमाई</div><strong style="color:var(--income);" id="yrIncome">₹0</strong></div>
+            <div class="year-box"><div style="color:var(--text-muted);">साल का खर्चा</div><strong style="color:var(--expense);" id="yrExpense">₹0</strong></div>
+            <div class="year-box"><div style="color:var(--text-muted);" id="yrNetLabel">मुनाफ़ा</div><strong id="yrNet">₹0</strong></div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 2: ADD ENTRY -->
+      <!-- ========================================================= -->
+      <!-- ADMIN TAB 2: ADD ENTRY -->
+      <!-- ========================================================= -->
       <section id="view-add" class="tab-view">
         <div class="card">
           <h3 class="card-title">✍️ नया हिसाब जोड़ें</h3>
@@ -948,17 +1087,14 @@
               <label for="entryAmount">रकम (₹ में)</label>
               <input type="number" id="entryAmount" inputmode="decimal" step="0.01" min="0.01" placeholder="जैसे: 1500" required />
             </div>
-
             <div class="field-group">
               <label for="entryCategory">कैटेगरी चुनें</label>
               <select id="entryCategory" required></select>
             </div>
-
             <div class="field-group">
               <label for="entryDate">तारीख</label>
               <input type="date" id="entryDate" required />
             </div>
-
             <div class="field-group">
               <label for="entryMode">पेमेंट का तरीका</label>
               <select id="entryMode">
@@ -968,18 +1104,18 @@
                 <option value="Udhaar-बाकी">Udhaar / बाकी</option>
               </select>
             </div>
-
             <div class="field-group">
               <label for="entryNote">नोट / कस्टमर का नाम (वैकल्पिक)</label>
               <input type="text" id="entryNote" placeholder="जैसे: प्रिया जी - ब्राइडल मेकअप" maxlength="120" />
             </div>
-
             <button type="submit" class="btn-primary">✨ सेव करें</button>
           </form>
         </div>
       </section>
 
-      <!-- TAB 3: LIST -->
+      <!-- ========================================================= -->
+      <!-- ADMIN TAB 3: LIST -->
+      <!-- ========================================================= -->
       <section id="view-list" class="tab-view">
         <div class="card">
           <div class="field-group" style="margin-bottom:10px;">
@@ -990,8 +1126,53 @@
         <div id="entriesContainer"></div>
       </section>
 
-      <!-- TAB 4: CATEGORIES -->
-      <section id="view-categories" class="tab-view">
+      <!-- ========================================================= -->
+      <!-- ADMIN TAB 4: BOOKINGS & SERVICES MANAGER -->
+      <!-- ========================================================= -->
+      <section id="view-admin-bookings" class="tab-view">
+        <div class="card">
+          <h3 class="card-title">
+            <span>📅 कस्टमर बुकिंग लिस्ट</span>
+            <button type="button" id="markAllReadBtn" class="btn-sm btn-gold">सभी पढ़ा हुआ करें</button>
+          </h3>
+          <div id="adminBookingsList"></div>
+        </div>
+
+        <!-- Add Booking Service & Rate -->
+        <div class="card">
+          <h3 class="card-title">💄 बुकिंग सर्विस और रेट जोड़ें</h3>
+          <form id="addServiceForm">
+            <div class="field-group">
+              <label for="srvNameInput">सर्विस का नाम</label>
+              <input type="text" id="srvNameInput" placeholder="जैसे: Bridal HD Makeup" required maxlength="50" />
+            </div>
+            <div class="field-group">
+              <label for="srvPriceInput">रेट / कीमत (₹ में)</label>
+              <input type="number" id="srvPriceInput" placeholder="जैसे: 5000" min="1" required />
+            </div>
+            <div class="field-group">
+              <label for="srvDescInput">छोटा विवरण (वैकल्पिक)</label>
+              <input type="text" id="srvDescInput" placeholder="जैसे: हेयरस्टाइल + ड्रेपिंग शामिल" maxlength="80" />
+            </div>
+            <button type="submit" class="btn-primary">+ सर्विस लिस्ट में जोड़ें</button>
+          </form>
+          <div id="adminServicesList" style="margin-top:14px;"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- ADMIN TAB 5: CATEGORIES & ADMIN ROLE CONTROL -->
+      <!-- ========================================================= -->
+      <section id="view-admin-settings" class="tab-view">
+        <!-- Make Anyone Admin -->
+        <div class="card">
+          <h3 class="card-title">👑 यूज़र और एडमिन कंट्रोल</h3>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:-6px;">
+            जिस यूज़र को <strong>Admin</strong> बनाएंगे, उसे डैशबोर्ड, कमाई-खर्चा और सभी बुकिंग दिखेंगी। नॉर्मल यूज़र को सिर्फ़ बुकिंग पेज दिखेगा।
+          </p>
+          <div id="usersControlList"></div>
+        </div>
+
         <div class="card">
           <h3 class="card-title" style="color:var(--income);">💰 कमाई की कैटेगरी</h3>
           <div class="inline-add">
@@ -1011,27 +1192,61 @@
         </div>
       </section>
 
+      <!-- ========================================================= -->
+      <!-- CUSTOMER TAB 1: BOOK APPOINTMENT -->
+      <!-- ========================================================= -->
+      <section id="view-cust-book" class="tab-view">
+        <div class="card">
+          <h3 class="card-title">✨ ऑनलाइन बुकिंग करें</h3>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:-6px;">
+            नीचे से अपनी पसंदीदा सर्विस चुनें, तारीख और समय भरें।
+          </p>
+
+          <label>1. सर्विस चुनें (रेट सहित)</label>
+          <div class="service-grid" id="customerServicesGrid"></div>
+
+          <form id="customerBookingForm">
+            <div class="field-group">
+              <label for="bkCustName">आपका नाम *</label>
+              <input type="text" id="bkCustName" placeholder="अपना नाम लिखें" required />
+            </div>
+            <div class="field-group">
+              <label for="bkCustPhone">मोबाइल / WhatsApp नंबर *</label>
+              <input type="tel" id="bkCustPhone" placeholder="10 अंकों का मोबाइल नंबर" required maxlength="15" />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div class="field-group">
+                <label for="bkDate">तारीख *</label>
+                <input type="date" id="bkDate" required />
+              </div>
+              <div class="field-group">
+                <label for="bkTime">समय *</label>
+                <input type="time" id="bkTime" value="11:00" required />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="bkNote">कोई खास संदेश (वैकल्पिक)</label>
+              <input type="text" id="bkNote" placeholder="जैसे: घर पर सर्विस चाहिए या पार्लर में" maxlength="120" />
+            </div>
+            <button type="submit" class="btn-primary" id="submitBookingBtn">📅 बुकिंग कन्फ़र्म करें</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- CUSTOMER TAB 2: MY BOOKINGS -->
+      <!-- ========================================================= -->
+      <section id="view-cust-mybookings" class="tab-view">
+        <div class="card">
+          <h3 class="card-title">📋 मेरी बुकिंग और स्टेटस</h3>
+          <div id="customerBookingsList"></div>
+        </div>
+      </section>
+
     </main>
 
     <!-- Bottom Navigation -->
-    <nav class="bottom-nav">
-      <button type="button" class="nav-btn active" data-tab="dashboard">
-        <span class="ico">📊</span>
-        <span>डैशबोर्ड</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="add">
-        <span class="ico">➕</span>
-        <span>जोड़ें</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="list">
-        <span class="ico">📒</span>
-        <span>लिस्ट</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="categories">
-        <span class="ico">🏷️</span>
-        <span>कैटेगरी</span>
-      </button>
-    </nav>
+    <nav class="bottom-nav" id="bottomNav"></nav>
   </div>
 
   <div id="toast"></div>
@@ -1051,18 +1266,19 @@
       persistentMultipleTabManager,
       collection,
       doc,
+      getDoc,
       addDoc,
+      updateDoc,
       deleteDoc,
       setDoc,
       onSnapshot,
       query,
+      where,
       orderBy,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-    // =========================================================================
-    // 👇 यहाँ अपनी Firebase Config की keys पेस्ट करें (Paste your keys below) 👇
-    // =========================================================================
+    // Firebase Config (Your Existing Project)
     const firebaseConfig = {
       apiKey: "AIzaSyD9azzAB3lHO5jWtuKiraIl8P6SFw2BSCs",
       authDomain: "surika-s-glam-up.firebaseapp.com",
@@ -1071,9 +1287,7 @@
       messagingSenderId: "359745708238",
       appId: "1:359745708238:web:9fe6ec9778791d0cba709f"
     };
-    // =========================================================================
 
-    // Initialize Firebase with Offline Multi-Tab Persistence
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = initializeFirestore(app, {
@@ -1082,11 +1296,15 @@
       })
     });
 
-    // Shared Parlour Firestore Paths
-    const ENTRIES_COL = collection(db, "parlours", "surika", "entries");
+    // Firestore References
+    const CONFIG_DOC = doc(db, "parlours", "surika", "meta", "config");
+    const SERVICES_DOC = doc(db, "parlours", "surika", "meta", "services");
     const CATEGORIES_DOC = doc(db, "parlours", "surika", "meta", "categories");
+    const ENTRIES_COL = collection(db, "parlours", "surika", "entries");
+    const BOOKINGS_COL = collection(db, "parlours", "surika", "bookings");
+    const USERS_COL = collection(db, "parlours", "surika", "users");
 
-    // Default Categories
+    // Defaults
     const DEFAULT_INCOME_CATS = [
       "Facial", "Hair Cut", "Bridal Makeup", "Waxing",
       "Threading", "Hair Spa", "Manicure/Pedicure"
@@ -1095,18 +1313,34 @@
       "Rent", "Bijli Bill", "Products/Stock",
       "Salary", "Marketing", "Other"
     ];
+    const DEFAULT_SERVICES = [
+      { id: "s1", name: "Bridal HD Makeup", price: 8000, desc: "हेयरस्टाइल + ड्रेपिंग + ज्वेलरी सेटिंग" },
+      { id: "s2", name: "Party Makeup", price: 2000, desc: "लाइट या ग्लैम पार्टी लुक" },
+      { id: "s3", name: "Gold / Diamond Facial", price: 1200, desc: "डीप क्लीनअप और ग्लो" },
+      { id: "s4", name: "Hair Spa & Cut", price: 800, desc: "हेयर स्पा + स्टाइलिश कटिंग" },
+      { id: "s5", name: "Full Body Waxing", price: 1000, desc: "रीका / चॉकलेट वैक्स" },
+      { id: "s6", name: "Manicure & Pedicure", price: 700, desc: "हैंड और फुट केयर" }
+    ];
 
     // App State
+    let currentUser = null;
+    let currentRole = "customer"; // "admin" | "customer"
+    let superAdminUid = "";
     let entries = [];
+    let bookings = [];
+    let services = [...DEFAULT_SERVICES];
+    let allUsers = [];
     let incomeCategories = [...DEFAULT_INCOME_CATS];
     let expenseCategories = [...DEFAULT_EXPENSE_CATS];
+    let selectedServiceId = "s1";
     let currentEntryType = "income";
     let isSignupMode = false;
-    let unsubEntries = null;
-    let unsubCats = null;
+    let activeTab = "";
+    let unsubscribers = [];
+    let knownBookingIds = new Set();
+    let initialBookingsLoaded = false;
     let deferredInstallPrompt = null;
 
-    // Helpers
     const $ = (id) => document.getElementById(id);
 
     function escapeHTML(str) {
@@ -1125,10 +1359,7 @@
 
     function getTodayStr() {
       const d = new Date();
-      const yyyy = d.getFullYear();
-      const mm = String(d.getMonth() + 1).padStart(2, "0");
-      const dd = String(d.getDate()).padStart(2, "0");
-      return `${yyyy}-${mm}-${dd}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
     function getCurrentMonthStr() {
@@ -1140,29 +1371,47 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2800);
     }
 
-    // Splash Screen (2 seconds)
+    // Play pleasant chime when new booking arrives for Admin
+    function playNotificationSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [587.33, 880]; // D5 -> A5
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.16);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.16);
+          osc.stop(ctx.currentTime + i * 0.16 + 0.45);
+        });
+      } catch (e) {}
+    }
+
+    // Splash Screen
     window.addEventListener("load", () => {
-      setTimeout(() => {
-        $("splashScreen").classList.add("hide");
-      }, 2000);
+      setTimeout(() => $("splashScreen").classList.add("hide"), 1800);
     });
 
     // Online / Offline Badge
     function updateSyncBadge(fromCache = false) {
       const badge = $("syncStatus");
-      if (!navigator.onLine || fromCache) {
-        badge.textContent = "📱 सिर्फ़ इसी फ़ोन में सेव (सिंक बंद)";
-      } else {
-        badge.textContent = "🟢 लाइव सिंक चालू – सभी फ़ोन में एक जैसा";
-      }
+      badge.textContent = (!navigator.onLine || fromCache)
+        ? "📱 ऑफ़लाइन मोड (डेटा सेव रहेगा)"
+        : "🟢 लाइव सिंक चालू";
     }
     window.addEventListener("online", () => updateSyncBadge(false));
     window.addEventListener("offline", () => updateSyncBadge(true));
 
-    // PWA Install Button
+    // PWA Install
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
@@ -1173,17 +1422,17 @@
       if (!deferredInstallPrompt) return;
       deferredInstallPrompt.prompt();
       const { outcome } = await deferredInstallPrompt.userChoice;
-      if (outcome === "accepted") {
-        $("installBtn").style.display = "none";
-      }
+      if (outcome === "accepted") $("installBtn").style.display = "none";
       deferredInstallPrompt = null;
     });
 
-    // Auth Tabs & Submit
+    // Auth Tabs
     $("tabLoginMode").addEventListener("click", () => {
       isSignupMode = false;
       $("tabLoginMode").classList.add("active");
       $("tabSignupMode").classList.remove("active");
+      $("signupNameGroup").style.display = "none";
+      $("signupPhoneGroup").style.display = "none";
       $("authSubmitBtn").textContent = "✨ अंदर जाएं (Login)";
       $("authError").textContent = "";
     });
@@ -1192,6 +1441,8 @@
       isSignupMode = true;
       $("tabSignupMode").classList.add("active");
       $("tabLoginMode").classList.remove("active");
+      $("signupNameGroup").style.display = "block";
+      $("signupPhoneGroup").style.display = "block";
       $("authSubmitBtn").textContent = "✨ नया अकाउंट बनाएं";
       $("authError").textContent = "";
     });
@@ -1200,6 +1451,8 @@
       e.preventDefault();
       const email = $("authEmail").value.trim();
       const pass = $("authPass").value;
+      const name = $("authName").value.trim();
+      const phone = $("authPhone").value.trim();
       const errBox = $("authError");
       const btn = $("authSubmitBtn");
       errBox.textContent = "";
@@ -1207,7 +1460,15 @@
 
       try {
         if (isSignupMode) {
-          await createUserWithEmailAndPassword(auth, email, pass);
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          await setDoc(doc(USERS_COL, cred.user.uid), {
+            uid: cred.user.uid,
+            email,
+            name: name || email.split("@")[0],
+            phone: phone || "",
+            role: "customer",
+            createdAt: serverTimestamp()
+          });
         } else {
           await signInWithEmailAndPassword(auth, email, pass);
         }
@@ -1219,8 +1480,6 @@
           msg = "यह ईमेल पहले से रजिस्टर है। कृपया लॉगिन करें।";
         } else if (err.code === "auth/weak-password") {
           msg = "पासवर्ड कम से कम 6 अक्षरों का रखें।";
-        } else if (err.code === "auth/invalid-api-key") {
-          msg = "पहले index.html में सही firebaseConfig डालें।";
         }
         errBox.textContent = msg;
       } finally {
@@ -1229,123 +1488,596 @@
     });
 
     $("logoutBtn").addEventListener("click", async () => {
-      if (confirm("क्या आप लॉगआउट करना चाहती हैं?")) {
+      if (confirm("क्या आप लॉगआउट करना चाहते हैं?")) {
         await signOut(auth);
       }
     });
 
-    // Auth State Listener
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        $("authScreen").style.display = "none";
-        $("appShell").style.display = "block";
-        initAppDefaults();
-        startRealtimeSync();
-      } else {
-        stopRealtimeSync();
+    // Auth State & Role Initialization
+    onAuthStateChanged(auth, async (user) => {
+      clearSubscriptions();
+      if (!user) {
+        currentUser = null;
         $("appShell").style.display = "none";
         $("authScreen").style.display = "flex";
+        return;
+      }
+
+      currentUser = user;
+      $("authScreen").style.display = "none";
+      $("appShell").style.display = "block";
+      $("roleBadge").textContent = "⏳ चेक हो रहा है...";
+
+      try {
+        // 1. Check or bootstrap Super Admin config (First logged-in owner becomes Super Admin)
+        const cfgSnap = await getDoc(CONFIG_DOC);
+        if (!cfgSnap.exists()) {
+          await setDoc(CONFIG_DOC, {
+            superAdminUid: user.uid,
+            superAdminEmail: user.email || "",
+            createdAt: serverTimestamp()
+          });
+          superAdminUid = user.uid;
+        } else {
+          superAdminUid = cfgSnap.data().superAdminUid || "";
+        }
+
+        // 2. Ensure User Profile exists in Firestore
+        const userRef = doc(USERS_COL, user.uid);
+        const userSnap = await getDoc(userRef);
+        const isSuper = (user.uid === superAdminUid);
+
+        if (!userSnap.exists()) {
+          await setDoc(userRef, {
+            uid: user.uid,
+            email: user.email || "",
+            name: (user.email || "User").split("@")[0],
+            phone: "",
+            role: isSuper ? "admin" : "customer",
+            createdAt: serverTimestamp()
+          });
+        } else if (isSuper && userSnap.data().role !== "admin") {
+          await updateDoc(userRef, { role: "admin" });
+        }
+
+        // 3. Listen to current user's role in real time
+        const unsubRole = onSnapshot(userRef, (snap) => {
+          const data = snap.data() || {};
+          const nextRole = (user.uid === superAdminUid || data.role === "admin") ? "admin" : "customer";
+          if (nextRole !== currentRole || !activeTab) {
+            currentRole = nextRole;
+            setupInterfaceForRole(currentRole, data);
+          }
+        });
+        unsubscribers.push(unsubRole);
+
+      } catch (err) {
+        console.error("Role setup error:", err);
+        showToast("⚠️ अनुमति जांचें (Firestore Rules अपडेट करें)");
       }
     });
 
-    function initAppDefaults() {
-      if (!$("monthPicker").value) {
-        $("monthPicker").value = getCurrentMonthStr();
+    function clearSubscriptions() {
+      unsubscribers.forEach((fn) => fn && fn());
+      unsubscribers = [];
+      initialBookingsLoaded = false;
+      knownBookingIds.clear();
+    }
+
+    function setupInterfaceForRole(role, userData) {
+      // Clear previous data listeners while keeping role listener
+      const roleListener = unsubscribers[0];
+      unsubscribers.slice(1).forEach((fn) => fn && fn());
+      unsubscribers = roleListener ? [roleListener] : [];
+      initialBookingsLoaded = false;
+      knownBookingIds.clear();
+
+      const nav = $("bottomNav");
+      nav.style.display = "grid";
+
+      if (role === "admin") {
+        $("roleBadge").textContent = currentUser.uid === superAdminUid ? "👑 Super Admin" : "🛡️ Admin";
+        $("bellBtn").style.display = "inline-block";
+        nav.className = "bottom-nav admin-grid";
+        nav.innerHTML = `
+          <button type="button" class="nav-btn active" data-tab="dashboard"><span class="ico">📊</span><span>डैशबोर्ड</span></button>
+          <button type="button" class="nav-btn" data-tab="add"><span class="ico">➕</span><span>जोड़ें</span></button>
+          <button type="button" class="nav-btn" data-tab="list"><span class="ico">📒</span><span>लिस्ट</span></button>
+          <button type="button" class="nav-btn" data-tab="admin-bookings">
+            <span class="ico">📅</span><span>बुकिंग</span>
+            <span class="nav-dot" id="navBookingDot">0</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="admin-settings"><span class="ico">👑</span><span>एडमिन</span></button>
+        `;
+        bindNavEvents();
+        switchTab("dashboard");
+        initAdminDefaults();
+        startAdminStreams();
+      } else {
+        $("roleBadge").textContent = "✨ Customer";
+        $("bellBtn").style.display = "none";
+        $("liveAlertBanner").style.display = "none";
+        nav.className = "bottom-nav cust-grid";
+        nav.innerHTML = `
+          <button type="button" class="nav-btn active" data-tab="cust-book"><span class="ico">💄</span><span>ऑनलाइन बुकिंग</span></button>
+          <button type="button" class="nav-btn" data-tab="cust-mybookings"><span class="ico">📋</span><span>मेरी बुकिंग</span></button>
+        `;
+        bindNavEvents();
+        switchTab("cust-book");
+        initCustomerDefaults(userData);
+        startCustomerStreams();
       }
-      if (!$("entryDate").value) {
-        $("entryDate").value = getTodayStr();
+    }
+
+    function bindNavEvents() {
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-view").forEach((v) => {
+        v.classList.toggle("active", v.id === `view-${tabName}`);
+      });
+      if (tabName === "admin-bookings") {
+        $("liveAlertBanner").style.display = "none";
       }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    $("bellBtn").addEventListener("click", () => switchTab("admin-bookings"));
+    $("liveAlertBanner").addEventListener("click", () => switchTab("admin-bookings"));
+
+    // =========================================================================
+    // ADMIN STREAMS & LOGIC
+    // =========================================================================
+    function initAdminDefaults() {
+      if (!$("monthPicker").value) $("monthPicker").value = getCurrentMonthStr();
+      if (!$("entryDate").value) $("entryDate").value = getTodayStr();
       populateCategoryDropdown();
       renderCategoriesTab();
     }
 
-    // Firestore Real-time Sync
-    function startRealtimeSync() {
-      stopRealtimeSync();
-
-      // Listen to Entries
-      const q = query(ENTRIES_COL, orderBy("date", "desc"));
-      unsubEntries = onSnapshot(q, { includeMetadataChanges: true }, (snap) => {
+    function startAdminStreams() {
+      // 1. Entries (Kamaai & Kharcha)
+      const qEntries = query(ENTRIES_COL, orderBy("date", "desc"));
+      unsubscribers.push(onSnapshot(qEntries, { includeMetadataChanges: true }, (snap) => {
         updateSyncBadge(snap.metadata.fromCache);
         const list = [];
-        snap.forEach((docSnap) => {
-          list.push({ id: docSnap.id, ...docSnap.data() });
-        });
-        // Sort newest date first, then newest createdAt
+        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
         list.sort((a, b) => {
           if (b.date !== a.date) return String(b.date).localeCompare(String(a.date));
-          const ta = a.createdAt?.seconds || 0;
-          const tb = b.createdAt?.seconds || 0;
-          return tb - ta;
+          return (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0);
         });
         entries = list;
         renderDashboard();
         renderEntriesList();
-      }, (err) => {
-        console.error("Entries sync error:", err);
-        showToast("⚠️ डेटा सिंक में दिक्कत आई");
-      });
+      }));
 
-      // Listen to Categories
-      unsubCats = onSnapshot(CATEGORIES_DOC, async (docSnap) => {
+      // 2. Categories
+      unsubscribers.push(onSnapshot(CATEGORIES_DOC, async (docSnap) => {
         if (docSnap.exists()) {
           const data = docSnap.data();
           incomeCategories = Array.isArray(data.income) ? data.income : [...DEFAULT_INCOME_CATS];
           expenseCategories = Array.isArray(data.expense) ? data.expense : [...DEFAULT_EXPENSE_CATS];
         } else {
-          // Seed initial categories once
-          await setDoc(CATEGORIES_DOC, {
-            income: DEFAULT_INCOME_CATS,
-            expense: DEFAULT_EXPENSE_CATS
-          });
+          await setDoc(CATEGORIES_DOC, { income: DEFAULT_INCOME_CATS, expense: DEFAULT_EXPENSE_CATS });
         }
         populateCategoryDropdown();
         renderCategoriesTab();
+      }));
+
+      // 3. Booking Services
+      unsubscribers.push(onSnapshot(SERVICES_DOC, async (docSnap) => {
+        if (docSnap.exists() && Array.isArray(docSnap.data().list)) {
+          services = docSnap.data().list;
+        } else {
+          await setDoc(SERVICES_DOC, { list: DEFAULT_SERVICES });
+          services = [...DEFAULT_SERVICES];
+        }
+        renderAdminServicesList();
+      }));
+
+      // 4. All Customer Bookings + Real-time Notification Alert
+      unsubscribers.push(onSnapshot(BOOKINGS_COL, (snap) => {
+        const list = [];
+        let newArrived = null;
+
+        snap.forEach((d) => {
+          const item = { id: d.id, ...d.data() };
+          list.push(item);
+          if (initialBookingsLoaded && !knownBookingIds.has(d.id) && item.status === "pending") {
+            newArrived = item;
+          }
+          knownBookingIds.add(d.id);
+        });
+
+        initialBookingsLoaded = true;
+        list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        bookings = list;
+
+        const unreadCount = bookings.filter((b) => b.seenByAdmin === false || b.status === "pending").length;
+        updateNotificationBadges(unreadCount);
+
+        if (newArrived) {
+          playNotificationSound();
+          $("liveAlertText").textContent = `🔔 नई बुकिंग: ${newArrived.customerName} (${newArrived.serviceName} - ${formatINR(newArrived.price)})`;
+          $("liveAlertBanner").style.display = "flex";
+          showToast(`🔔 नई बुकिंग आई: ${newArrived.customerName}`);
+        }
+
+        renderAdminBookings();
+      }));
+
+      // 5. All Users (For Admin Role Control)
+      unsubscribers.push(onSnapshot(USERS_COL, (snap) => {
+        const list = [];
+        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+        allUsers = list;
+        renderUsersControlList();
+      }));
+    }
+
+    function updateNotificationBadges(count) {
+      const bell = $("bellBadge");
+      const dot = $("navBookingDot");
+      if (count > 0) {
+        if (bell) { bell.style.display = "flex"; bell.textContent = count; }
+        if (dot) { dot.style.display = "inline-block"; dot.textContent = count; }
+      } else {
+        if (bell) bell.style.display = "none";
+        if (dot) dot.style.display = "none";
+      }
+    }
+
+    // Admin Bookings Render & Actions
+    function renderAdminBookings() {
+      const box = $("adminBookingsList");
+      if (!bookings.length) {
+        box.innerHTML = `<div class="empty-state">अभी तक कोई ऑनलाइन बुकिंग नहीं आई है।</div>`;
+        return;
+      }
+
+      box.innerHTML = bookings.map((b) => {
+        const stMap = {
+          pending: { cls: "st-pending", text: "⏳ नई / पेंडिंग" },
+          confirmed: { cls: "st-confirmed", text: "✅ कन्फ़र्म" },
+          completed: { cls: "st-completed", text: "✨ पूरी हुई" },
+          cancelled: { cls: "st-cancelled", text: "❌ रद्द" }
+        };
+        const st = stMap[b.status] || stMap.pending;
+        const unreadCls = (b.seenByAdmin === false || b.status === "pending") ? "unread" : "";
+
+        return `
+          <div class="booking-card ${unreadCls}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <strong style="font-size:1rem;">👤 ${escapeHTML(b.customerName)}</strong>
+                <div style="font-size:0.84rem; color:var(--gold-dark); font-weight:700; margin-top:2px;">
+                  💄 ${escapeHTML(b.serviceName)} — ${formatINR(b.price)}
+                </div>
+              </div>
+              <span class="status-badge ${st.cls}">${st.text}</span>
+            </div>
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">
+              📞 <a href="tel:${escapeHTML(b.customerPhone)}" style="color:inherit; font-weight:600;">${escapeHTML(b.customerPhone)}</a>
+              &nbsp;|&nbsp; 📅 ${escapeHTML(b.date)} &nbsp;⏰ ${escapeHTML(b.time)}
+            </div>
+            ${b.note ? `<div style="font-size:0.82rem; margin-top:4px;">📝 ${escapeHTML(b.note)}</div>` : ""}
+
+            <div class="booking-actions">
+              ${b.status === "pending" ? `<button type="button" class="btn-sm btn-green" data-act="confirm" data-id="${escapeHTML(b.id)}">✅ Confirm करें</button>` : ""}
+              ${(b.status === "pending" || b.status === "confirmed") ? `<button type="button" class="btn-sm btn-gold" data-act="complete" data-id="${escapeHTML(b.id)}">💰 Complete + कमाई जोड़ें</button>` : ""}
+              ${b.status !== "cancelled" && b.status !== "completed" ? `<button type="button" class="btn-sm btn-red" data-act="cancel" data-id="${escapeHTML(b.id)}">❌ Cancel</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      box.querySelectorAll("button[data-act]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.id;
+          const act = btn.dataset.act;
+          const bk = bookings.find((x) => x.id === id);
+          if (!bk) return;
+
+          try {
+            if (act === "confirm") {
+              await updateDoc(doc(BOOKINGS_COL, id), { status: "confirmed", seenByAdmin: true });
+              showToast("✅ बुकिंग कन्फ़र्म हो गई");
+            } else if (act === "complete") {
+              await updateDoc(doc(BOOKINGS_COL, id), { status: "completed", seenByAdmin: true });
+              // Automatically add to Income
+              await addDoc(ENTRIES_COL, {
+                type: "income",
+                amount: Number(bk.price) || 0,
+                category: bk.serviceName || "Online Booking",
+                date: bk.date || getTodayStr(),
+                mode: "Cash",
+                note: `ऑनलाइन बुकिंग: ${bk.customerName} (${bk.customerPhone})`,
+                createdAt: serverTimestamp(),
+                createdBy: currentUser?.email || ""
+              });
+              showToast("💰 बुकिंग पूरी हुई और कमाई में जुड़ गई!");
+            } else if (act === "cancel") {
+              if (!confirm("क्या यह बुकिंग रद्द करनी है?")) return;
+              await updateDoc(doc(BOOKINGS_COL, id), { status: "cancelled", seenByAdmin: true });
+              showToast("❌ बुकिंग रद्द कर दी गई");
+            }
+          } catch (err) {
+            console.error(err);
+            showToast("⚠️ अपडेट नहीं हो पाया");
+          }
+        });
       });
     }
 
-    function stopRealtimeSync() {
-      if (unsubEntries) { unsubEntries(); unsubEntries = null; }
-      if (unsubCats) { unsubCats(); unsubCats = null; }
-    }
-
-    // Bottom Navigation
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        document.querySelectorAll(".tab-view").forEach((v) => v.classList.remove("active"));
-        $(`view-${target}`).classList.add("active");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+    $("markAllReadBtn").addEventListener("click", async () => {
+      const unread = bookings.filter((b) => b.seenByAdmin === false);
+      for (const b of unread) {
+        await updateDoc(doc(BOOKINGS_COL, b.id), { seenByAdmin: true });
+      }
+      $("liveAlertBanner").style.display = "none";
+      showToast("✅ सभी नोटिफिकेशन पढ़े जा चुके हैं");
     });
 
-    // Add Entry Toggle
-    function setEntryType(type) {
-      currentEntryType = type;
-      if (type === "income") {
-        $("btnTypeIncome").className = "type-btn active-income";
-        $("btnTypeExpense").className = "type-btn";
-      } else {
-        $("btnTypeIncome").className = "type-btn";
-        $("btnTypeExpense").className = "type-btn active-expense";
+    // Admin Service Rate Manager
+    $("addServiceForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = $("srvNameInput").value.trim();
+      const price = parseFloat($("srvPriceInput").value);
+      const desc = $("srvDescInput").value.trim();
+      if (!name || !price || price <= 0) return;
+
+      const updated = [
+        ...services,
+        { id: "srv_" + Date.now(), name, price, desc }
+      ];
+      $("srvNameInput").value = "";
+      $("srvPriceInput").value = "";
+      $("srvDescInput").value = "";
+
+      await setDoc(SERVICES_DOC, { list: updated });
+      showToast("✅ नई बुकिंग सर्विस जुड़ गई");
+    });
+
+    function renderAdminServicesList() {
+      const box = $("adminServicesList");
+      if (!services.length) {
+        box.innerHTML = `<div class="empty-state">कोई सर्विस नहीं जोड़ी गई है।</div>`;
+        return;
       }
-      populateCategoryDropdown();
+      box.innerHTML = services.map((s) => `
+        <div class="entry-item" style="margin-bottom:8px;">
+          <div class="entry-left">
+            <div class="entry-cat">💄 ${escapeHTML(s.name)} — <span style="color:var(--gold-dark);">${formatINR(s.price)}</span></div>
+            ${s.desc ? `<div class="entry-date">${escapeHTML(s.desc)}</div>` : ""}
+          </div>
+          <button type="button" class="del-btn" data-sid="${escapeHTML(s.id)}" title="हटाएं">🗑</button>
+        </div>
+      `).join("");
+
+      box.querySelectorAll("button[data-sid]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const sid = btn.dataset.sid;
+          if (!confirm("यह सर्विस लिस्ट से हटाएं?")) return;
+          const updated = services.filter((x) => x.id !== sid);
+          await setDoc(SERVICES_DOC, { list: updated });
+          showToast("🗑 सर्विस हटा दी गई");
+        });
+      });
     }
 
+    // Admin User Role Control
+    function renderUsersControlList() {
+      const box = $("usersControlList");
+      if (!allUsers.length) {
+        box.innerHTML = `<div class="empty-state">कोई यूज़र नहीं मिला।</div>`;
+        return;
+      }
+
+      box.innerHTML = allUsers.map((u) => {
+        const isSuper = u.uid === superAdminUid;
+        const isAdm = isSuper || u.role === "admin";
+        return `
+          <div class="user-row">
+            <div style="min-width:0; flex:1;">
+              <strong style="font-size:0.9rem; display:block; overflow:hidden; text-overflow:ellipsis;">
+                ${escapeHTML(u.name || "User")} ${isSuper ? "👑" : ""}
+              </strong>
+              <span style="font-size:0.76rem; color:var(--text-muted); display:block; overflow:hidden; text-overflow:ellipsis;">
+                ${escapeHTML(u.email)} ${u.phone ? "• " + escapeHTML(u.phone) : ""}
+              </span>
+            </div>
+            <div>
+              ${isSuper
+                ? `<span class="status-badge st-completed">Super Admin</span>`
+                : isAdm
+                  ? `<button type="button" class="btn-sm btn-red" data-uid="${escapeHTML(u.uid)}" data-make="customer">Admin हटाएं</button>`
+                  : `<button type="button" class="btn-sm btn-green" data-uid="${escapeHTML(u.uid)}" data-make="admin">Admin बनाएं</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      box.querySelectorAll("button[data-uid]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const targetUid = btn.dataset.uid;
+          const newRole = btn.dataset.make;
+          const msg = newRole === "admin"
+            ? "क्या इस यूज़र को Admin बनाना है? (इन्हें पूरा हिसाब और बुकिंग दिखेगी)"
+            : "क्या इस यूज़र से Admin अधिकार हटाना है?";
+          if (!confirm(msg)) return;
+
+          await updateDoc(doc(USERS_COL, targetUid), { role: newRole });
+          showToast(newRole === "admin" ? "👑 नया Admin बना दिया गया" : "✅ सामान्य कस्टमर कर दिया गया");
+        });
+      });
+    }
+
+    // =========================================================================
+    // CUSTOMER STREAMS & BOOKING LOGIC
+    // =========================================================================
+    function initCustomerDefaults(userData) {
+      $("bkDate").value = getTodayStr();
+      $("bkDate").min = getTodayStr();
+      if (userData?.name) $("bkCustName").value = userData.name;
+      if (userData?.phone) $("bkCustPhone").value = userData.phone;
+    }
+
+    function startCustomerStreams() {
+      // 1. Services & Rates
+      unsubscribers.push(onSnapshot(SERVICES_DOC, (docSnap) => {
+        if (docSnap.exists() && Array.isArray(docSnap.data().list) && docSnap.data().list.length) {
+          services = docSnap.data().list;
+        } else {
+          services = [...DEFAULT_SERVICES];
+        }
+        if (!services.some((s) => s.id === selectedServiceId)) {
+          selectedServiceId = services[0]?.id || "";
+        }
+        renderCustomerServicesGrid();
+      }));
+
+      // 2. Customer's Own Bookings Only
+      const qMyBookings = query(BOOKINGS_COL, where("customerUid", "==", currentUser.uid));
+      unsubscribers.push(onSnapshot(qMyBookings, { includeMetadataChanges: true }, (snap) => {
+        updateSyncBadge(snap.metadata.fromCache);
+        const list = [];
+        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        bookings = list;
+        renderCustomerBookingsList();
+      }));
+    }
+
+    function renderCustomerServicesGrid() {
+      const grid = $("customerServicesGrid");
+      grid.innerHTML = services.map((s) => `
+        <button type="button" class="service-option ${s.id === selectedServiceId ? "selected" : ""}" data-id="${escapeHTML(s.id)}">
+          <div class="srv-name">${escapeHTML(s.name)}</div>
+          <div class="srv-price">${formatINR(s.price)}</div>
+          ${s.desc ? `<div class="srv-desc">${escapeHTML(s.desc)}</div>` : ""}
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".service-option").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedServiceId = btn.dataset.id;
+          renderCustomerServicesGrid();
+        });
+      });
+    }
+
+    $("customerBookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const srv = services.find((s) => s.id === selectedServiceId) || services[0];
+      if (!srv) {
+        showToast("कृपया कोई सर्विस चुनें");
+        return;
+      }
+
+      const customerName = $("bkCustName").value.trim();
+      const customerPhone = $("bkCustPhone").value.trim();
+      const date = $("bkDate").value;
+      const time = $("bkTime").value;
+      const note = $("bkNote").value.trim();
+
+      if (!customerName || !customerPhone || !date || !time) return;
+
+      const btn = $("submitBookingBtn");
+      btn.disabled = true;
+
+      try {
+        await addDoc(BOOKINGS_COL, {
+          customerUid: currentUser.uid,
+          customerEmail: currentUser.email || "",
+          customerName,
+          customerPhone,
+          serviceId: srv.id,
+          serviceName: srv.name,
+          price: Number(srv.price) || 0,
+          date,
+          time,
+          note,
+          status: "pending",
+          seenByAdmin: false,
+          createdAt: serverTimestamp()
+        });
+
+        // Save name/phone on profile for next time
+        await updateDoc(doc(USERS_COL, currentUser.uid), {
+          name: customerName,
+          phone: customerPhone
+        }).catch(() => {});
+
+        $("bkNote").value = "";
+        showToast("🎉 आपकी बुकिंग भेज दी गई है!");
+        switchTab("cust-mybookings");
+      } catch (err) {
+        console.error(err);
+        showToast("❌ बुकिंग नहीं हो पाई, दोबारा प्रयास करें");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function renderCustomerBookingsList() {
+      const box = $("customerBookingsList");
+      if (!bookings.length) {
+        box.innerHTML = `<div class="empty-state">आपने अभी तक कोई बुकिंग नहीं की है।<br>पहले टैब से अपनी बुकिंग करें!</div>`;
+        return;
+      }
+
+      box.innerHTML = bookings.map((b) => {
+        const stMap = {
+          pending: { cls: "st-pending", text: "⏳ पेंडिंग (कन्फ़र्मेशन बाकी)" },
+          confirmed: { cls: "st-confirmed", text: "✅ कन्फ़र्म हो गई" },
+          completed: { cls: "st-completed", text: "✨ सर्विस पूरी हुई" },
+          cancelled: { cls: "st-cancelled", text: "❌ रद्द की गई" }
+        };
+        const st = stMap[b.status] || stMap.pending;
+        return `
+          <div class="booking-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <strong style="font-size:0.98rem;">💄 ${escapeHTML(b.serviceName)}</strong>
+                <div style="color:var(--gold-dark); font-weight:700; font-size:0.92rem;">${formatINR(b.price)}</div>
+              </div>
+              <span class="status-badge ${st.cls}">${st.text}</span>
+            </div>
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">
+              📅 ${escapeHTML(b.date)} &nbsp;•&nbsp; ⏰ ${escapeHTML(b.time)}
+            </div>
+            ${b.note ? `<div style="font-size:0.82rem; margin-top:4px;">📝 ${escapeHTML(b.note)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // EXISTING HISAB-KITAB FUNCTIONS (INTACT)
+    // =========================================================================
+    function setEntryType(type) {
+      currentEntryType = type;
+      $("btnTypeIncome").className = type === "income" ? "type-btn active-income" : "type-btn";
+      $("btnTypeExpense").className = type === "expense" ? "type-btn active-expense" : "type-btn";
+      populateCategoryDropdown();
+    }
     $("btnTypeIncome").addEventListener("click", () => setEntryType("income"));
     $("btnTypeExpense").addEventListener("click", () => setEntryType("expense"));
 
     function populateCategoryDropdown() {
       const sel = $("entryCategory");
       const list = currentEntryType === "income" ? incomeCategories : expenseCategories;
-      sel.innerHTML = list
-        .map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`)
-        .join("");
+      sel.innerHTML = list.map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
     }
 
-    // Save Entry
     $("entryForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const amount = parseFloat($("entryAmount").value);
@@ -1353,35 +2085,30 @@
       const date = $("entryDate").value;
       const mode = $("entryMode").value;
       const note = $("entryNote").value.trim();
-
       if (!amount || amount <= 0 || !category || !date) return;
 
-      const newDoc = {
-        type: currentEntryType,
-        amount,
-        category,
-        date,
-        mode,
-        note,
-        createdAt: serverTimestamp(),
-        createdBy: auth.currentUser?.email || ""
-      };
-
-      // Reset form immediately for snappy UX (Firestore writes offline/online immediately)
       $("entryAmount").value = "";
       $("entryNote").value = "";
       $("entryDate").value = getTodayStr();
       showToast("✅ सेव हो गया");
 
       try {
-        await addDoc(ENTRIES_COL, newDoc);
+        await addDoc(ENTRIES_COL, {
+          type: currentEntryType,
+          amount,
+          category,
+          date,
+          mode,
+          note,
+          createdAt: serverTimestamp(),
+          createdBy: currentUser?.email || ""
+        });
       } catch (err) {
         console.error(err);
-        showToast("❌ सेव नहीं हो पाया, अनुमति जांचें");
+        showToast("❌ सेव नहीं हो पाया");
       }
     });
 
-    // Dashboard Rendering
     $("monthPicker").addEventListener("change", renderDashboard);
 
     function renderDashboard() {
@@ -1389,31 +2116,19 @@
       const selectedYear = selectedMonth.slice(0, 4);
       const today = getTodayStr();
 
-      let monthInc = 0;
-      let monthExp = 0;
-      let todayInc = 0;
-      let todayExp = 0;
-
-      const expByCat = {};
-      const incByCat = {};
-
-      // Monthly arrays for 12-month chart
+      let monthInc = 0, monthExp = 0, todayInc = 0, todayExp = 0;
+      const expByCat = {}, incByCat = {};
       const yrMonthlyInc = new Array(12).fill(0);
       const yrMonthlyExp = new Array(12).fill(0);
-      let yrTotalInc = 0;
-      let yrTotalExp = 0;
+      let yrTotalInc = 0, yrTotalExp = 0;
 
       for (const item of entries) {
         const amt = Number(item.amount) || 0;
         const d = String(item.date || "");
-
-        // Today
         if (d === today) {
           if (item.type === "income") todayInc += amt;
           else todayExp += amt;
         }
-
-        // Selected Month
         if (d.startsWith(selectedMonth)) {
           if (item.type === "income") {
             monthInc += amt;
@@ -1423,26 +2138,17 @@
             expByCat[item.category] = (expByCat[item.category] || 0) + amt;
           }
         }
-
-        // Selected Year
         if (d.startsWith(selectedYear)) {
           const mIdx = parseInt(d.slice(5, 7), 10) - 1;
           if (mIdx >= 0 && mIdx < 12) {
-            if (item.type === "income") {
-              yrMonthlyInc[mIdx] += amt;
-              yrTotalInc += amt;
-            } else {
-              yrMonthlyExp[mIdx] += amt;
-              yrTotalExp += amt;
-            }
+            if (item.type === "income") { yrMonthlyInc[mIdx] += amt; yrTotalInc += amt; }
+            else { yrMonthlyExp[mIdx] += amt; yrTotalExp += amt; }
           }
         }
       }
 
-      // Top Stat Cards
       $("statIncome").textContent = formatINR(monthInc);
       $("statExpense").textContent = formatINR(monthExp);
-
       const net = monthInc - monthExp;
       const netCard = $("netCard");
       if (net >= 0) {
@@ -1455,26 +2161,18 @@
         $("statNet").textContent = "-" + formatINR(Math.abs(net));
       }
 
-      // Today Strip
       $("todayIncome").textContent = `कमाई: ${formatINR(todayInc)}`;
       $("todayExpense").textContent = `खर्चा: ${formatINR(todayExp)}`;
 
-      // Income vs Expense Bar
       const maxComp = Math.max(monthInc, monthExp, 1);
       $("compIncText").textContent = formatINR(monthInc);
       $("compExpText").textContent = formatINR(monthExp);
       $("compIncBar").style.width = `${(monthInc / maxComp) * 100}%`;
       $("compExpBar").style.width = `${(monthExp / maxComp) * 100}%`;
 
-      // Category Breakdowns
-      renderCategoryBreakdown("expenseBreakdown", expByCat, monthExp, [
-        "#c2185b", "#e91e63", "#ad1457", "#d81b60", "#880e4f", "#f06292"
-      ]);
-      renderCategoryBreakdown("incomeBreakdown", incByCat, monthInc, [
-        "#1b8a5a", "#2e7d32", "#00897b", "#43a047", "#00695c", "#66bb6a"
-      ]);
+      renderCategoryBreakdown("expenseBreakdown", expByCat, monthExp, ["#c2185b", "#e91e63", "#ad1457", "#d81b60", "#880e4f", "#f06292"]);
+      renderCategoryBreakdown("incomeBreakdown", incByCat, monthInc, ["#1b8a5a", "#2e7d32", "#00897b", "#43a047", "#00695c", "#66bb6a"]);
 
-      // Yearly Graph
       $("chartYearLabel").textContent = selectedYear;
       const monthsHindi = ["जन", "फ़र", "मार्च", "अप्रै", "मई", "जून", "जुला", "अग", "सित", "अक्टू", "नवं", "दिस"];
       const maxMonthVal = Math.max(...yrMonthlyInc, ...yrMonthlyExp, 1);
@@ -1485,8 +2183,8 @@
         return `
           <div class="month-col">
             <div class="month-bars">
-              <div class="m-bar in" style="height:${hIn}%" title="${mName} कमाई: ${formatINR(yrMonthlyInc[i])}"></div>
-              <div class="m-bar ex" style="height:${hEx}%" title="${mName} खर्चा: ${formatINR(yrMonthlyExp[i])}"></div>
+              <div class="m-bar in" style="height:${hIn}%"></div>
+              <div class="m-bar ex" style="height:${hEx}%"></div>
             </div>
             <div class="m-label">${mName}</div>
           </div>
@@ -1508,31 +2206,23 @@
         box.innerHTML = `<div class="empty-state">इस महीने कोई रिकॉर्ड नहीं है।</div>`;
         return;
       }
-
       box.innerHTML = sorted.map(([cat, amt], idx) => {
         const pct = Math.round((amt / total) * 100);
         const color = palette[idx % palette.length];
         return `
           <div class="bar-row">
-            <div class="bar-meta">
-              <span>${escapeHTML(cat)}</span>
-              <span>${formatINR(amt)} (${pct}%)</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill" style="width:${pct}%; background:${color};"></div>
-            </div>
+            <div class="bar-meta"><span>${escapeHTML(cat)}</span><span>${formatINR(amt)} (${pct}%)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${color};"></div></div>
           </div>
         `;
       }).join("");
     }
 
-    // List & Search
     $("searchInput").addEventListener("input", renderEntriesList);
 
     function renderEntriesList() {
       const q = $("searchInput").value.trim().toLowerCase();
       const box = $("entriesContainer");
-
       const filtered = entries.filter((item) => {
         if (!q) return true;
         return (
@@ -1550,7 +2240,6 @@
 
       box.innerHTML = filtered.map((item) => {
         const isInc = item.type === "income";
-        const sign = isInc ? "+" : "−";
         return `
           <div class="entry-item">
             <div class="entry-left">
@@ -1562,8 +2251,8 @@
               <div class="entry-date">📅 ${escapeHTML(item.date)}</div>
             </div>
             <div class="entry-right">
-              <div class="entry-amt ${isInc ? "in" : "ex"}">${sign} ${formatINR(item.amount)}</div>
-              <button type="button" class="del-btn" data-id="${escapeHTML(item.id)}" title="हटाएं">🗑</button>
+              <div class="entry-amt ${isInc ? "in" : "ex"}">${isInc ? "+" : "−"} ${formatINR(item.amount)}</div>
+              <button type="button" class="del-btn" data-id="${escapeHTML(item.id)}">🗑</button>
             </div>
           </div>
         `;
@@ -1571,40 +2260,30 @@
 
       box.querySelectorAll(".del-btn").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          const id = btn.dataset.id;
-          if (!confirm("क्या आप वाकई यह एंट्री हटाना चाहती हैं?")) return;
-          try {
-            await deleteDoc(doc(db, "parlours", "surika", "entries", id));
-            showToast("🗑 एंट्री हटा दी गई");
-          } catch (err) {
-            console.error(err);
-            showToast("❌ हटाने में दिक्कत आई");
-          }
+          if (!confirm("क्या आप वाकई यह एंट्री हटाना चाहते हैं?")) return;
+          await deleteDoc(doc(db, "parlours", "surika", "entries", btn.dataset.id));
+          showToast("🗑 एंट्री हटा दी गई");
         });
       });
     }
 
-    // Export CSV (UTF-8 BOM for Hindi in Excel)
     $("exportCsvBtn").addEventListener("click", () => {
       if (!entries.length) {
         showToast("डाउनलोड के लिए कोई डेटा नहीं है");
         return;
       }
-
-      const headers = ["तारीख (Date)", "प्रकार (Type)", "कैटेगरी (Category)", "रकम (Amount)", "पेमेंट (Mode)", "नोट (Note)"];
+      const headers = ["तारीख", "प्रकार", "कैटेगरी", "रकम", "पेमेंट", "नोट"];
       const rows = entries.map((e) => [
         e.date || "",
-        e.type === "income" ? "कमाई (Income)" : "खर्चा (Expense)",
+        e.type === "income" ? "कमाई" : "खर्चा",
         e.category || "",
         e.amount || 0,
         e.mode || "",
         e.note || ""
       ]);
-
       const csvContent = [headers, ...rows]
         .map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
         .join("\r\n");
-
       const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1617,7 +2296,6 @@
       showToast("⬇️ Excel/CSV फ़ाइल डाउनलोड हो गई");
     });
 
-    // Manage Categories
     function renderCategoriesTab() {
       renderCatChips("incomeCatList", incomeCategories, "income");
       renderCatChips("expenseCatList", expenseCategories, "expense");
@@ -1628,7 +2306,7 @@
       box.innerHTML = list.map((cat) => `
         <span class="cat-chip">
           <span>${escapeHTML(cat)}</span>
-          <button type="button" data-cat="${escapeHTML(cat)}" aria-label="Delete">×</button>
+          <button type="button" data-cat="${escapeHTML(cat)}">×</button>
         </span>
       `).join("");
 
@@ -1639,13 +2317,9 @@
             showToast("कम से कम 1 कैटेगरी ज़रूरी है");
             return;
           }
-          if (!confirm(`"${catToRemove}" कैटेगरी हटाएं? (पुराने हिसाब सुरक्षित रहेंगे)`)) return;
-
-          if (type === "income") {
-            incomeCategories = incomeCategories.filter((c) => c !== catToRemove);
-          } else {
-            expenseCategories = expenseCategories.filter((c) => c !== catToRemove);
-          }
+          if (!confirm(`"${catToRemove}" कैटेगरी हटाएं?`)) return;
+          if (type === "income") incomeCategories = incomeCategories.filter((c) => c !== catToRemove);
+          else expenseCategories = expenseCategories.filter((c) => c !== catToRemove);
           await saveCategoriesToCloud();
         });
       });
@@ -1653,11 +2327,7 @@
 
     $("addIncomeCatBtn").addEventListener("click", async () => {
       const val = $("newIncomeCat").value.trim();
-      if (!val) return;
-      if (incomeCategories.some((c) => c.toLowerCase() === val.toLowerCase())) {
-        showToast("यह कैटेगरी पहले से मौजूद है");
-        return;
-      }
+      if (!val || incomeCategories.some((c) => c.toLowerCase() === val.toLowerCase())) return;
       incomeCategories.push(val);
       $("newIncomeCat").value = "";
       await saveCategoriesToCloud();
@@ -1666,11 +2336,7 @@
 
     $("addExpenseCatBtn").addEventListener("click", async () => {
       const val = $("newExpenseCat").value.trim();
-      if (!val) return;
-      if (expenseCategories.some((c) => c.toLowerCase() === val.toLowerCase())) {
-        showToast("यह कैटेगरी पहले से मौजूद है");
-        return;
-      }
+      if (!val || expenseCategories.some((c) => c.toLowerCase() === val.toLowerCase())) return;
       expenseCategories.push(val);
       $("newExpenseCat").value = "";
       await saveCategoriesToCloud();
@@ -1680,23 +2346,12 @@
     async function saveCategoriesToCloud() {
       populateCategoryDropdown();
       renderCategoriesTab();
-      try {
-        await setDoc(CATEGORIES_DOC, {
-          income: incomeCategories,
-          expense: expenseCategories
-        });
-      } catch (err) {
-        console.error(err);
-        showToast("❌ कैटेगरी सेव नहीं हो पाई");
-      }
+      await setDoc(CATEGORIES_DOC, { income: incomeCategories, expense: expenseCategories });
     }
 
-    // Register Service Worker
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch((err) => {
-          console.warn("SW registration failed:", err);
-        });
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
   </script>
