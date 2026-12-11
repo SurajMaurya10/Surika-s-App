@@ -999,9 +999,7 @@
 
     <main class="container">
 
-      <!-- ========================================================= -->
       <!-- ADMIN TAB 1: DASHBOARD -->
-      <!-- ========================================================= -->
       <section id="view-dashboard" class="tab-view">
         <div class="card" style="padding: 12px 15px;">
           <label for="monthPicker" style="margin-bottom:4px;">📅 महीना चुनें</label>
@@ -1070,9 +1068,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
       <!-- ADMIN TAB 2: ADD ENTRY -->
-      <!-- ========================================================= -->
       <section id="view-add" class="tab-view">
         <div class="card">
           <h3 class="card-title">✍️ नया हिसाब जोड़ें</h3>
@@ -1113,9 +1109,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
       <!-- ADMIN TAB 3: LIST -->
-      <!-- ========================================================= -->
       <section id="view-list" class="tab-view">
         <div class="card">
           <div class="field-group" style="margin-bottom:10px;">
@@ -1126,9 +1120,7 @@
         <div id="entriesContainer"></div>
       </section>
 
-      <!-- ========================================================= -->
       <!-- ADMIN TAB 4: BOOKINGS & SERVICES MANAGER -->
-      <!-- ========================================================= -->
       <section id="view-admin-bookings" class="tab-view">
         <div class="card">
           <h3 class="card-title">
@@ -1138,7 +1130,6 @@
           <div id="adminBookingsList"></div>
         </div>
 
-        <!-- Add Booking Service & Rate -->
         <div class="card">
           <h3 class="card-title">💄 बुकिंग सर्विस और रेट जोड़ें</h3>
           <form id="addServiceForm">
@@ -1160,11 +1151,8 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
       <!-- ADMIN TAB 5: CATEGORIES & ADMIN ROLE CONTROL -->
-      <!-- ========================================================= -->
       <section id="view-admin-settings" class="tab-view">
-        <!-- Make Anyone Admin -->
         <div class="card">
           <h3 class="card-title">👑 यूज़र और एडमिन कंट्रोल</h3>
           <p style="font-size:0.8rem; color:var(--text-muted); margin-top:-6px;">
@@ -1192,9 +1180,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
       <!-- CUSTOMER TAB 1: BOOK APPOINTMENT -->
-      <!-- ========================================================= -->
       <section id="view-cust-book" class="tab-view">
         <div class="card">
           <h3 class="card-title">✨ ऑनलाइन बुकिंग करें</h3>
@@ -1233,9 +1219,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
       <!-- CUSTOMER TAB 2: MY BOOKINGS -->
-      <!-- ========================================================= -->
       <section id="view-cust-mybookings" class="tab-view">
         <div class="card">
           <h3 class="card-title">📋 मेरी बुकिंग और स्टेटस</h3>
@@ -1278,7 +1262,6 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-    // Firebase Config (Your Existing Project)
     const firebaseConfig = {
       apiKey: "AIzaSyD9azzAB3lHO5jWtuKiraIl8P6SFw2BSCs",
       authDomain: "surika-s-glam-up.firebaseapp.com",
@@ -1296,7 +1279,6 @@
       })
     });
 
-    // Firestore References
     const CONFIG_DOC = doc(db, "parlours", "surika", "meta", "config");
     const SERVICES_DOC = doc(db, "parlours", "surika", "meta", "services");
     const CATEGORIES_DOC = doc(db, "parlours", "surika", "meta", "categories");
@@ -1304,7 +1286,6 @@
     const BOOKINGS_COL = collection(db, "parlours", "surika", "bookings");
     const USERS_COL = collection(db, "parlours", "surika", "users");
 
-    // Defaults
     const DEFAULT_INCOME_CATS = [
       "Facial", "Hair Cut", "Bridal Makeup", "Waxing",
       "Threading", "Hair Spa", "Manicure/Pedicure"
@@ -1322,9 +1303,8 @@
       { id: "s6", name: "Manicure & Pedicure", price: 700, desc: "हैंड और फुट केयर" }
     ];
 
-    // App State
     let currentUser = null;
-    let currentRole = "customer"; // "admin" | "customer"
+    let currentRole = "customer";
     let superAdminUid = "";
     let entries = [];
     let bookings = [];
@@ -1374,13 +1354,12 @@
       t._timer = setTimeout(() => t.classList.remove("show"), 2800);
     }
 
-    // Play pleasant chime when new booking arrives for Admin
     function playNotificationSound() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
-        const notes = [587.33, 880]; // D5 -> A5
+        const notes = [587.33, 880];
         notes.forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -1396,12 +1375,10 @@
       } catch (e) {}
     }
 
-    // Splash Screen
     window.addEventListener("load", () => {
       setTimeout(() => $("splashScreen").classList.add("hide"), 1800);
     });
 
-    // Online / Offline Badge
     function updateSyncBadge(fromCache = false) {
       const badge = $("syncStatus");
       badge.textContent = (!navigator.onLine || fromCache)
@@ -1411,7 +1388,6 @@
     window.addEventListener("online", () => updateSyncBadge(false));
     window.addEventListener("offline", () => updateSyncBadge(true));
 
-    // PWA Install
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
@@ -1426,7 +1402,6 @@
       deferredInstallPrompt = null;
     });
 
-    // Auth Tabs
     $("tabLoginMode").addEventListener("click", () => {
       isSignupMode = false;
       $("tabLoginMode").classList.add("active");
@@ -1493,7 +1468,6 @@
       }
     });
 
-    // Auth State & Role Initialization
     onAuthStateChanged(auth, async (user) => {
       clearSubscriptions();
       if (!user) {
@@ -1509,7 +1483,6 @@
       $("roleBadge").textContent = "⏳ चेक हो रहा है...";
 
       try {
-        // 1. Check or bootstrap Super Admin config (First logged-in owner becomes Super Admin)
         const cfgSnap = await getDoc(CONFIG_DOC);
         if (!cfgSnap.exists()) {
           await setDoc(CONFIG_DOC, {
@@ -1522,7 +1495,6 @@
           superAdminUid = cfgSnap.data().superAdminUid || "";
         }
 
-        // 2. Ensure User Profile exists in Firestore
         const userRef = doc(USERS_COL, user.uid);
         const userSnap = await getDoc(userRef);
         const isSuper = (user.uid === superAdminUid);
@@ -1540,7 +1512,6 @@
           await updateDoc(userRef, { role: "admin" });
         }
 
-        // 3. Listen to current user's role in real time
         const unsubRole = onSnapshot(userRef, (snap) => {
           const data = snap.data() || {};
           const nextRole = (user.uid === superAdminUid || data.role === "admin") ? "admin" : "customer";
@@ -1565,7 +1536,6 @@
     }
 
     function setupInterfaceForRole(role, userData) {
-      // Clear previous data listeners while keeping role listener
       const roleListener = unsubscribers[0];
       unsubscribers.slice(1).forEach((fn) => fn && fn());
       unsubscribers = roleListener ? [roleListener] : [];
@@ -1632,9 +1602,6 @@
     $("bellBtn").addEventListener("click", () => switchTab("admin-bookings"));
     $("liveAlertBanner").addEventListener("click", () => switchTab("admin-bookings"));
 
-    // =========================================================================
-    // ADMIN STREAMS & LOGIC
-    // =========================================================================
     function initAdminDefaults() {
       if (!$("monthPicker").value) $("monthPicker").value = getCurrentMonthStr();
       if (!$("entryDate").value) $("entryDate").value = getTodayStr();
@@ -1643,7 +1610,6 @@
     }
 
     function startAdminStreams() {
-      // 1. Entries (Kamaai & Kharcha)
       const qEntries = query(ENTRIES_COL, orderBy("date", "desc"));
       unsubscribers.push(onSnapshot(qEntries, { includeMetadataChanges: true }, (snap) => {
         updateSyncBadge(snap.metadata.fromCache);
@@ -1658,7 +1624,6 @@
         renderEntriesList();
       }));
 
-      // 2. Categories
       unsubscribers.push(onSnapshot(CATEGORIES_DOC, async (docSnap) => {
         if (docSnap.exists()) {
           const data = docSnap.data();
@@ -1671,7 +1636,6 @@
         renderCategoriesTab();
       }));
 
-      // 3. Booking Services
       unsubscribers.push(onSnapshot(SERVICES_DOC, async (docSnap) => {
         if (docSnap.exists() && Array.isArray(docSnap.data().list)) {
           services = docSnap.data().list;
@@ -1682,7 +1646,6 @@
         renderAdminServicesList();
       }));
 
-      // 4. All Customer Bookings + Real-time Notification Alert
       unsubscribers.push(onSnapshot(BOOKINGS_COL, (snap) => {
         const list = [];
         let newArrived = null;
@@ -1713,7 +1676,6 @@
         renderAdminBookings();
       }));
 
-      // 5. All Users (For Admin Role Control)
       unsubscribers.push(onSnapshot(USERS_COL, (snap) => {
         const list = [];
         snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
@@ -1734,7 +1696,6 @@
       }
     }
 
-    // Admin Bookings Render & Actions
     function renderAdminBookings() {
       const box = $("adminBookingsList");
       if (!bookings.length) {
@@ -1791,7 +1752,6 @@
               showToast("✅ बुकिंग कन्फ़र्म हो गई");
             } else if (act === "complete") {
               await updateDoc(doc(BOOKINGS_COL, id), { status: "completed", seenByAdmin: true });
-              // Automatically add to Income
               await addDoc(ENTRIES_COL, {
                 type: "income",
                 amount: Number(bk.price) || 0,
@@ -1825,7 +1785,6 @@
       showToast("✅ सभी नोटिफिकेशन पढ़े जा चुके हैं");
     });
 
-    // Admin Service Rate Manager
     $("addServiceForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = $("srvNameInput").value.trim();
@@ -1872,7 +1831,6 @@
       });
     }
 
-    // Admin User Role Control
     function renderUsersControlList() {
       const box = $("usersControlList");
       if (!allUsers.length) {
@@ -1920,9 +1878,6 @@
       });
     }
 
-    // =========================================================================
-    // CUSTOMER STREAMS & BOOKING LOGIC
-    // =========================================================================
     function initCustomerDefaults(userData) {
       $("bkDate").value = getTodayStr();
       $("bkDate").min = getTodayStr();
@@ -1931,7 +1886,6 @@
     }
 
     function startCustomerStreams() {
-      // 1. Services & Rates
       unsubscribers.push(onSnapshot(SERVICES_DOC, (docSnap) => {
         if (docSnap.exists() && Array.isArray(docSnap.data().list) && docSnap.data().list.length) {
           services = docSnap.data().list;
@@ -1944,7 +1898,6 @@
         renderCustomerServicesGrid();
       }));
 
-      // 2. Customer's Own Bookings Only
       const qMyBookings = query(BOOKINGS_COL, where("customerUid", "==", currentUser.uid));
       unsubscribers.push(onSnapshot(qMyBookings, { includeMetadataChanges: true }, (snap) => {
         updateSyncBadge(snap.metadata.fromCache);
@@ -2010,7 +1963,6 @@
           createdAt: serverTimestamp()
         });
 
-        // Save name/phone on profile for next time
         await updateDoc(doc(USERS_COL, currentUser.uid), {
           name: customerName,
           phone: customerPhone
@@ -2060,9 +2012,6 @@
       }).join("");
     }
 
-    // =========================================================================
-    // EXISTING HISAB-KITAB FUNCTIONS (INTACT)
-    // =========================================================================
     function setEntryType(type) {
       currentEntryType = type;
       $("btnTypeIncome").className = type === "income" ? "type-btn active-income" : "type-btn";
