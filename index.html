@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Surika's Glam Up</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
 
   <!-- PWA & Mobile Meta -->
   <meta name="theme-color" content="#1a1a1a" />
@@ -2244,6 +2247,135 @@
       URL.revokeObjectURL(url);
       showToast("⬇️ Excel/CSV फ़ाइल डाउनलोड हो गई");
     });
+    // --- PDF डाउनलोड फ़ीचर (Surika's Glam Up) ---
+window.togglePdfInputs = function () {
+  const type = document.getElementById('pdfFilterType').value;
+  document.getElementById('pdfDurationBox').style.display = (type === 'duration') ? 'flex' : 'none';
+  document.getElementById('pdfCustomDateBox').style.display = (type === 'custom') ? 'flex' : 'none';
+};
+
+const todayStr = new Date().toISOString().split('T')[0];
+if (document.getElementById('pdfToDate')) {
+  document.getElementById('pdfToDate').value = todayStr;
+  document.getElementById('pdfFromDate').value = todayStr;
+}
+
+window.downloadFilteredPDF = function () {
+  if (typeof entries === 'undefined' || !entries.length) {
+    if (typeof showToast === 'function') showToast("डाउनलोड के लिए कोई डेटा नहीं है");
+    else alert("डाउनलोड के लिए कोई डेटा नहीं है");
+    return;
+  }
+
+  const filterType = document.getElementById('pdfFilterType').value;
+  const now = new Date();
+  let startDate = new Date(0);
+  let endDate = new Date();
+  endDate.setHours(23, 59, 59, 999);
+  let rangeLabel = "All Time";
+
+  if (filterType === 'duration') {
+    const val = parseInt(document.getElementById('pdfDurationValue').value) || 1;
+    const unit = document.getElementById('pdfDurationUnit').value;
+    startDate = new Date();
+    startDate.setHours(0, 0, 0, 0);
+
+    if (unit === 'days') {
+      startDate.setDate(now.getDate() - val);
+      rangeLabel = `Last ${val} Day(s)`;
+    } else if (unit === 'months') {
+      startDate.setMonth(now.getMonth() - val);
+      rangeLabel = `Last ${val} Month(s)`;
+    } else if (unit === 'years') {
+      startDate.setFullYear(now.getFullYear() - val);
+      rangeLabel = `Last ${val} Year(s)`;
+    }
+  } else if (filterType === 'custom') {
+    const fromVal = document.getElementById('pdfFromDate').value;
+    const toVal = document.getElementById('pdfToDate').value;
+    if (!fromVal || !toVal) {
+      alert("कृपया शुरू और आखिरी दोनों तारीख चुनें!");
+      return;
+    }
+    startDate = new Date(fromVal + "T00:00:00");
+    endDate = new Date(toVal + "T23:59:59");
+    rangeLabel = `${fromVal} to ${toVal}`;
+  }
+
+  const filtered = entries.filter((e) => {
+    if (!e.date) return true;
+    const itemDate = new Date(e.date + "T12:00:00");
+    return itemDate >= startDate && itemDate <= endDate;
+  });
+
+  if (filtered.length === 0) {
+    if (typeof showToast === 'function') showToast("चुनी गई अवधि में कोई हिसाब नहीं मिला!");
+    else alert("चुनी गई अवधि में कोई हिसाब नहीं मिला!");
+    return;
+  }
+
+  let totalIncome = 0;
+  let totalExpense = 0;
+
+  const tableRows = filtered.map((e, index) => {
+    const amt = Math.abs(parseFloat(e.amount || 0));
+    const isIncome = (e.type === "income");
+
+    if (isIncome) totalIncome += amt;
+    else totalExpense += amt;
+
+    const itemTitle = e.note ? `${e.category || ''} (${e.note})` : (e.category || '-');
+    return [
+      index + 1,
+      e.date || '-',
+      isIncome ? 'Income' : 'Expense',
+      itemTitle,
+      e.mode || 'Cash',
+      isIncome ? `+ Rs. ${amt}` : `- Rs. ${amt}`
+    ];
+  });
+
+  const netProfit = totalIncome - totalExpense;
+  const totalDays = Math.max(1, Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)));
+  const dailyAvg = (netProfit / totalDays).toFixed(2);
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  doc.setFillColor(25, 25, 25);
+  doc.rect(0, 0, 210, 32, 'F');
+  doc.setTextColor(212, 175, 55);
+  doc.setFontSize(18);
+  doc.text("Surika's Glam Up - Account Statement", 14, 15);
+
+  doc.setTextColor(220, 220, 220);
+  doc.setFontSize(10);
+  const generatedOn = now.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+  doc.text(`Period: ${rangeLabel}   |   Downloaded: ${generatedOn}`, 14, 24);
+
+  doc.setTextColor(0, 0, 0);
+  doc.setFontSize(11);
+  doc.text(`Total Income: Rs. ${totalIncome}`, 14, 42);
+  doc.text(`Total Expense: Rs. ${totalExpense}`, 80, 42);
+  doc.text(`Net Profit: Rs. ${netProfit}`, 145, 42);
+  doc.setFontSize(10);
+  doc.setTextColor(90, 90, 90);
+  doc.text(`Daily Average (Net): Rs. ${dailyAvg} / day   |   Total Entries: ${filtered.length}`, 14, 49);
+
+  doc.autoTable({
+    startY: 55,
+    head: [['#', 'Date', 'Type', 'Category / Note', 'Mode', 'Amount']],
+    body: tableRows,
+    theme: 'grid',
+    headStyles: { fillColor: [35, 35, 35], textColor: [212, 175, 55] },
+    styles: { fontSize: 9 }
+  });
+
+  const fileName = `Surikas_Glam_Up_PDF_${rangeLabel.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`;
+  doc.save(fileName);
+  if (typeof showToast === 'function') showToast("📄 PDF रिपोर्ट डाउनलोड हो गई!");
+};
+
 
     function renderCategoriesTab() {
       renderCatChips("incomeCatList", incomeCategories, "income");
