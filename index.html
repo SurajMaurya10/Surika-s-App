@@ -1172,7 +1172,8 @@
 
         <div class="card">
           <h3 class="card-title">💄 बुकिंग सर्विस और रेट जोड़ें</h3>
-          <form id="addServiceForm">
+                    <form id="addServiceForm">
+            <input type="hidden" id="editingServiceId" value="" />
             <div class="field-group">
               <label for="srvNameInput">सर्विस का नाम</label>
               <input type="text" id="srvNameInput" placeholder="जैसे: Bridal HD Makeup" required maxlength="50" />
@@ -1185,8 +1186,12 @@
               <label for="srvDescInput">छोटा विवरण (वैकल्पिक)</label>
               <input type="text" id="srvDescInput" placeholder="जैसे: हेयरस्टाइल + ड्रेपिंग शामिल" maxlength="80" />
             </div>
-            <button type="submit" class="btn-primary">+ सर्विस लिस्ट में जोड़ें</button>
+            <div style="display:flex; gap:8px;">
+              <button type="submit" id="srvSubmitBtn" class="btn-primary">+ सर्विस लिस्ट में जोड़ें</button>
+              <button type="button" id="srvCancelEditBtn" class="btn-sm btn-red" style="display:none; padding:0 16px; border-radius:15px;">रद्द करें</button>
+            </div>
           </form>
+
           <div id="adminServicesList" style="margin-top:14px;"></div>
         </div>
       </section>
@@ -1870,6 +1875,100 @@
         });
       });
     }
+        // --- सर्विस Edit करने का अपडेटेड फ़ंक्शन ---
+    const srvForm = document.getElementById("addServiceForm");
+    if (srvForm) {
+      const freshForm = srvForm.cloneNode(true);
+      srvForm.parentNode.replaceChild(freshForm, srvForm);
+
+      freshForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const editId = document.getElementById("editingServiceId").value.trim();
+        const name = document.getElementById("srvNameInput").value.trim();
+        const price = parseFloat(document.getElementById("srvPriceInput").value);
+        const desc = document.getElementById("srvDescInput").value.trim();
+        if (!name || !price || price <= 0) return;
+
+        let updated;
+        if (editId) {
+          updated = services.map((s) =>
+            s.id === editId ? { ...s, name, price, desc } : s
+          );
+        } else {
+          updated = [
+            ...services,
+            { id: "srv_" + Date.now(), name, price, desc }
+          ];
+        }
+
+        window.resetServiceForm();
+        await setDoc(SERVICES_DOC, { list: updated });
+        showToast(editId ? "✅ सर्विस अपडेट हो गई" : "✅ नई बुकिंग सर्विस जुड़ गई");
+      });
+    }
+
+    window.resetServiceForm = function () {
+      document.getElementById("editingServiceId").value = "";
+      document.getElementById("srvNameInput").value = "";
+      document.getElementById("srvPriceInput").value = "";
+      document.getElementById("srvDescInput").value = "";
+      document.getElementById("srvSubmitBtn").textContent = "+ सर्विस लिस्ट में जोड़ें";
+      document.getElementById("srvCancelEditBtn").style.display = "none";
+    };
+
+    const cancelEditBtn = document.getElementById("srvCancelEditBtn");
+    if (cancelEditBtn) {
+      cancelEditBtn.addEventListener("click", window.resetServiceForm);
+    }
+
+    renderAdminServicesList = function () {
+      const box = document.getElementById("adminServicesList");
+      if (!services.length) {
+        box.innerHTML = `<div class="empty-state">कोई सर्विस नहीं जोड़ी गई है।</div>`;
+        return;
+      }
+      box.innerHTML = services.map((s) => `
+        <div class="entry-item" style="margin-bottom:8px;">
+          <div class="entry-left">
+            <div class="entry-cat">💄 ${escapeHTML(s.name)} — <span style="color:var(--gold-dark);">${formatINR(s.price)}</span></div>
+            ${s.desc ? `<div class="entry-date">${escapeHTML(s.desc)}</div>` : ""}
+          </div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button type="button" class="btn-sm btn-gold" data-edit-sid="${escapeHTML(s.id)}" title="Edit करें">✏️ Edit</button>
+            <button type="button" class="del-btn" data-sid="${escapeHTML(s.id)}" title="हटाएं">🗑</button>
+          </div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll("button[data-edit-sid]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sid = btn.dataset.editSid;
+          const srv = services.find((x) => x.id === sid);
+          if (!srv) return;
+
+          document.getElementById("editingServiceId").value = srv.id;
+          document.getElementById("srvNameInput").value = srv.name || "";
+          document.getElementById("srvPriceInput").value = srv.price || "";
+          document.getElementById("srvDescInput").value = srv.desc || "";
+          document.getElementById("srvSubmitBtn").textContent = "💾 सर्विस अपडेट करें";
+          document.getElementById("srvCancelEditBtn").style.display = "inline-block";
+          document.getElementById("srvNameInput").focus();
+          showToast("✏️ ऊपर फ़ॉर्म में प्राइस या नाम बदलें");
+        });
+      });
+
+      box.querySelectorAll("button[data-sid]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const sid = btn.dataset.sid;
+          if (!confirm("यह सर्विस लिस्ट से हटाएं?")) return;
+          if (document.getElementById("editingServiceId").value === sid) window.resetServiceForm();
+          const updated = services.filter((x) => x.id !== sid);
+          await setDoc(SERVICES_DOC, { list: updated });
+          showToast("🗑 सर्विस हटा दी गई");
+        });
+      });
+    };
+
 
     function renderUsersControlList() {
       const box = $("usersControlList");
