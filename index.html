@@ -1340,7 +1340,7 @@
         <div id="entriesContainer"></div>
       </section>
 
-      <!-- ADMIN TAB 4: BOOKINGS & SERVICES MANAGER -->
+      <!-- ADMIN TAB 4: CUSTOMER BOOKINGS ONLY -->
       <section id="view-admin-bookings" class="tab-view">
         <div class="card">
           <h3 class="card-title">
@@ -1349,72 +1349,106 @@
           </h3>
           <div id="adminBookingsList"></div>
         </div>
-
-        <div class="card">
-          <h3 class="card-title">💄 बुकिंग सर्विस और रेट जोड़ें</h3>
-                    <form id="addServiceForm">
-            <input type="hidden" id="editingServiceId" value="" />
-            <div class="field-group">
-              <label for="srvNameInput">सर्विस का नाम</label>
-              <input type="text" id="srvNameInput" placeholder="जैसे: Bridal HD Makeup" required maxlength="50" />
-            </div>
-            <div class="field-group">
-              <label for="srvPriceInput">रेट / कीमत (₹ में)</label>
-              <input type="number" id="srvPriceInput" placeholder="जैसे: 5000" min="1" required />
-            </div>
-            <div class="field-group">
-              <label for="srvDescInput">छोटा विवरण (वैकल्पिक)</label>
-              <input type="text" id="srvDescInput" placeholder="जैसे: हेयरस्टाइल + ड्रेपिंग शामिल" maxlength="80" />
-            </div>
-            <div style="display:flex; gap:8px;">
-              <button type="submit" id="srvSubmitBtn" class="btn-primary">+ सर्विस लिस्ट में जोड़ें</button>
-              <button type="button" id="srvCancelEditBtn" class="btn-sm btn-red" style="display:none; padding:0 16px; border-radius:15px;">रद्द करें</button>
-            </div>
-          </form>
-
-          <div id="adminServicesList" style="margin-top:14px;"></div>
-        </div>
       </section>
 
-      <!-- ADMIN TAB 5: CATEGORIES & ADMIN ROLE CONTROL -->
+      <!-- ADMIN TAB 5: MORE OPTIONS (SERVICES + USERS + CATEGORIES) -->
       <section id="view-admin-settings" class="tab-view">
-        <div class="card">
-          <h3 class="card-title">👑 यूज़र और एडमिन कंट्रोल</h3>
-          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:-6px;">
-            जिस यूज़र को <strong>Admin</strong> बनाएंगे, उसे डैशबोर्ड, कमाई-खर्चा और सभी बुकिंग दिखेंगी। नॉर्मल यूज़र को सिर्फ़ बुकिंग पेज दिखेगा।
-          </p>
-          <div id="usersControlList"></div>
+        <div class="more-subtabs">
+          <button type="button" class="more-sub-btn active" data-more="services">💄 सर्विस & फोटो</button>
+          <button type="button" class="more-sub-btn" data-more="users">👑 एडमिन कंट्रोल</button>
+          <button type="button" class="more-sub-btn" data-more="cats">📂 कैटेगरी</button>
         </div>
 
-        <div class="card">
-          <h3 class="card-title" style="color:var(--income);">💰 कमाई की कैटेगरी</h3>
-          <div class="inline-add">
-            <input type="text" id="newIncomeCat" placeholder="नई कमाई कैटेगरी लिखें..." maxlength="40" />
-            <button type="button" id="addIncomeCatBtn" class="btn-primary">+ जोड़ें</button>
+        <!-- MORE SECTION 1: ADD / EDIT SERVICE WITH IMAGE -->
+        <div id="more-panel-services" class="more-panel">
+          <div class="card">
+            <h3 class="card-title">💄 सर्विस, रेट और फोटो जोड़ें</h3>
+            <form id="addServiceForm">
+              <input type="hidden" id="editingServiceId" value="" />
+              <div class="field-group">
+                <label for="srvNameInput">सर्विस का नाम *</label>
+                <input type="text" id="srvNameInput" placeholder="जैसे: Bridal HD Makeup" required maxlength="50" />
+              </div>
+              <div class="field-group">
+                <label for="srvPriceInput">रेट / कीमत (₹ में) *</label>
+                <input type="number" id="srvPriceInput" placeholder="जैसे: 5000" min="1" required />
+              </div>
+              <div class="field-group">
+                <label for="srvDescInput">छोटा विवरण (वैकल्पिक)</label>
+                <input type="text" id="srvDescInput" placeholder="जैसे: हेयरस्टाइल + ड्रेपिंग शामिल" maxlength="80" />
+              </div>
+              <div class="field-group">
+                <label for="srvImageInput">सर्विस की फोटो लगाएं (Gallery से चुनें)</label>
+                <input type="file" id="srvImageInput" accept="image/*" style="padding:9px;" />
+                <div id="srvImagePreviewWrap" style="display:none; margin-top:10px; align-items:center; gap:10px;">
+                  <img id="srvImagePreview" src="" alt="Preview" style="width:74px; height:74px; border-radius:14px; object-fit:cover; border:2px solid var(--gold-dark);" />
+                  <button type="button" id="removeSrvImgBtn" class="btn-sm btn-red">❌ फोटो हटाएं</button>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="submit" id="srvSubmitBtn" class="btn-primary">+ सर्विस लिस्ट में जोड़ें</button>
+                <button type="button" id="srvCancelEditBtn" class="btn-sm btn-red" style="display:none; padding:0 16px; border-radius:15px;">रद्द करें</button>
+              </div>
+            </form>
+            <div id="adminServicesList" style="margin-top:16px;"></div>
           </div>
-          <div class="cat-list" id="incomeCatList"></div>
         </div>
 
-        <div class="card">
-          <h3 class="card-title" style="color:var(--expense);">🧾 खर्चे की कैटेगरी</h3>
-          <div class="inline-add">
-            <input type="text" id="newExpenseCat" placeholder="नई खर्चा कैटेगरी लिखें..." maxlength="40" />
-            <button type="button" id="addExpenseCatBtn" class="btn-primary">+ जोड़ें</button>
+        <!-- MORE SECTION 2: ADMIN ROLE CONTROL -->
+        <div id="more-panel-users" class="more-panel" style="display:none;">
+          <div class="card">
+            <h3 class="card-title">👑 यूज़र और एडमिन कंट्रोल</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:-6px;">
+              जिस यूज़र को <strong>Admin</strong> बनाएंगे, उसे डैशबोर्ड, कमाई-खर्चा और सभी बुकिंग दिखेंगी। नॉर्मल यूज़र को सिर्फ़ बुकिंग पेज दिखेगा।
+            </p>
+            <div id="usersControlList"></div>
           </div>
-          <div class="cat-list" id="expenseCatList"></div>
+        </div>
+
+        <!-- MORE SECTION 3: INCOME & EXPENSE CATEGORIES -->
+        <div id="more-panel-cats" class="more-panel" style="display:none;">
+          <div class="card">
+            <h3 class="card-title" style="color:var(--income);">💰 कमाई की कैटेगरी</h3>
+            <div class="inline-add">
+              <input type="text" id="newIncomeCat" placeholder="नई कमाई कैटेगरी लिखें..." maxlength="40" />
+              <button type="button" id="addIncomeCatBtn" class="btn-primary">+ जोड़ें</button>
+            </div>
+            <div class="cat-list" id="incomeCatList"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" style="color:var(--expense);">🧾 खर्चे की कैटेगरी</h3>
+            <div class="inline-add">
+              <input type="text" id="newExpenseCat" placeholder="नई खर्चा कैटेगरी लिखें..." maxlength="40" />
+              <button type="button" id="addExpenseCatBtn" class="btn-primary">+ जोड़ें</button>
+            </div>
+            <div class="cat-list" id="expenseCatList"></div>
+          </div>
         </div>
       </section>
 
-      <!-- CUSTOMER TAB 1: BOOK APPOINTMENT -->
+      <!-- CUSTOMER TAB 1: ATTRACTIVE VISUAL DASHBOARD & BOOKING -->
       <section id="view-cust-book" class="tab-view">
-        <div class="card">
-          <h3 class="card-title">✨ ऑनलाइन बुकिंग करें</h3>
-          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:-6px;">
-            नीचे से अपनी पसंदीदा सर्विस चुनें, तारीख और समय भरें।
-          </p>
+        <div class="cust-hero-banner">
+          <span class="cust-hero-badge">✨ Luxury Beauty Studio</span>
+          <h2 class="cust-hero-title">Surika's Glam Up</h2>
+          <p class="cust-hero-sub">अपनी पसंदीदा ब्यूटी सर्विस चुनें और घर बैठे अपॉइंटमेंट बुक करें।</p>
+        </div>
 
-          <label>1. सर्विस चुनें (रेट सहित)</label>
-          <div class="service-grid" id="customerServicesGrid"></div>
+        <div class="field-group" style="margin-bottom:12px;">
+          <input type="search" id="custServiceSearch" placeholder="🔍 सर्विस खोजें (Bridal, Facial, Hair Spa...)" />
+        </div>
+
+        <label style="margin-bottom:8px;">1. सर्विस चुनें (फोटो व रेट सहित)</label>
+        <div class="service-grid visual-grid" id="customerServicesGrid"></div>
+
+        <div class="card" id="bookingFormCard" style="margin-top:14px;">
+          <h3 class="card-title">📅 अपॉइंटमेंट डिटेल्स भरें</h3>
+
+          <div class="selected-srv-bar" id="selectedSrvSummary">
+            <span>चुनी गई सर्विस: <strong>-</strong></span>
+            <strong style="color:var(--gold-dark);">₹0</strong>
+          </div>
 
           <form id="customerBookingForm">
             <div class="field-group">
@@ -1439,7 +1473,7 @@
               <label for="bkNote">कोई खास संदेश (वैकल्पिक)</label>
               <input type="text" id="bkNote" placeholder="जैसे: घर पर सर्विस चाहिए या पार्लर में" maxlength="120" />
             </div>
-            <button type="submit" class="btn-primary" id="submitBookingBtn">📅 बुकिंग कन्फ़र्म करें</button>
+            <button type="submit" class="btn-primary" id="submitBookingBtn">✨ बुकिंग कन्फ़र्म करें</button>
           </form>
         </div>
       </section>
@@ -1451,7 +1485,6 @@
           <div id="customerBookingsList"></div>
         </div>
       </section>
-
     </main>
 
     <!-- Bottom Navigation -->
