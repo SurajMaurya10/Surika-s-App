@@ -1119,6 +1119,44 @@
             <input type="search" id="searchInput" placeholder="🔍 नाम, कैटेगरी, तारीख या UPI खोजें..." />
           </div>
           <button type="button" id="exportCsvBtn" class="btn-primary">⬇️ पूरा हिसाब डाउनलोड करें (Excel/CSV)</button>
+          <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(212,175,55,0.3); border-radius: 14px; padding: 14px; margin-top: 12px;">
+  <div style="color: #e5c158; font-weight: bold; font-size: 14px; margin-bottom: 10px;">
+    📄 कस्टम समय का PDF हिसाब डाउनलोड करें
+  </div>
+
+  <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+    <select id="pdfFilterType" onchange="togglePdfInputs()" style="flex: 1; padding: 10px; border-radius: 8px; background: #1a1a1a; color: #fff; border: 1px solid #444;">
+      <option value="duration">पिछले दिन / महीने / साल</option>
+      <option value="custom">तारीख से तारीख (Date Range)</option>
+      <option value="all">पूरा रिकॉर्ड (All Time)</option>
+    </select>
+  </div>
+
+  <div id="pdfDurationBox" style="display: flex; gap: 8px; margin-bottom: 10px;">
+    <input type="number" id="pdfDurationValue" value="7" min="1" placeholder="संख्या लिखें" style="width: 45%; padding: 10px; border-radius: 8px; background: #1a1a1a; color: #fff; border: 1px solid #444;">
+    <select id="pdfDurationUnit" style="width: 55%; padding: 10px; border-radius: 8px; background: #1a1a1a; color: #fff; border: 1px solid #444;">
+      <option value="days">दिन (Days)</option>
+      <option value="months">महीने (Months)</option>
+      <option value="years">साल (Years)</option>
+    </select>
+  </div>
+
+  <div id="pdfCustomDateBox" style="display: none; gap: 8px; margin-bottom: 10px;">
+    <div style="flex: 1;">
+      <label style="font-size: 11px; color: #aaa;">कब से (From):</label>
+      <input type="date" id="pdfFromDate" style="width: 100%; padding: 8px; border-radius: 8px; background: #1a1a1a; color: #fff; border: 1px solid #444;">
+    </div>
+    <div style="flex: 1;">
+      <label style="font-size: 11px; color: #aaa;">कब तक (To):</label>
+      <input type="date" id="pdfToDate" style="width: 100%; padding: 8px; border-radius: 8px; background: #1a1a1a; color: #fff; border: 1px solid #444;">
+    </div>
+  </div>
+
+  <button type="button" onclick="downloadFilteredPDF()" style="width: 100%; padding: 12px; border-radius: 10px; border: none; background: linear-gradient(135deg, #d4af37, #aa8220); color: #000; font-weight: bold; font-size: 15px; cursor: pointer;">
+    📥 PDF रिपोर्ट डाउनलोड करें
+  </button>
+</div>
+
         </div>
         <div id="entriesContainer"></div>
       </section>
