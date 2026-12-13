@@ -16,7 +16,8 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-    <!-- Google Search Site Name, Logo & Description -->
+
+  <!-- Google Search Site Name, Logo & Description -->
   <meta name="description" content="Surika’s Glam Up by Samarthika - Bridal HD Makeup, Party Makeup, Facial, Hair Spa & Beauty Parlour Online Appointment Booking." />
   <meta property="og:site_name" content="Surika’s Glam Up" />
   <meta property="og:title" content="Surika’s Glam Up - Beauty Parlour & Makeup Studio" />
@@ -24,7 +25,6 @@
   <meta property="og:image" content="https://surikasglamup.netlify.app/icon-512.png" />
   <meta property="og:url" content="https://surikasglamup.netlify.app/" />
   <link rel="canonical" href="https://surikasglamup.netlify.app/" />
-
 
   <script type="application/ld+json">
   {
@@ -46,7 +46,6 @@
     "url": "https://surikasglamup.netlify.app/"
   }
   </script>
-
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -166,8 +165,8 @@
       text-transform: uppercase;
     }
 
-    /* Auth Screen */
-    #authScreen {
+    /* Auth & Verify Screens */
+    #authScreen, #verifyEmailScreen {
       min-height: 100dvh;
       display: none;
       align-items: center;
@@ -235,7 +234,7 @@
     /* Main App Layout */
     #appShell {
       display: none;
-      padding-bottom: calc(92px + var(--safe-bottom));
+      padding-bottom: calc(105px + var(--safe-bottom));
     }
 
     .app-header {
@@ -734,50 +733,135 @@
       cursor: pointer;
     }
 
-    /* Service Cards for Customer Booking */
-    .service-grid {
+    /* Visual Customer UI & Service Cards */
+    .cust-hero-banner {
+      background: linear-gradient(135deg, #161412 0%, #2d251b 60%, #433219 100%);
+      border: 1.5px solid rgba(230, 199, 120, 0.45);
+      border-radius: 22px;
+      padding: 18px 16px;
+      color: #faf6ef;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+    }
+    .cust-hero-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: rgba(230, 199, 120, 0.2);
+      color: #e6c778;
+      border: 1px solid rgba(230, 199, 120, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .cust-hero-title {
+      margin: 0;
+      font-size: 1.35rem;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .cust-hero-sub {
+      margin: 4px 0 0;
+      font-size: 0.8rem;
+      color: #e5dccb;
+      opacity: 0.92;
+    }
+    .service-grid.visual-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 14px;
     }
-
-    .service-option {
+    .visual-srv-card {
       border: 2px solid var(--border);
-      background: var(--surface-soft);
-      border-radius: 15px;
-      padding: 12px;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 0;
+      overflow: hidden;
       text-align: left;
       cursor: pointer;
-      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.2s ease;
     }
-
-    .service-option.selected {
+    .visual-srv-card.selected {
       border-color: var(--gold-dark);
-      background: rgba(184, 146, 63, 0.16);
-      box-shadow: 0 4px 12px rgba(184, 146, 63, 0.2);
+      box-shadow: 0 8px 22px rgba(184, 146, 63, 0.32);
     }
-
+    .srv-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 118px;
+      background: linear-gradient(135deg, #26211b 0%, #3d3121 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .srv-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .srv-img-placeholder {
+      font-size: 2.2rem;
+    }
+    .srv-price-pill {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(18, 17, 16, 0.88);
+      color: #e6c778;
+      border: 1px solid rgba(230, 199, 120, 0.55);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .srv-check-pill {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--gold-grad);
+      color: #161412;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .srv-card-body {
+      padding: 10px 11px 12px;
+      flex: 1;
+    }
     .srv-name {
       font-weight: 700;
       font-size: 0.92rem;
       color: var(--text);
     }
-
-    .srv-price {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--gold-dark);
-      margin-top: 4px;
-    }
-
     .srv-desc {
       font-size: 0.74rem;
       color: var(--text-muted);
       margin-top: 3px;
     }
+    .selected-srv-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(184, 146, 63, 0.14);
+      border: 1.5px solid var(--gold-dark);
+      border-radius: 14px;
+      padding: 10px 13px;
+      margin-bottom: 13px;
+      font-size: 0.85rem;
+    }
 
-    /* Booking Cards */
+    /* Booking & Ticket Cards */
     .booking-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -786,11 +870,9 @@
       margin-bottom: 11px;
       box-shadow: var(--shadow);
     }
-
     .booking-card.unread {
       border-left: 5px solid #ef4444;
     }
-
     .status-badge {
       display: inline-block;
       font-size: 0.72rem;
@@ -798,7 +880,6 @@
       padding: 3px 10px;
       border-radius: 999px;
     }
-
     .st-pending { background: var(--warn-bg); color: var(--warn); }
     .st-confirmed { background: var(--income-bg); color: var(--income); }
     .st-completed { background: rgba(184, 146, 63, 0.2); color: var(--gold-dark); }
@@ -811,6 +892,33 @@
       margin-top: 11px;
       padding-top: 10px;
       border-top: 1px dashed var(--border);
+    }
+
+    /* More Subtabs */
+    .more-subtabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .more-sub-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 9px 2px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .more-sub-btn.active {
+      background: var(--black-grad);
+      color: var(--gold-light);
     }
 
     /* Category Chips */
@@ -878,7 +986,7 @@
     }
 
     .bottom-nav.admin-grid { grid-template-columns: repeat(5, 1fr); }
-    .bottom-nav.cust-grid { grid-template-columns: repeat(2, 1fr); }
+    .bottom-nav.cust-grid { grid-template-columns: repeat(3, 1fr); }
 
     .nav-btn {
       position: relative;
@@ -920,7 +1028,7 @@
     #toast {
       position: fixed;
       left: 50%;
-      bottom: calc(88px + var(--safe-bottom));
+      bottom: calc(105px + var(--safe-bottom));
       transform: translateX(-50%) translateY(20px);
       background: #181512;
       color: #e6c778;
@@ -953,157 +1061,6 @@
       margin-top: 10px;
       font-weight: 600;
     }
-/* --- Attractive Customer UI & Service Image Cards --- */
-    .cust-hero-banner {
-      background: linear-gradient(135deg, #161412 0%, #2d251b 60%, #433219 100%);
-      border: 1.5px solid rgba(230, 199, 120, 0.45);
-      border-radius: 22px;
-      padding: 18px 16px;
-      color: #faf6ef;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
-      position: relative;
-      overflow: hidden;
-    }
-    .cust-hero-badge {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      background: rgba(230, 199, 120, 0.2);
-      color: #e6c778;
-      border: 1px solid rgba(230, 199, 120, 0.45);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .cust-hero-title {
-      margin: 0;
-      font-size: 1.35rem;
-      background: var(--gold-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .cust-hero-sub {
-      margin: 4px 0 0;
-      font-size: 0.8rem;
-      color: #e5dccb;
-      opacity: 0.92;
-    }
-    .service-grid.visual-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .visual-srv-card {
-      border: 2px solid var(--border);
-      background: var(--surface);
-      border-radius: 18px;
-      padding: 0;
-      overflow: hidden;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow);
-      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .visual-srv-card:active {
-      transform: scale(0.98);
-    }
-    .visual-srv-card.selected {
-      border-color: var(--gold-dark);
-      box-shadow: 0 8px 22px rgba(184, 146, 63, 0.32);
-    }
-    .srv-img-wrap {
-      position: relative;
-      width: 100%;
-      height: 118px;
-      background: linear-gradient(135deg, #26211b 0%, #3d3121 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .srv-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .srv-img-placeholder {
-      font-size: 2.2rem;
-      opacity: 0.9;
-    }
-    .srv-price-pill {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      background: rgba(18, 17, 16, 0.88);
-      color: #e6c778;
-      border: 1px solid rgba(230, 199, 120, 0.55);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .srv-check-pill {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: var(--gold-grad);
-      color: #161412;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-    }
-    .srv-card-body {
-      padding: 10px 11px 12px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .selected-srv-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(184, 146, 63, 0.14);
-      border: 1.5px solid var(--gold-dark);
-      border-radius: 14px;
-      padding: 10px 13px;
-      margin-bottom: 13px;
-      font-size: 0.85rem;
-    }
-    .more-subtabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: var(--surface);
-      padding: 6px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-    .more-sub-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 9px 4px;
-      border-radius: 12px;
-      cursor: pointer;
-    }
-    .more-sub-btn.active {
-      background: var(--black-grad);
-      color: var(--gold-light);
-    }
-
   </style>
 </head>
 <body>
@@ -1137,7 +1094,7 @@
           <input type="tel" id="authPhone" placeholder="जैसे: 9876543210" maxlength="15" />
         </div>
         <div class="field-group">
-          <label for="authEmail">ईमेल (Email)</label>
+          <label for="authEmail">ईमेल (Real Gmail ID)</label>
           <input type="email" id="authEmail" placeholder="example@gmail.com" required autocomplete="email" />
         </div>
         <div class="field-group">
@@ -1146,17 +1103,18 @@
         </div>
         <button type="submit" class="btn-primary" id="authSubmitBtn">✨ अंदर जाएं (Login)</button>
         <div id="authError" class="err-msg"></div>
-                <div id="forgotPassWrap" style="margin-top:12px; text-align:right;">
+
+        <div id="forgotPassWrap" style="margin-top:12px; text-align:right;">
           <button type="button" id="forgotPassBtn" style="background:none; border:none; color:var(--gold-dark); font-family:inherit; font-size:0.84rem; font-weight:600; cursor:pointer; text-decoration:underline;">
             🔑 पासवर्ड भूल गए? (Forgot Password)
           </button>
         </div>
-
       </form>
     </div>
   </section>
-    <!-- Email Verification Screen -->
-  <section id="verifyEmailScreen" style="min-height:100dvh; display:none; align-items:center; justify-content:center; padding:24px 18px; background:var(--bg);">
+
+  <!-- Email Verification Screen -->
+  <section id="verifyEmailScreen">
     <div class="auth-card">
       <div style="font-size:3rem; margin-bottom:8px;">📧</div>
       <h2 style="margin:0 0 8px; font-size:1.45rem;">ईमेल वेरिफाई करें</h2>
@@ -1169,7 +1127,6 @@
       <button type="button" class="btn-sm btn-red" id="verifyLogoutBtn" style="width:100%; padding:10px; border-radius:14px;">बाहर जाएं (Logout)</button>
     </div>
   </section>
-
 
   <!-- Main App -->
   <div id="appShell">
@@ -1363,7 +1320,7 @@
         <div id="entriesContainer"></div>
       </section>
 
-      <!-- ADMIN TAB 4: CUSTOMER BOOKINGS ONLY -->
+      <!-- ADMIN TAB 4: CUSTOMER BOOKINGS -->
       <section id="view-admin-bookings" class="tab-view">
         <div class="card">
           <h3 class="card-title">
@@ -1374,11 +1331,12 @@
         </div>
       </section>
 
-      <!-- ADMIN TAB 5: MORE OPTIONS (SERVICES + USERS + CATEGORIES) -->
+      <!-- ADMIN TAB 5: MORE OPTIONS (SERVICES + TICKETS + USERS + CATEGORIES + PASSWORD) -->
       <section id="view-admin-settings" class="tab-view">
         <div class="more-subtabs">
-          <button type="button" class="more-sub-btn active" data-more="services">💄 सर्विस & फोटो</button>
-          <button type="button" class="more-sub-btn" data-more="users">👑 एडमिन कंट्रोल</button>
+          <button type="button" class="more-sub-btn active" data-more="services">💄 सर्विस</button>
+          <button type="button" class="more-sub-btn" data-more="tickets">🎫 टिकट</button>
+          <button type="button" class="more-sub-btn" data-more="users">👑 एडमिन</button>
           <button type="button" class="more-sub-btn" data-more="cats">📂 कैटेगरी</button>
         </div>
 
@@ -1417,18 +1375,41 @@
           </div>
         </div>
 
-        <!-- MORE SECTION 2: ADMIN ROLE CONTROL -->
+        <!-- MORE SECTION 2: CUSTOMER SUPPORT TICKETS -->
+        <div id="more-panel-tickets" class="more-panel" style="display:none;">
+          <div class="card">
+            <h3 class="card-title">🎫 कस्टमर हेल्प टिकट (Support Queries)</h3>
+            <div id="adminTicketsList"></div>
+          </div>
+        </div>
+
+        <!-- MORE SECTION 3: ADMIN ROLE CONTROL & PASSWORD CHANGE -->
         <div id="more-panel-users" class="more-panel" style="display:none;">
+          <div class="card">
+            <h3 class="card-title">🔐 अपना पासवर्ड बदलें (Direct Change)</h3>
+            <form id="adminChangePassForm">
+              <div class="field-group">
+                <label for="oldAdminPass">पुराना पासवर्ड (Current Password) *</label>
+                <input type="password" id="oldAdminPass" placeholder="••••••" required />
+              </div>
+              <div class="field-group">
+                <label for="newAdminPass">नया पासवर्ड (कम से कम 6 अक्षर) *</label>
+                <input type="password" id="newAdminPass" placeholder="••••••" minlength="6" required />
+              </div>
+              <button type="submit" class="btn-primary" id="changePassSubmitBtn">🔑 पासवर्ड अपडेट करें</button>
+            </form>
+          </div>
+
           <div class="card">
             <h3 class="card-title">👑 यूज़र और एडमिन कंट्रोल</h3>
             <p style="font-size:0.8rem; color:var(--text-muted); margin-top:-6px;">
-              जिस यूज़र को <strong>Admin</strong> बनाएंगे, उसे डैशबोर्ड, कमाई-खर्चा और सभी बुकिंग दिखेंगी। नॉर्मल यूज़र को सिर्फ़ बुकिंग पेज दिखेगा।
+              जिस यूज़र को <strong>Admin</strong> बनाएंगे, उसे पूरा हिसाब दिखेगा। किसी यूज़र का पासवर्ड रीसेट करने के लिए <strong>Reset Link</strong> दबाएं।
             </p>
             <div id="usersControlList"></div>
           </div>
         </div>
 
-        <!-- MORE SECTION 3: INCOME & EXPENSE CATEGORIES -->
+        <!-- MORE SECTION 4: INCOME & EXPENSE CATEGORIES -->
         <div id="more-panel-cats" class="more-panel" style="display:none;">
           <div class="card">
             <h3 class="card-title" style="color:var(--income);">💰 कमाई की कैटेगरी</h3>
@@ -1448,22 +1429,6 @@
             <div class="cat-list" id="expenseCatList"></div>
           </div>
         </div>
-                <!-- MORE SECTION 4: DIRECT ADMIN PASSWORD CHANGE -->
-        <div class="card" style="margin-top:14px;">
-          <h3 class="card-title">🔐 अपना पासवर्ड बदलें (Admin Password)</h3>
-          <form id="adminChangePassForm">
-            <div class="field-group">
-              <label for="oldAdminPass">पुराना पासवर्ड (Current Password) *</label>
-              <input type="password" id="oldAdminPass" placeholder="••••••" required />
-            </div>
-            <div class="field-group">
-              <label for="newAdminPass">नया पासवर्ड (कम से कम 6 अक्षर) *</label>
-              <input type="password" id="newAdminPass" placeholder="••••••" minlength="6" required />
-            </div>
-            <button type="submit" class="btn-primary" id="changePassSubmitBtn">🔑 पासवर्ड अपडेट करें</button>
-          </form>
-        </div>
-
       </section>
 
       <!-- CUSTOMER TAB 1: ATTRACTIVE VISUAL DASHBOARD & BOOKING -->
@@ -1524,6 +1489,37 @@
           <div id="customerBookingsList"></div>
         </div>
       </section>
+
+      <!-- CUSTOMER TAB 3: HELP & TICKET RAISE -->
+      <section id="view-cust-help" class="tab-view">
+        <div class="card">
+          <h3 class="card-title">🆘 हेल्प और सपोर्ट (Raise Ticket)</h3>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:-6px;">
+            बुकिंग, सर्विस रेट या किसी भी समस्या के लिए टिकट भेजें—हमारी टीम जल्द जवाब देगी।
+          </p>
+          <form id="raiseTicketForm">
+            <div class="field-group">
+              <label for="tkSubject">विषय (Query Topic) *</label>
+              <select id="tkSubject" required>
+                <option value="Booking Time / Date Change">बुकिंग समय या तारीख बदलनी है</option>
+                <option value="Service Price / Package Inquiry">सर्विस रेट या पैकेज की जानकारी</option>
+                <option value="Home Service Inquiry">होम सर्विस के बारे में पूछना है</option>
+                <option value="Other Help / Complaint">अन्य सहायता / शिकायत</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="tkMessage">अपनी समस्या या सवाल विस्तार से लिखें *</label>
+              <textarea id="tkMessage" rows="3" placeholder="यहाँ लिखें..." required maxlength="300"></textarea>
+            </div>
+            <button type="submit" class="btn-primary" id="submitTicketBtn">📩 टिकट सबमिट करें</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">📌 मेरे पुराने टिकट और जवाब</h3>
+          <div id="customerTicketsList"></div>
+        </div>
+      </section>
     </main>
 
     <!-- Bottom Navigation -->
@@ -1539,7 +1535,12 @@
       onAuthStateChanged,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
-      signOut
+      signOut,
+      sendEmailVerification,
+      sendPasswordResetEmail,
+      EmailAuthProvider,
+      reauthenticateWithCredential,
+      updatePassword
     } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
     import {
       initializeFirestore,
@@ -1582,6 +1583,7 @@
     const ENTRIES_COL = collection(db, "parlours", "surika", "entries");
     const BOOKINGS_COL = collection(db, "parlours", "surika", "bookings");
     const USERS_COL = collection(db, "parlours", "surika", "users");
+    const TICKETS_COL = collection(db, "parlours", "surika", "tickets");
 
     const DEFAULT_INCOME_CATS = [
       "Facial", "Hair Cut", "Bridal Makeup", "Waxing",
@@ -1605,6 +1607,7 @@
     let superAdminUid = "";
     let entries = [];
     let bookings = [];
+    let tickets = [];
     let services = [...DEFAULT_SERVICES];
     let allUsers = [];
     let incomeCategories = [...DEFAULT_INCOME_CATS];
@@ -1617,6 +1620,7 @@
     let knownBookingIds = new Set();
     let initialBookingsLoaded = false;
     let deferredInstallPrompt = null;
+    let currentServiceImageBase64 = "";
 
     const $ = (id) => document.getElementById(id);
 
@@ -1673,7 +1677,7 @@
     }
 
     window.addEventListener("load", () => {
-      setTimeout(() => $("splashScreen").classList.add("hide"), 1800);
+      setTimeout(() => $("splashScreen").classList.add("hide"), 1600);
     });
 
     function updateSyncBadge(fromCache = false) {
@@ -1705,6 +1709,7 @@
       $("tabSignupMode").classList.remove("active");
       $("signupNameGroup").style.display = "none";
       $("signupPhoneGroup").style.display = "none";
+      $("forgotPassWrap").style.display = "block";
       $("authSubmitBtn").textContent = "✨ अंदर जाएं (Login)";
       $("authError").textContent = "";
     });
@@ -1715,8 +1720,29 @@
       $("tabLoginMode").classList.remove("active");
       $("signupNameGroup").style.display = "block";
       $("signupPhoneGroup").style.display = "block";
+      $("forgotPassWrap").style.display = "none";
       $("authSubmitBtn").textContent = "✨ नया अकाउंट बनाएं";
       $("authError").textContent = "";
+    });
+
+    $("forgotPassBtn").addEventListener("click", async () => {
+      const email = $("authEmail").value.trim();
+      const errBox = $("authError");
+      if (!email) {
+        errBox.style.color = "var(--loss)";
+        errBox.textContent = "⚠️ पहले ऊपर अपना Email लिखें, फिर Forgot Password दबाएं।";
+        $("authEmail").focus();
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        errBox.style.color = "var(--income)";
+        errBox.textContent = "✅ पासवर्ड रीसेट लिंक आपकी Gmail पर भेज दिया गया है! (Spam फ़ोल्डर भी चेक करें)";
+        showToast("📧 पासवर्ड रीसेट लिंक भेज दिया गया");
+      } catch (err) {
+        errBox.style.color = "var(--loss)";
+        errBox.textContent = "❌ यह ईमेल रजिस्टर नहीं है या गलत है।";
+      }
     });
 
     $("authForm").addEventListener("submit", async (e) => {
@@ -1727,6 +1753,7 @@
       const phone = $("authPhone").value.trim();
       const errBox = $("authError");
       const btn = $("authSubmitBtn");
+      errBox.style.color = "var(--loss)";
       errBox.textContent = "";
       btn.disabled = true;
 
@@ -1741,6 +1768,8 @@
             role: "customer",
             createdAt: serverTimestamp()
           });
+          await sendEmailVerification(cred.user).catch(() => {});
+          showToast("📧 वेरिफिकेशन लिंक आपकी Gmail पर भेजा गया है!");
         } else {
           await signInWithEmailAndPassword(auth, email, pass);
         }
@@ -1759,6 +1788,31 @@
       }
     });
 
+    $("checkVerifiedBtn").addEventListener("click", async () => {
+      if (!auth.currentUser) return;
+      await auth.currentUser.reload();
+      if (auth.currentUser.emailVerified) {
+        showToast("🎉 ईमेल वेरिफाई हो गया!");
+        window.location.reload();
+      } else {
+        showToast("⚠️ अभी वेरिफाई नहीं हुआ है। Gmail में जाकर लिंक पर क्लिक करें।");
+      }
+    });
+
+    $("resendVerifyBtn").addEventListener("click", async () => {
+      if (!auth.currentUser) return;
+      try {
+        await sendEmailVerification(auth.currentUser);
+        showToast("📧 नया वेरिफिकेशन लिंक Gmail पर भेज दिया गया");
+      } catch (e) {
+        showToast("⏳ कृपया 1 मिनट रुककर दोबारा कोशिश करें");
+      }
+    });
+
+    $("verifyLogoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
     $("logoutBtn").addEventListener("click", async () => {
       if (confirm("क्या आप लॉगआउट करना चाहते हैं?")) {
         await signOut(auth);
@@ -1769,13 +1823,29 @@
       clearSubscriptions();
       if (!user) {
         currentUser = null;
+        activeTab = "";
         $("appShell").style.display = "none";
+        $("verifyEmailScreen").style.display = "none";
         $("authScreen").style.display = "flex";
+        return;
+      }
+
+      // Check real email verification for new signups
+      const createdTime = new Date(user.metadata?.creationTime || 0).getTime();
+      const enforceFrom = new Date("2026-12-13T17:00:00Z").getTime();
+
+      if (!user.emailVerified && createdTime >= enforceFrom) {
+        currentUser = user;
+        $("authScreen").style.display = "none";
+        $("appShell").style.display = "none";
+        $("verifyEmailScreen").style.display = "flex";
+        $("verifyUserEmail").textContent = user.email || "";
         return;
       }
 
       currentUser = user;
       $("authScreen").style.display = "none";
+      $("verifyEmailScreen").style.display = "none";
       $("appShell").style.display = "block";
       $("roleBadge").textContent = "⏳ चेक हो रहा है...";
 
@@ -1854,7 +1924,7 @@
             <span class="ico">📅</span><span>बुकिंग</span>
             <span class="nav-dot" id="navBookingDot">0</span>
           </button>
-          <button type="button" class="nav-btn" data-tab="admin-settings"><span class="ico">👑</span><span>एडमिन</span></button>
+          <button type="button" class="nav-btn" data-tab="admin-settings"><span class="ico">⚙️</span><span>More</span></button>
         `;
         bindNavEvents();
         switchTab("dashboard");
@@ -1868,6 +1938,7 @@
         nav.innerHTML = `
           <button type="button" class="nav-btn active" data-tab="cust-book"><span class="ico">💄</span><span>ऑनलाइन बुकिंग</span></button>
           <button type="button" class="nav-btn" data-tab="cust-mybookings"><span class="ico">📋</span><span>मेरी बुकिंग</span></button>
+          <button type="button" class="nav-btn" data-tab="cust-help"><span class="ico">🆘</span><span>Help</span></button>
         `;
         bindNavEvents();
         switchTab("cust-book");
@@ -1898,6 +1969,17 @@
 
     $("bellBtn").addEventListener("click", () => switchTab("admin-bookings"));
     $("liveAlertBanner").addEventListener("click", () => switchTab("admin-bookings"));
+
+    document.querySelectorAll(".more-sub-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".more-sub-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.more;
+        document.querySelectorAll(".more-panel").forEach((p) => {
+          p.style.display = (p.id === `more-panel-${target}`) ? "block" : "none";
+        });
+      });
+    });
 
     function initAdminDefaults() {
       if (!$("monthPicker").value) $("monthPicker").value = getCurrentMonthStr();
@@ -1971,6 +2053,14 @@
         }
 
         renderAdminBookings();
+      }));
+
+      unsubscribers.push(onSnapshot(TICKETS_COL, (snap) => {
+        const list = [];
+        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        tickets = list;
+        renderAdminTicketsList();
       }));
 
       unsubscribers.push(onSnapshot(USERS_COL, (snap) => {
@@ -2082,23 +2172,149 @@
       showToast("✅ सभी नोटिफिकेशन पढ़े जा चुके हैं");
     });
 
+    // Admin Support Tickets Render & Resolve
+    function renderAdminTicketsList() {
+      const box = $("adminTicketsList");
+      if (!box) return;
+      if (!tickets.length) {
+        box.innerHTML = `<div class="empty-state">अभी कोई हेल्प टिकट नहीं आया है।</div>`;
+        return;
+      }
+
+      box.innerHTML = tickets.map((t) => {
+        const isOpen = t.status !== "resolved";
+        return `
+          <div class="booking-card ${isOpen ? "unread" : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <strong style="font-size:0.96rem;">👤 ${escapeHTML(t.customerName || "Customer")}</strong>
+                <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHTML(t.customerEmail || "")}</div>
+                <div style="font-size:0.86rem; color:var(--gold-dark); font-weight:700; margin-top:4px;">📌 ${escapeHTML(t.subject)}</div>
+              </div>
+              <span class="status-badge ${isOpen ? "st-pending" : "st-confirmed"}">${isOpen ? "⏳ Open" : "✅ Resolved"}</span>
+            </div>
+            <div style="font-size:0.86rem; margin-top:8px; background:var(--surface-soft); padding:9px 11px; border-radius:11px;">
+              ${escapeHTML(t.message)}
+            </div>
+            ${t.adminReply ? `
+              <div style="font-size:0.82rem; margin-top:7px; color:var(--income); font-weight:600;">
+                💬 आपका जवाब: ${escapeHTML(t.adminReply)}
+              </div>
+            ` : ""}
+            ${isOpen ? `
+              <div style="margin-top:10px; display:flex; gap:6px;">
+                <input type="text" id="reply_${escapeHTML(t.id)}" placeholder="कस्टमर के लिए जवाब लिखें..." style="padding:8px 11px; font-size:0.85rem;" />
+                <button type="button" class="btn-sm btn-green" data-resolve-tk="${escapeHTML(t.id)}" style="flex-shrink:0;">✅ Resolve</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      box.querySelectorAll("button[data-resolve-tk]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const tkId = btn.dataset.resolveTk;
+          const replyInput = document.getElementById("reply_" + tkId);
+          const replyText = replyInput ? replyInput.value.trim() : "";
+          if (!replyText) {
+            showToast("⚠️ पहले कस्टमर के लिए जवाब लिखें");
+            if (replyInput) replyInput.focus();
+            return;
+          }
+          await updateDoc(doc(TICKETS_COL, tkId), {
+            status: "resolved",
+            adminReply: replyText,
+            resolvedAt: serverTimestamp()
+          });
+          showToast("✅ टिकट Resolve कर दिया गया!");
+        });
+      });
+    }
+
+    // Service Image Compression, Add & Edit
+    function compressServiceImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 480;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.onerror = () => resolve("");
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    $("srvImageInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      showToast("⏳ फोटो तैयार हो रही है...");
+      currentServiceImageBase64 = await compressServiceImage(file);
+      if (currentServiceImageBase64) {
+        $("srvImagePreview").src = currentServiceImageBase64;
+        $("srvImagePreviewWrap").style.display = "flex";
+        showToast("✅ फोटो लग गई");
+      }
+    });
+
+    $("removeSrvImgBtn").addEventListener("click", () => {
+      currentServiceImageBase64 = "";
+      $("srvImageInput").value = "";
+      $("srvImagePreviewWrap").style.display = "none";
+    });
+
+    function resetServiceForm() {
+      currentServiceImageBase64 = "";
+      $("editingServiceId").value = "";
+      $("srvNameInput").value = "";
+      $("srvPriceInput").value = "";
+      $("srvDescInput").value = "";
+      $("srvImageInput").value = "";
+      $("srvImagePreviewWrap").style.display = "none";
+      $("srvSubmitBtn").textContent = "+ सर्विस लिस्ट में जोड़ें";
+      $("srvCancelEditBtn").style.display = "none";
+    }
+
+    $("srvCancelEditBtn").addEventListener("click", resetServiceForm);
+
     $("addServiceForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const editId = $("editingServiceId").value.trim();
       const name = $("srvNameInput").value.trim();
       const price = parseFloat($("srvPriceInput").value);
       const desc = $("srvDescInput").value.trim();
       if (!name || !price || price <= 0) return;
 
-      const updated = [
-        ...services,
-        { id: "srv_" + Date.now(), name, price, desc }
-      ];
-      $("srvNameInput").value = "";
-      $("srvPriceInput").value = "";
-      $("srvDescInput").value = "";
+      let updated;
+      if (editId) {
+        updated = services.map((s) =>
+          s.id === editId ? { ...s, name, price, desc, image: currentServiceImageBase64 } : s
+        );
+      } else {
+        updated = [
+          ...services,
+          { id: "srv_" + Date.now(), name, price, desc, image: currentServiceImageBase64 }
+        ];
+      }
 
+      resetServiceForm();
       await setDoc(SERVICES_DOC, { list: updated });
-      showToast("✅ नई बुकिंग सर्विस जुड़ गई");
+      showToast(editId ? "✅ सर्विस अपडेट हो गई" : "✅ नई सर्विस जुड़ गई");
     });
 
     function renderAdminServicesList() {
@@ -2109,103 +2325,42 @@
       }
       box.innerHTML = services.map((s) => `
         <div class="entry-item" style="margin-bottom:8px;">
-          <div class="entry-left">
-            <div class="entry-cat">💄 ${escapeHTML(s.name)} — <span style="color:var(--gold-dark);">${formatINR(s.price)}</span></div>
-            ${s.desc ? `<div class="entry-date">${escapeHTML(s.desc)}</div>` : ""}
-          </div>
-          <button type="button" class="del-btn" data-sid="${escapeHTML(s.id)}" title="हटाएं">🗑</button>
-        </div>
-      `).join("");
-
-      box.querySelectorAll("button[data-sid]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const sid = btn.dataset.sid;
-          if (!confirm("यह सर्विस लिस्ट से हटाएं?")) return;
-          const updated = services.filter((x) => x.id !== sid);
-          await setDoc(SERVICES_DOC, { list: updated });
-          showToast("🗑 सर्विस हटा दी गई");
-        });
-      });
-    }
-        // --- सर्विस Edit करने का अपडेटेड फ़ंक्शन ---
-    const srvForm = document.getElementById("addServiceForm");
-    if (srvForm) {
-      const freshForm = srvForm.cloneNode(true);
-      srvForm.parentNode.replaceChild(freshForm, srvForm);
-
-      freshForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const editId = document.getElementById("editingServiceId").value.trim();
-        const name = document.getElementById("srvNameInput").value.trim();
-        const price = parseFloat(document.getElementById("srvPriceInput").value);
-        const desc = document.getElementById("srvDescInput").value.trim();
-        if (!name || !price || price <= 0) return;
-
-        let updated;
-        if (editId) {
-          updated = services.map((s) =>
-            s.id === editId ? { ...s, name, price, desc } : s
-          );
-        } else {
-          updated = [
-            ...services,
-            { id: "srv_" + Date.now(), name, price, desc }
-          ];
-        }
-
-        window.resetServiceForm();
-        await setDoc(SERVICES_DOC, { list: updated });
-        showToast(editId ? "✅ सर्विस अपडेट हो गई" : "✅ नई बुकिंग सर्विस जुड़ गई");
-      });
-    }
-
-    window.resetServiceForm = function () {
-      document.getElementById("editingServiceId").value = "";
-      document.getElementById("srvNameInput").value = "";
-      document.getElementById("srvPriceInput").value = "";
-      document.getElementById("srvDescInput").value = "";
-      document.getElementById("srvSubmitBtn").textContent = "+ सर्विस लिस्ट में जोड़ें";
-      document.getElementById("srvCancelEditBtn").style.display = "none";
-    };
-
-    const cancelEditBtn = document.getElementById("srvCancelEditBtn");
-    if (cancelEditBtn) {
-      cancelEditBtn.addEventListener("click", window.resetServiceForm);
-    }
-
-    renderAdminServicesList = function () {
-      const box = document.getElementById("adminServicesList");
-      if (!services.length) {
-        box.innerHTML = `<div class="empty-state">कोई सर्विस नहीं जोड़ी गई है।</div>`;
-        return;
-      }
-      box.innerHTML = services.map((s) => `
-        <div class="entry-item" style="margin-bottom:8px;">
-          <div class="entry-left">
-            <div class="entry-cat">💄 ${escapeHTML(s.name)} — <span style="color:var(--gold-dark);">${formatINR(s.price)}</span></div>
-            ${s.desc ? `<div class="entry-date">${escapeHTML(s.desc)}</div>` : ""}
+          <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
+            ${s.image
+              ? `<img src="${s.image}" alt="" style="width:48px; height:48px; border-radius:12px; object-fit:cover; flex-shrink:0; border:1px solid var(--border);" />`
+              : `<div style="width:48px; height:48px; border-radius:12px; background:var(--surface-soft); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">💄</div>`
+            }
+            <div class="entry-left">
+              <div class="entry-cat">${escapeHTML(s.name)} — <span style="color:var(--gold-dark);">${formatINR(s.price)}</span></div>
+              ${s.desc ? `<div class="entry-date">${escapeHTML(s.desc)}</div>` : ""}
+            </div>
           </div>
           <div style="display:flex; gap:6px; flex-shrink:0;">
-            <button type="button" class="btn-sm btn-gold" data-edit-sid="${escapeHTML(s.id)}" title="Edit करें">✏️ Edit</button>
-            <button type="button" class="del-btn" data-sid="${escapeHTML(s.id)}" title="हटाएं">🗑</button>
+            <button type="button" class="btn-sm btn-gold" data-edit-sid="${escapeHTML(s.id)}">✏️ Edit</button>
+            <button type="button" class="del-btn" data-sid="${escapeHTML(s.id)}">🗑</button>
           </div>
         </div>
       `).join("");
 
       box.querySelectorAll("button[data-edit-sid]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const sid = btn.dataset.editSid;
-          const srv = services.find((x) => x.id === sid);
+          const srv = services.find((x) => x.id === btn.dataset.editSid);
           if (!srv) return;
-
-          document.getElementById("editingServiceId").value = srv.id;
-          document.getElementById("srvNameInput").value = srv.name || "";
-          document.getElementById("srvPriceInput").value = srv.price || "";
-          document.getElementById("srvDescInput").value = srv.desc || "";
-          document.getElementById("srvSubmitBtn").textContent = "💾 सर्विस अपडेट करें";
-          document.getElementById("srvCancelEditBtn").style.display = "inline-block";
-          document.getElementById("srvNameInput").focus();
-          showToast("✏️ ऊपर फ़ॉर्म में प्राइस या नाम बदलें");
+          $("editingServiceId").value = srv.id;
+          $("srvNameInput").value = srv.name || "";
+          $("srvPriceInput").value = srv.price || "";
+          $("srvDescInput").value = srv.desc || "";
+          currentServiceImageBase64 = srv.image || "";
+          if (currentServiceImageBase64) {
+            $("srvImagePreview").src = currentServiceImageBase64;
+            $("srvImagePreviewWrap").style.display = "flex";
+          } else {
+            $("srvImagePreviewWrap").style.display = "none";
+          }
+          $("srvSubmitBtn").textContent = "💾 सर्विस अपडेट करें";
+          $("srvCancelEditBtn").style.display = "inline-block";
+          $("srvNameInput").focus();
+          showToast("✏️ ऊपर फ़ॉर्म में बदलाव करें");
         });
       });
 
@@ -2213,14 +2368,36 @@
         btn.addEventListener("click", async () => {
           const sid = btn.dataset.sid;
           if (!confirm("यह सर्विस लिस्ट से हटाएं?")) return;
-          if (document.getElementById("editingServiceId").value === sid) window.resetServiceForm();
+          if ($("editingServiceId").value === sid) resetServiceForm();
           const updated = services.filter((x) => x.id !== sid);
           await setDoc(SERVICES_DOC, { list: updated });
           showToast("🗑 सर्विस हटा दी गई");
         });
       });
-    };
+    }
 
+    // Admin Direct Password Change
+    $("adminChangePassForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const oldPass = $("oldAdminPass").value;
+      const newPass = $("newAdminPass").value;
+      const btn = $("changePassSubmitBtn");
+      if (!auth.currentUser || !auth.currentUser.email) return;
+
+      btn.disabled = true;
+      try {
+        const cred = EmailAuthProvider.credential(auth.currentUser.email, oldPass);
+        await reauthenticateWithCredential(auth.currentUser, cred);
+        await updatePassword(auth.currentUser, newPass);
+        $("oldAdminPass").value = "";
+        $("newAdminPass").value = "";
+        showToast("✅ आपका पासवर्ड सफलतापूर्वक बदल गया!");
+      } catch (err) {
+        showToast("❌ पुराना पासवर्ड गलत है, दोबारा जांचें");
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     function renderUsersControlList() {
       const box = $("usersControlList");
@@ -2242,7 +2419,8 @@
                 ${escapeHTML(u.email)} ${u.phone ? "• " + escapeHTML(u.phone) : ""}
               </span>
             </div>
-            <div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
+              ${u.email ? `<button type="button" class="btn-sm btn-gold" data-reset-email="${escapeHTML(u.email)}">🔑 Reset</button>` : ""}
               ${isSuper
                 ? `<span class="status-badge st-completed">Super Admin</span>`
                 : isAdm
@@ -2253,6 +2431,15 @@
           </div>
         `;
       }).join("");
+
+      box.querySelectorAll("button[data-reset-email]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const targetEmail = btn.dataset.resetEmail;
+          if (!confirm(`क्या ${targetEmail} पर पासवर्ड रीसेट लिंक भेजना है?`)) return;
+          await sendPasswordResetEmail(auth, targetEmail);
+          showToast("📧 पासवर्ड रीसेट लिंक भेज दिया गया");
+        });
+      });
 
       box.querySelectorAll("button[data-uid]").forEach((btn) => {
         btn.addEventListener("click", async () => {
@@ -2269,6 +2456,7 @@
       });
     }
 
+    // Customer Functions
     function initCustomerDefaults(userData) {
       $("bkDate").value = getTodayStr();
       $("bkDate").min = getTodayStr();
@@ -2298,19 +2486,62 @@
         bookings = list;
         renderCustomerBookingsList();
       }));
+
+      const qMyTickets = query(TICKETS_COL, where("customerUid", "==", currentUser.uid));
+      unsubscribers.push(onSnapshot(qMyTickets, (snap) => {
+        const list = [];
+        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        tickets = list;
+        renderCustomerTicketsList();
+      }));
     }
+
+    $("custServiceSearch").addEventListener("input", renderCustomerServicesGrid);
 
     function renderCustomerServicesGrid() {
       const grid = $("customerServicesGrid");
-      grid.innerHTML = services.map((s) => `
-        <button type="button" class="service-option ${s.id === selectedServiceId ? "selected" : ""}" data-id="${escapeHTML(s.id)}">
-          <div class="srv-name">${escapeHTML(s.name)}</div>
-          <div class="srv-price">${formatINR(s.price)}</div>
-          ${s.desc ? `<div class="srv-desc">${escapeHTML(s.desc)}</div>` : ""}
-        </button>
-      `).join("");
+      const q = ($("custServiceSearch")?.value || "").trim().toLowerCase();
+      const filteredList = services.filter((s) =>
+        !q ||
+        String(s.name || "").toLowerCase().includes(q) ||
+        String(s.desc || "").toLowerCase().includes(q)
+      );
 
-      grid.querySelectorAll(".service-option").forEach((btn) => {
+      if (!filteredList.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">कोई सर्विस नहीं मिली।</div>`;
+      } else {
+        grid.innerHTML = filteredList.map((s) => {
+          const isSel = s.id === selectedServiceId;
+          return `
+            <button type="button" class="visual-srv-card ${isSel ? "selected" : ""}" data-id="${escapeHTML(s.id)}">
+              <div class="srv-img-wrap">
+                ${s.image
+                  ? `<img src="${s.image}" alt="${escapeHTML(s.name)}" loading="lazy" />`
+                  : `<span class="srv-img-placeholder">💄</span>`
+                }
+                <span class="srv-price-pill">${formatINR(s.price)}</span>
+                ${isSel ? `<span class="srv-check-pill">✓ Selected</span>` : ""}
+              </div>
+              <div class="srv-card-body">
+                <div class="srv-name">${escapeHTML(s.name)}</div>
+                ${s.desc ? `<div class="srv-desc">${escapeHTML(s.desc)}</div>` : ""}
+              </div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      const activeSrv = services.find((s) => s.id === selectedServiceId) || services[0];
+      const summaryBox = $("selectedSrvSummary");
+      if (summaryBox && activeSrv) {
+        summaryBox.innerHTML = `
+          <span>चुनी गई: <strong>${escapeHTML(activeSrv.name)}</strong></span>
+          <strong style="color:var(--gold-dark); font-size:0.95rem;">${formatINR(activeSrv.price)}</strong>
+        `;
+      }
+
+      grid.querySelectorAll(".visual-srv-card").forEach((btn) => {
         btn.addEventListener("click", () => {
           selectedServiceId = btn.dataset.id;
           renderCustomerServicesGrid();
@@ -2403,6 +2634,65 @@
       }).join("");
     }
 
+    // Customer Raise Help Ticket
+    $("raiseTicketForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const subject = $("tkSubject").value;
+      const message = $("tkMessage").value.trim();
+      if (!message) return;
+
+      const btn = $("submitTicketBtn");
+      btn.disabled = true;
+
+      try {
+        await addDoc(TICKETS_COL, {
+          customerUid: currentUser.uid,
+          customerEmail: currentUser.email || "",
+          customerName: $("bkCustName")?.value.trim() || (currentUser.email || "Customer").split("@")[0],
+          subject,
+          message,
+          status: "open",
+          adminReply: "",
+          createdAt: serverTimestamp()
+        });
+        $("tkMessage").value = "";
+        showToast("📩 आपका टिकट भेज दिया गया है!");
+      } catch (err) {
+        console.error(err);
+        showToast("❌ टिकट नहीं जा पाया, Firestore Rules चेक करें");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function renderCustomerTicketsList() {
+      const box = $("customerTicketsList");
+      if (!box) return;
+      if (!tickets.length) {
+        box.innerHTML = `<div class="empty-state">आपने अभी तक कोई टिकट नहीं बनाया है।</div>`;
+        return;
+      }
+
+      box.innerHTML = tickets.map((t) => {
+        const isResolved = t.status === "resolved";
+        return `
+          <div class="booking-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <strong style="font-size:0.94rem;">📌 ${escapeHTML(t.subject)}</strong>
+              <span class="status-badge ${isResolved ? "st-confirmed" : "st-pending"}">${isResolved ? "✅ Resolved" : "⏳ Open"}</span>
+            </div>
+            <div style="font-size:0.84rem; color:var(--text-muted); margin-top:6px;">${escapeHTML(t.message)}</div>
+            ${t.adminReply ? `
+              <div style="margin-top:8px; padding:9px 11px; border-radius:11px; background:var(--income-bg); color:var(--income); font-size:0.84rem; font-weight:600;">
+                💬 Admin Reply: ${escapeHTML(t.adminReply)}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Accounting & Dashboard
     function setEntryType(type) {
       currentEntryType = type;
       $("btnTypeIncome").className = type === "income" ? "type-btn active-income" : "type-btn";
@@ -2636,7 +2926,7 @@
       showToast("⬇️ Excel/CSV फ़ाइल डाउनलोड हो गई");
     });
 
-    // --- PDF डाउनलोड फ़ीचर (Surika's Glam Up + Logo) ---
+    // PDF Download Feature
     window.togglePdfInputs = function () {
       const type = document.getElementById('pdfFilterType').value;
       document.getElementById('pdfDurationBox').style.display = (type === 'duration') ? 'flex' : 'none';
@@ -2726,7 +3016,6 @@
       const totalDays = Math.max(1, Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)));
       const dailyAvg = (netProfit / totalDays).toFixed(2);
 
-      // ऐप के आइकन (icon-192.png) से गोल Logo तैयार करें
       const getLogoDataUrl = () => {
         return new Promise((resolve) => {
           const headerImg = document.querySelector('.header-logo');
@@ -2741,14 +3030,11 @@
               canvas.width = size;
               canvas.height = size;
               const ctx = canvas.getContext('2d');
-
-              // गोल फ्रेम और सुनहरा बॉर्डर
               ctx.beginPath();
               ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
               ctx.closePath();
               ctx.clip();
               ctx.drawImage(img, 0, 0, size, size);
-
               resolve(canvas.toDataURL('image/png'));
             } catch (err) {
               resolve(null);
@@ -2760,42 +3046,37 @@
       };
 
       const logoData = await getLogoDataUrl();
-
       const { jsPDF } = window.jspdf;
-      const doc = new jsPDF();
+      const pdfDoc = new jsPDF();
 
-      // टॉप हेडर बॉक्स
-      doc.setFillColor(25, 25, 25);
-      doc.rect(0, 0, 210, 32, 'F');
+      pdfDoc.setFillColor(25, 25, 25);
+      pdfDoc.rect(0, 0, 210, 32, 'F');
 
       let textStartX = 14;
       if (logoData) {
-        // ऊपर Left Corner पर Logo लगाएं
-        doc.addImage(logoData, 'PNG', 12, 5, 22, 22);
+        pdfDoc.addImage(logoData, 'PNG', 12, 5, 22, 22);
         textStartX = 38;
       }
 
-      doc.setTextColor(212, 175, 55);
-      doc.setFontSize(17);
-      doc.text("Surika's Glam Up - Account Statement", textStartX, 15);
+      pdfDoc.setTextColor(212, 175, 55);
+      pdfDoc.setFontSize(17);
+      pdfDoc.text("Surika's Glam Up - Account Statement", textStartX, 15);
 
-      doc.setTextColor(220, 220, 220);
-      doc.setFontSize(9.5);
+      pdfDoc.setTextColor(220, 220, 220);
+      pdfDoc.setFontSize(9.5);
       const generatedOn = now.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
-      doc.text(`Period: ${rangeLabel}   |   Downloaded: ${generatedOn}`, textStartX, 24);
+      pdfDoc.text(`Period: ${rangeLabel}   |   Downloaded: ${generatedOn}`, textStartX, 24);
 
-      // समरी और औसत
-      doc.setTextColor(0, 0, 0);
-      doc.setFontSize(11);
-      doc.text(`Total Income: Rs. ${totalIncome}`, 14, 42);
-      doc.text(`Total Expense: Rs. ${totalExpense}`, 80, 42);
-      doc.text(`Net Profit: Rs. ${netProfit}`, 145, 42);
-      doc.setFontSize(10);
-      doc.setTextColor(90, 90, 90);
-      doc.text(`Daily Average (Net): Rs. ${dailyAvg} / day   |   Total Entries: ${filtered.length}`, 14, 49);
+      pdfDoc.setTextColor(0, 0, 0);
+      pdfDoc.setFontSize(11);
+      pdfDoc.text(`Total Income: Rs. ${totalIncome}`, 14, 42);
+      pdfDoc.text(`Total Expense: Rs. ${totalExpense}`, 80, 42);
+      pdfDoc.text(`Net Profit: Rs. ${netProfit}`, 145, 42);
+      pdfDoc.setFontSize(10);
+      pdfDoc.setTextColor(90, 90, 90);
+      pdfDoc.text(`Daily Average (Net): Rs. ${dailyAvg} / day   |   Total Entries: ${filtered.length}`, 14, 49);
 
-      // टेबल
-      doc.autoTable({
+      pdfDoc.autoTable({
         startY: 55,
         head: [['#', 'Date', 'Type', 'Category / Note', 'Mode', 'Amount']],
         body: tableRows,
@@ -2805,7 +3086,7 @@
       });
 
       const fileName = `Surikas_Glam_Up_PDF_${rangeLabel.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`;
-      doc.save(fileName);
+      pdfDoc.save(fileName);
       showToast("📄 PDF रिपोर्ट डाउनलोड हो गई!");
     };
 
@@ -2864,390 +3145,9 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=3").then((reg) => reg.update()).catch(() => {});
       });
     }
-// --- MORE TAB SWITCHER & IMAGE UPLOAD + VISUAL CUSTOMER UI ---
-    let currentServiceImageBase64 = "";
-
-    // Bottom nav mein 5th tab ka naam "More" karein
-    const origSetupInterface = setupInterfaceForRole;
-    setupInterfaceForRole = function (role, userData) {
-      origSetupInterface(role, userData);
-      if (role === "admin") {
-        const moreBtn = document.querySelector('.nav-btn[data-tab="admin-settings"]');
-        if (moreBtn) {
-          moreBtn.innerHTML = `<span class="ico">⚙️</span><span>More</span>`;
-        }
-      }
-    };
-
-    // More tab ke andar sub-tabs (Service & Photo | Admin Control | Categories)
-    document.querySelectorAll(".more-sub-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".more-sub-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const target = btn.dataset.more;
-        document.querySelectorAll(".more-panel").forEach((p) => {
-          p.style.display = (p.id === `more-panel-${target}`) ? "block" : "none";
-        });
-      });
-    });
-
-    // Photo ko automatically compress karke fast & lightweight banayein
-    function compressServiceImage(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const maxDim = 480;
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-              else { w = Math.round((w * maxDim) / h); h = maxDim; }
-            }
-            const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL("image/jpeg", 0.72));
-          };
-          img.onerror = () => resolve("");
-          img.src = ev.target.result;
-        };
-        reader.onerror = () => resolve("");
-        reader.readAsDataURL(file);
-      });
-    }
-
-    const srvImgInput = document.getElementById("srvImageInput");
-    if (srvImgInput) {
-      srvImgInput.addEventListener("change", async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        showToast("⏳ फोटो तैयार हो रही है...");
-        currentServiceImageBase64 = await compressServiceImage(file);
-        if (currentServiceImageBase64) {
-          document.getElementById("srvImagePreview").src = currentServiceImageBase64;
-          document.getElementById("srvImagePreviewWrap").style.display = "flex";
-          showToast("✅ फोटो लग गई");
-        }
-      });
-    }
-
-    const removeSrvImgBtn = document.getElementById("removeSrvImgBtn");
-    if (removeSrvImgBtn) {
-      removeSrvImgBtn.addEventListener("click", () => {
-        currentServiceImageBase64 = "";
-        document.getElementById("srvImageInput").value = "";
-        document.getElementById("srvImagePreviewWrap").style.display = "none";
-      });
-    }
-
-    window.resetServiceForm = function () {
-      currentServiceImageBase64 = "";
-      document.getElementById("editingServiceId").value = "";
-      document.getElementById("srvNameInput").value = "";
-      document.getElementById("srvPriceInput").value = "";
-      document.getElementById("srvDescInput").value = "";
-      document.getElementById("srvImageInput").value = "";
-      document.getElementById("srvImagePreviewWrap").style.display = "none";
-      document.getElementById("srvSubmitBtn").textContent = "+ सर्विस लिस्ट में जोड़ें";
-      document.getElementById("srvCancelEditBtn").style.display = "none";
-    };
-
-    const cancelEditBtn2 = document.getElementById("srvCancelEditBtn");
-    if (cancelEditBtn2) cancelEditBtn2.addEventListener("click", window.resetServiceForm);
-
-    const srvFormEl = document.getElementById("addServiceForm");
-    if (srvFormEl) {
-      const cleanForm = srvFormEl.cloneNode(true);
-      srvFormEl.parentNode.replaceChild(cleanForm, srvFormEl);
-
-      // Re-bind image input & cancel button after clone
-      document.getElementById("srvImageInput").addEventListener("change", async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        showToast("⏳ फोटो तैयार हो रही है...");
-        currentServiceImageBase64 = await compressServiceImage(file);
-        if (currentServiceImageBase64) {
-          document.getElementById("srvImagePreview").src = currentServiceImageBase64;
-          document.getElementById("srvImagePreviewWrap").style.display = "flex";
-          showToast("✅ फोटो लग गई");
-        }
-      });
-
-      document.getElementById("removeSrvImgBtn").addEventListener("click", () => {
-        currentServiceImageBase64 = "";
-        document.getElementById("srvImageInput").value = "";
-        document.getElementById("srvImagePreviewWrap").style.display = "none";
-      });
-
-      document.getElementById("srvCancelEditBtn").addEventListener("click", window.resetServiceForm);
-
-      cleanForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const editId = document.getElementById("editingServiceId").value.trim();
-        const name = document.getElementById("srvNameInput").value.trim();
-        const price = parseFloat(document.getElementById("srvPriceInput").value);
-        const desc = document.getElementById("srvDescInput").value.trim();
-        if (!name || !price || price <= 0) return;
-
-        let updated;
-        if (editId) {
-          updated = services.map((s) =>
-            s.id === editId
-              ? { ...s, name, price, desc, image: currentServiceImageBase64 }
-              : s
-          );
-        } else {
-          updated = [
-            ...services,
-            { id: "srv_" + Date.now(), name, price, desc, image: currentServiceImageBase64 }
-          ];
-        }
-
-        window.resetServiceForm();
-        await setDoc(SERVICES_DOC, { list: updated });
-        showToast(editId ? "✅ सर्विस और फोटो अपडेट हो गई" : "✅ नई सर्विस फोटो सहित जुड़ गई");
-      });
-    }
-
-    // Admin Services List (फोटो थंबनेल + Edit + Delete के साथ)
-    renderAdminServicesList = function () {
-      const box = document.getElementById("adminServicesList");
-      if (!services.length) {
-        box.innerHTML = `<div class="empty-state">कोई सर्विस नहीं जोड़ी गई है।</div>`;
-        return;
-      }
-      box.innerHTML = services.map((s) => `
-        <div class="entry-item" style="margin-bottom:8px;">
-          <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
-            ${s.image
-              ? `<img src="${s.image}" alt="" style="width:48px; height:48px; border-radius:12px; object-fit:cover; flex-shrink:0; border:1px solid var(--border);" />`
-              : `<div style="width:48px; height:48px; border-radius:12px; background:var(--surface-soft); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">💄</div>`
-            }
-            <div class="entry-left">
-              <div class="entry-cat">${escapeHTML(s.name)} — <span style="color:var(--gold-dark);">${formatINR(s.price)}</span></div>
-              ${s.desc ? `<div class="entry-date">${escapeHTML(s.desc)}</div>` : ""}
-            </div>
-          </div>
-          <div style="display:flex; gap:6px; flex-shrink:0;">
-            <button type="button" class="btn-sm btn-gold" data-edit-sid="${escapeHTML(s.id)}">✏️ Edit</button>
-            <button type="button" class="del-btn" data-sid="${escapeHTML(s.id)}">🗑</button>
-          </div>
-        </div>
-      `).join("");
-
-      box.querySelectorAll("button[data-edit-sid]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const srv = services.find((x) => x.id === btn.dataset.editSid);
-          if (!srv) return;
-          document.getElementById("editingServiceId").value = srv.id;
-          document.getElementById("srvNameInput").value = srv.name || "";
-          document.getElementById("srvPriceInput").value = srv.price || "";
-          document.getElementById("srvDescInput").value = srv.desc || "";
-          currentServiceImageBase64 = srv.image || "";
-          if (currentServiceImageBase64) {
-            document.getElementById("srvImagePreview").src = currentServiceImageBase64;
-            document.getElementById("srvImagePreviewWrap").style.display = "flex";
-          } else {
-            document.getElementById("srvImagePreviewWrap").style.display = "none";
-          }
-          document.getElementById("srvSubmitBtn").textContent = "💾 सर्विस अपडेट करें";
-          document.getElementById("srvCancelEditBtn").style.display = "inline-block";
-          document.getElementById("srvNameInput").focus();
-          showToast("✏️ ऊपर फ़ॉर्म में बदलाव करें");
-        });
-      });
-
-      box.querySelectorAll("button[data-sid]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const sid = btn.dataset.sid;
-          if (!confirm("यह सर्विस लिस्ट से हटाएं?")) return;
-          if (document.getElementById("editingServiceId").value === sid) window.resetServiceForm();
-          const updated = services.filter((x) => x.id !== sid);
-          await setDoc(SERVICES_DOC, { list: updated });
-          showToast("🗑 सर्विस हटा दी गई");
-        });
-      });
-    };
-
-    // Attractive Customer Visual Cards + Search + Selected Bar
-    const custSearch = document.getElementById("custServiceSearch");
-    if (custSearch) {
-      custSearch.addEventListener("input", () => renderCustomerServicesGrid());
-    }
-
-    renderCustomerServicesGrid = function () {
-      const grid = document.getElementById("customerServicesGrid");
-      const q = (document.getElementById("custServiceSearch")?.value || "").trim().toLowerCase();
-      const filteredList = services.filter((s) =>
-        !q ||
-        String(s.name || "").toLowerCase().includes(q) ||
-        String(s.desc || "").toLowerCase().includes(q)
-      );
-
-      if (!filteredList.length) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">कोई सर्विस नहीं मिली।</div>`;
-      } else {
-        grid.innerHTML = filteredList.map((s) => {
-          const isSel = s.id === selectedServiceId;
-          return `
-            <button type="button" class="visual-srv-card ${isSel ? "selected" : ""}" data-id="${escapeHTML(s.id)}">
-              <div class="srv-img-wrap">
-                ${s.image
-                  ? `<img src="${s.image}" alt="${escapeHTML(s.name)}" loading="lazy" />`
-                  : `<span class="srv-img-placeholder">💄</span>`
-                }
-                <span class="srv-price-pill">${formatINR(s.price)}</span>
-                ${isSel ? `<span class="srv-check-pill">✓ Selected</span>` : ""}
-              </div>
-              <div class="srv-card-body">
-                <div class="srv-name">${escapeHTML(s.name)}</div>
-                ${s.desc ? `<div class="srv-desc">${escapeHTML(s.desc)}</div>` : ""}
-              </div>
-            </button>
-          `;
-        }).join("");
-      }
-
-      const activeSrv = services.find((s) => s.id === selectedServiceId) || services[0];
-      const summaryBox = document.getElementById("selectedSrvSummary");
-      if (summaryBox && activeSrv) {
-        summaryBox.innerHTML = `
-          <span>चुनी गई: <strong>${escapeHTML(activeSrv.name)}</strong></span>
-          <strong style="color:var(--gold-dark); font-size:0.95rem;">${formatINR(activeSrv.price)}</strong>
-        `;
-      }
-
-      grid.querySelectorAll(".visual-srv-card").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selectedServiceId = btn.dataset.id;
-          renderCustomerServicesGrid();
-        });
-      });
-    };
-        // --- PART 1: REAL EMAIL VERIFICATION + FORGOT PASSWORD + DIRECT ADMIN PASSWORD CHANGE ---
-    import {
-      sendEmailVerification,
-      sendPasswordResetEmail,
-      EmailAuthProvider,
-      reauthenticateWithCredential,
-      updatePassword
-    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-
-    // Login / Signup tab switch par Forgot Password button show/hide karein
-    document.getElementById("tabLoginMode")?.addEventListener("click", () => {
-      const fp = document.getElementById("forgotPassWrap");
-      if (fp) fp.style.display = "block";
-    });
-    document.getElementById("tabSignupMode")?.addEventListener("click", () => {
-      const fp = document.getElementById("forgotPassWrap");
-      if (fp) fp.style.display = "none";
-    });
-
-    // Forgot Password click
-    document.getElementById("forgotPassBtn")?.addEventListener("click", async () => {
-      const email = document.getElementById("authEmail").value.trim();
-      const errBox = document.getElementById("authError");
-      if (!email) {
-        errBox.style.color = "var(--loss)";
-        errBox.textContent = "⚠️ पहले ऊपर अपना Email लिखें, फिर Forgot Password दबाएं।";
-        document.getElementById("authEmail").focus();
-        return;
-      }
-      try {
-        await sendPasswordResetEmail(auth, email);
-        errBox.style.color = "var(--income)";
-        errBox.textContent = "✅ पासवर्ड रीसेट लिंक आपकी Gmail पर भेज दिया गया है! (Spam फ़ोल्डर भी चेक करें)";
-        showToast("📧 पासवर्ड रीसेट लिंक भेज दिया गया");
-      } catch (err) {
-        errBox.style.color = "var(--loss)";
-        errBox.textContent = "❌ यह ईमेल रजिस्टर नहीं है या गलत है।";
-      }
-    });
-
-    // Naya account banne par turant Verification Email bhejein aur Email Verify gate check karein
-    onAuthStateChanged(auth, async (user) => {
-      const verifyScreen = document.getElementById("verifyEmailScreen");
-      const appShell = document.getElementById("appShell");
-      if (!user) {
-        if (verifyScreen) verifyScreen.style.display = "none";
-        return;
-      }
-
-      // Account creation time check: agar 1 Oct 2026 ke baad bana naya account hai aur emailVerified false hai
-      const createdTime = new Date(user.metadata?.creationTime || 0).getTime();
-      const enforceFrom = new Date("2026-12-13T17:00:00Z").getTime();
-
-      if (!user.emailVerified && createdTime >= enforceFrom) {
-        if (appShell) appShell.style.display = "none";
-        if (verifyScreen) {
-          verifyScreen.style.display = "flex";
-          document.getElementById("verifyUserEmail").textContent = user.email || "";
-        }
-        // Pehli baar signup par automatically link bhejein
-        if (!sessionStorage.getItem("vSent_" + user.uid)) {
-          sessionStorage.setItem("vSent_" + user.uid, "1");
-          sendEmailVerification(user).catch(() => {});
-        }
-      } else {
-        if (verifyScreen) verifyScreen.style.display = "none";
-      }
-    });
-
-    document.getElementById("checkVerifiedBtn")?.addEventListener("click", async () => {
-      if (!auth.currentUser) return;
-      await auth.currentUser.reload();
-      if (auth.currentUser.emailVerified) {
-        showToast("🎉 ईमेल वेरिफाई हो गया!");
-        window.location.reload();
-      } else {
-        showToast("⚠️ अभी वेरिफाई नहीं हुआ है। Gmail में जाकर लिंक पर क्लिक करें।");
-      }
-    });
-
-    document.getElementById("resendVerifyBtn")?.addEventListener("click", async () => {
-      if (!auth.currentUser) return;
-      try {
-        await sendEmailVerification(auth.currentUser);
-        showToast("📧 नया वेरिफिकेशन लिंक Gmail पर भेज दिया गया");
-      } catch (e) {
-        showToast("⏳ कृपया 1 मिनट रुककर दोबारा कोशिश करें");
-      }
-    });
-
-    document.getElementById("verifyLogoutBtn")?.addEventListener("click", async () => {
-      await signOut(auth);
-    });
-
-    // Admin Panel mein Direct Password Change
-    document.getElementById("adminChangePassForm")?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const oldPass = document.getElementById("oldAdminPass").value;
-      const newPass = document.getElementById("newAdminPass").value;
-      const btn = document.getElementById("changePassSubmitBtn");
-      if (!auth.currentUser || !auth.currentUser.email) return;
-
-      btn.disabled = true;
-      try {
-        const cred = EmailAuthProvider.credential(auth.currentUser.email, oldPass);
-        await reauthenticateWithCredential(auth.currentUser, cred);
-        await updatePassword(auth.currentUser, newPass);
-        document.getElementById("oldAdminPass").value = "";
-        document.getElementById("newAdminPass").value = "";
-        showToast("✅ आपका पासवर्ड सफलतापूर्वक बदल गया!");
-      } catch (err) {
-        showToast("❌ पुराना पासवर्ड गलत है, दोबारा जांचें");
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
   </script>
 </body>
 </html>
