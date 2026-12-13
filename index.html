@@ -1155,6 +1155,21 @@
       </form>
     </div>
   </section>
+    <!-- Email Verification Screen -->
+  <section id="verifyEmailScreen" style="min-height:100dvh; display:none; align-items:center; justify-content:center; padding:24px 18px; background:var(--bg);">
+    <div class="auth-card">
+      <div style="font-size:3rem; margin-bottom:8px;">📧</div>
+      <h2 style="margin:0 0 8px; font-size:1.45rem;">ईमेल वेरिफाई करें</h2>
+      <p style="font-size:0.86rem; color:var(--text-muted); line-height:1.5; margin-bottom:16px;">
+        हमने आपकी Gmail ID <strong id="verifyUserEmail" style="color:var(--gold-dark);"></strong> पर एक वेरिफिकेशन लिंक भेजा है।<br><br>
+        कृपया अपनी Gmail (या Spam फ़ोल्डर) खोलकर उस लिंक पर क्लिक करें, फिर नीचे वाला बटन दबाएं:
+      </p>
+      <button type="button" class="btn-primary" id="checkVerifiedBtn" style="margin-bottom:10px;">✅ मैंने ईमेल वेरिफाई कर लिया है</button>
+      <button type="button" class="btn-sm btn-gold" id="resendVerifyBtn" style="width:100%; padding:11px; border-radius:14px; margin-bottom:10px;">🔄 वेरिफिकेशन लिंक दोबारा भेजें</button>
+      <button type="button" class="btn-sm btn-red" id="verifyLogoutBtn" style="width:100%; padding:10px; border-radius:14px;">बाहर जाएं (Logout)</button>
+    </div>
+  </section>
+
 
   <!-- Main App -->
   <div id="appShell">
