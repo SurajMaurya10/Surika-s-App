@@ -1448,6 +1448,22 @@
             <div class="cat-list" id="expenseCatList"></div>
           </div>
         </div>
+                <!-- MORE SECTION 4: DIRECT ADMIN PASSWORD CHANGE -->
+        <div class="card" style="margin-top:14px;">
+          <h3 class="card-title">🔐 अपना पासवर्ड बदलें (Admin Password)</h3>
+          <form id="adminChangePassForm">
+            <div class="field-group">
+              <label for="oldAdminPass">पुराना पासवर्ड (Current Password) *</label>
+              <input type="password" id="oldAdminPass" placeholder="••••••" required />
+            </div>
+            <div class="field-group">
+              <label for="newAdminPass">नया पासवर्ड (कम से कम 6 अक्षर) *</label>
+              <input type="password" id="newAdminPass" placeholder="••••••" minlength="6" required />
+            </div>
+            <button type="submit" class="btn-primary" id="changePassSubmitBtn">🔑 पासवर्ड अपडेट करें</button>
+          </form>
+        </div>
+
       </section>
 
       <!-- CUSTOMER TAB 1: ATTRACTIVE VISUAL DASHBOARD & BOOKING -->
