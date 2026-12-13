@@ -1,4 +1,4 @@
-const CACHE_NAME = "surikas-glam-up-v1";
+const CACHE_NAME = "surikas-glam-up-v4";
 const APP_ASSETS = [
   "./",
   "./index.html",
@@ -42,21 +42,18 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Network-First: Hamesha pehle latest file laye, offline hone par cache use kare
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      const fetchPromise = fetch(event.request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const responseClone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, responseClone);
-            });
-          }
-          return networkResponse;
-        })
-        .catch(() => cachedResponse);
-
-      return cachedResponse || fetchPromise;
-    })
+    fetch(event.request)
+      .then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const responseClone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseClone);
+          });
+        }
+        return networkResponse;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
