@@ -3131,6 +3131,122 @@
         });
       });
     };
+        // --- PART 1: REAL EMAIL VERIFICATION + FORGOT PASSWORD + DIRECT ADMIN PASSWORD CHANGE ---
+    import {
+      sendEmailVerification,
+      sendPasswordResetEmail,
+      EmailAuthProvider,
+      reauthenticateWithCredential,
+      updatePassword
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+    // Login / Signup tab switch par Forgot Password button show/hide karein
+    document.getElementById("tabLoginMode")?.addEventListener("click", () => {
+      const fp = document.getElementById("forgotPassWrap");
+      if (fp) fp.style.display = "block";
+    });
+    document.getElementById("tabSignupMode")?.addEventListener("click", () => {
+      const fp = document.getElementById("forgotPassWrap");
+      if (fp) fp.style.display = "none";
+    });
+
+    // Forgot Password click
+    document.getElementById("forgotPassBtn")?.addEventListener("click", async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const errBox = document.getElementById("authError");
+      if (!email) {
+        errBox.style.color = "var(--loss)";
+        errBox.textContent = "⚠️ पहले ऊपर अपना Email लिखें, फिर Forgot Password दबाएं।";
+        document.getElementById("authEmail").focus();
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        errBox.style.color = "var(--income)";
+        errBox.textContent = "✅ पासवर्ड रीसेट लिंक आपकी Gmail पर भेज दिया गया है! (Spam फ़ोल्डर भी चेक करें)";
+        showToast("📧 पासवर्ड रीसेट लिंक भेज दिया गया");
+      } catch (err) {
+        errBox.style.color = "var(--loss)";
+        errBox.textContent = "❌ यह ईमेल रजिस्टर नहीं है या गलत है।";
+      }
+    });
+
+    // Naya account banne par turant Verification Email bhejein aur Email Verify gate check karein
+    onAuthStateChanged(auth, async (user) => {
+      const verifyScreen = document.getElementById("verifyEmailScreen");
+      const appShell = document.getElementById("appShell");
+      if (!user) {
+        if (verifyScreen) verifyScreen.style.display = "none";
+        return;
+      }
+
+      // Account creation time check: agar 1 Oct 2026 ke baad bana naya account hai aur emailVerified false hai
+      const createdTime = new Date(user.metadata?.creationTime || 0).getTime();
+      const enforceFrom = new Date("2026-12-13T17:00:00Z").getTime();
+
+      if (!user.emailVerified && createdTime >= enforceFrom) {
+        if (appShell) appShell.style.display = "none";
+        if (verifyScreen) {
+          verifyScreen.style.display = "flex";
+          document.getElementById("verifyUserEmail").textContent = user.email || "";
+        }
+        // Pehli baar signup par automatically link bhejein
+        if (!sessionStorage.getItem("vSent_" + user.uid)) {
+          sessionStorage.setItem("vSent_" + user.uid, "1");
+          sendEmailVerification(user).catch(() => {});
+        }
+      } else {
+        if (verifyScreen) verifyScreen.style.display = "none";
+      }
+    });
+
+    document.getElementById("checkVerifiedBtn")?.addEventListener("click", async () => {
+      if (!auth.currentUser) return;
+      await auth.currentUser.reload();
+      if (auth.currentUser.emailVerified) {
+        showToast("🎉 ईमेल वेरिफाई हो गया!");
+        window.location.reload();
+      } else {
+        showToast("⚠️ अभी वेरिफाई नहीं हुआ है। Gmail में जाकर लिंक पर क्लिक करें।");
+      }
+    });
+
+    document.getElementById("resendVerifyBtn")?.addEventListener("click", async () => {
+      if (!auth.currentUser) return;
+      try {
+        await sendEmailVerification(auth.currentUser);
+        showToast("📧 नया वेरिफिकेशन लिंक Gmail पर भेज दिया गया");
+      } catch (e) {
+        showToast("⏳ कृपया 1 मिनट रुककर दोबारा कोशिश करें");
+      }
+    });
+
+    document.getElementById("verifyLogoutBtn")?.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    // Admin Panel mein Direct Password Change
+    document.getElementById("adminChangePassForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const oldPass = document.getElementById("oldAdminPass").value;
+      const newPass = document.getElementById("newAdminPass").value;
+      const btn = document.getElementById("changePassSubmitBtn");
+      if (!auth.currentUser || !auth.currentUser.email) return;
+
+      btn.disabled = true;
+      try {
+        const cred = EmailAuthProvider.credential(auth.currentUser.email, oldPass);
+        await reauthenticateWithCredential(auth.currentUser, cred);
+        await updatePassword(auth.currentUser, newPass);
+        document.getElementById("oldAdminPass").value = "";
+        document.getElementById("newAdminPass").value = "";
+        showToast("✅ आपका पासवर्ड सफलतापूर्वक बदल गया!");
+      } catch (err) {
+        showToast("❌ पुराना पासवर्ड गलत है, दोबारा जांचें");
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
   </script>
 </body>
