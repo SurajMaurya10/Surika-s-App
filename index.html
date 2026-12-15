@@ -428,6 +428,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .field-group {
@@ -1203,6 +1204,12 @@
       align-self: flex-start;
       border: 1px solid rgba(230, 199, 120, 0.35);
     }
+    .chat-bubble.artist {
+      background: #23192d;
+      color: #f3e8ff;
+      align-self: flex-start;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+    }
     .chat-bubble.customer {
       background: rgba(184, 146, 63, 0.2);
       color: var(--text);
@@ -1242,13 +1249,13 @@
       border-top: 1px dashed var(--border);
     }
 
-    /* More Subtabs */
+    /* More Subtabs (5 Subtabs for Admin) */
     .more-subtabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
       background: var(--surface);
-      padding: 6px;
+      padding: 5px;
       border-radius: 16px;
       border: 1px solid var(--border);
       margin-bottom: 14px;
@@ -1258,9 +1265,9 @@
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 9px 2px;
+      padding: 8px 2px;
       border-radius: 12px;
       cursor: pointer;
     }
@@ -1335,6 +1342,7 @@
 
     .bottom-nav.admin-grid { grid-template-columns: repeat(5, 1fr); }
     .bottom-nav.cust-grid { grid-template-columns: repeat(4, 1fr); }
+    .bottom-nav.artist-grid { grid-template-columns: repeat(3, 1fr); }
 
     .nav-btn {
       position: relative;
@@ -1514,7 +1522,7 @@
     <main class="container">
 
       <!-- ============================================================
-           ADMIN TAB 1: DASHBOARD (WITH 1 WEEK / 1 MONTH DAILY VIEW)
+           ADMIN TAB 1: DASHBOARD
            ============================================================ -->
       <section id="view-dashboard" class="tab-view">
         <div class="card" style="padding: 12px 15px;">
@@ -1691,7 +1699,7 @@
       </section>
 
       <!-- ============================================================
-           ADMIN TAB 4: CUSTOMER BOOKINGS + IN-BOOKING CHAT + MODIFY
+           ADMIN & ARTIST SHARED TAB: CUSTOMER BOOKINGS + LIVE CHAT + MODIFY
            ============================================================ -->
       <section id="view-admin-bookings" class="tab-view">
         <div class="card">
@@ -1729,21 +1737,151 @@
             </div>
           </div>
         </div>
+
+        <!-- Complete Booking Payment Collection Modal (Artist vs Studio) -->
+        <div id="completePaymentModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:999; align-items:center; justify-content:center; padding:16px;">
+          <div class="card" style="width:100%; max-width:410px; margin:0;">
+            <h3 class="card-title">💰 पेमेंट किसने प्राप्त किया?</h3>
+            <input type="hidden" id="compBkId" />
+            <p id="compBkSummary" style="font-size:0.84rem; color:var(--text-muted); margin-top:-4px; line-height:1.5;"></p>
+
+            <div style="display:flex; flex-direction:column; gap:10px; margin:14px 0;">
+              <button type="button" id="btnCollectedByArtist" class="btn-primary" style="text-align:left; padding:13px 15px;">
+                💵 Customer ने Artist को Cash दिया<br>
+                <span style="font-size:0.74rem; font-weight:500; opacity:0.85;">(Artist अपना कमीशन रखकर Studio का हिस्सा जमा करेगा)</span>
+              </button>
+              <button type="button" id="btnCollectedByStudio" class="btn-sm btn-green" style="text-align:left; padding:13px 15px; border-radius:15px; font-size:0.94rem;">
+                🏦 Studio को Online / Cash मिला<br>
+                <span style="font-size:0.74rem; font-weight:500; opacity:0.9;">(Studio बाद में Artist को उसका कमीशन देगा)</span>
+              </button>
+            </div>
+
+            <button type="button" id="closeCompModalBtn" class="btn-sm btn-red" style="width:100%; padding:10px; border-radius:13px;">रद्द करें (Cancel)</button>
+          </div>
+        </div>
       </section>
 
       <!-- ============================================================
-           ADMIN TAB 5: MORE OPTIONS
+           ARTIST PARTNER TAB 2: ARTIST EARNINGS & CASH SETTLEMENT DASHBOARD
+           ============================================================ -->
+      <section id="view-artist-earnings" class="tab-view">
+        <div class="cust-hero-banner">
+          <span class="cust-hero-badge">💰 Artist Commission & Cash Ledger</span>
+          <h2 class="cust-hero-title" style="font-size:1.45rem;">आपका कुल कमीशन: <span id="artTotalEarned">₹0</span></h2>
+          <p class="cust-hero-sub" style="margin-bottom:0;">
+            Commission Rate: <strong style="color:#e6c778;" id="artMyCommPct">40%</strong> • <span id="artNetSettlementBanner">हिसब बराबर है</span>
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card income" style="padding:13px;">
+            <div class="stat-label" style="font-size:0.78rem;">🏦 Studio से मिलना बाकी</div>
+            <div class="stat-value" style="font-size:1.25rem;" id="artPendingFromStudio">₹0</div>
+            <div style="font-size:0.68rem; opacity:0.9; margin-top:2px;">(Online / Studio पेमेंट का हिस्सा)</div>
+          </div>
+          <div class="stat-card expense" style="padding:13px;">
+            <div class="stat-label" style="font-size:0.78rem;">💵 Studio को देना बाकी</div>
+            <div class="stat-value" style="font-size:1.25rem;" id="artDueToStudio">₹0</div>
+            <div style="font-size:0.68rem; opacity:0.9; margin-top:2px;">(जो Cash आपने कस्टमर से लिया)</div>
+          </div>
+        </div>
+
+        <div class="today-strip" style="font-size:0.82rem;">
+          <span>✅ कुल Settled / Paid रिकॉर्ड:</span>
+          <strong style="color:var(--gold-dark);" id="artSettledCountText">0 बुकिंग्स</strong>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">📋 मेरी बुकिंग्स, Cash कलेक्शन व हिसाब</h3>
+          <div id="artistEarningsHistoryList"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ARTIST PARTNER TAB 3: ARTIST PROFILE & PASSWORD CHANGE
+           ============================================================ -->
+      <section id="view-artist-profile" class="tab-view">
+        <div class="cust-hero-banner">
+          <span class="cust-hero-badge">💄 Artist Partner Portal</span>
+          <h2 class="cust-hero-title" id="artProfTitle">Artist Profile</h2>
+          <p class="cust-hero-sub" style="margin-bottom:0;">
+            आपकी चैट रिप्लाई कस्टमर को <strong>Artist <span id="artChatTagPreview">Name</span></strong> के नाम से दिखेगी।
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">👤 मेरी प्रोफ़ाइल (Artist Details)</h3>
+          <div style="font-size:0.86rem; line-height:1.7;">
+            <div><strong>नाम:</strong> <span id="artProfName">-</span></div>
+            <div><strong>ईमेल:</strong> <span id="artProfEmail">-</span></div>
+            <div><strong>मोबाइल:</strong> <span id="artProfPhone">-</span></div>
+            <div><strong>Commission Rate:</strong> <span style="color:var(--gold-dark); font-weight:700;" id="artProfCommPct">40%</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">🔐 अपना पासवर्ड बदलें (Change Password)</h3>
+          <form id="artistChangePassForm">
+            <div class="field-group">
+              <label for="oldArtistPass">पुराना पासवर्ड (Current Password) *</label>
+              <input type="password" id="oldArtistPass" placeholder="••••••" required />
+            </div>
+            <div class="field-group">
+              <label for="newArtistPass">नया पासवर्ड (कम से कम 6 अक्षर) *</label>
+              <input type="password" id="newArtistPass" placeholder="••••••" minlength="6" required />
+            </div>
+            <button type="submit" class="btn-primary" id="artistChangePassBtn">🔑 पासवर्ड अपडेट करें</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ADMIN TAB 5: MORE OPTIONS (5 SUBTABS INCLUDING ARTIST PAYOUTS)
            ============================================================ -->
       <section id="view-admin-settings" class="tab-view">
         <div class="more-subtabs">
-          <button type="button" class="more-sub-btn active" data-more="services">💄 सर्विस</button>
+          <button type="button" class="more-sub-btn active" data-more="artists">💄 आर्टिस्ट</button>
+          <button type="button" class="more-sub-btn" data-more="services">✨ सर्विस</button>
           <button type="button" class="more-sub-btn" data-more="tickets">🎫 टिकट</button>
           <button type="button" class="more-sub-btn" data-more="users">👑 एडमिन</button>
           <button type="button" class="more-sub-btn" data-more="cats">📂 कैटेगरी</button>
         </div>
 
+        <!-- MORE SECTION 0: DEDICATED ARTIST COMMISSION & CASH SETTLEMENT DASHBOARD -->
+        <div id="more-panel-artists" class="more-panel">
+          <div class="card">
+            <h3 class="card-title">💄 आर्टिस्ट कमीशन व Cash सेटलमेंट हिसाब</h3>
+            <div class="field-group" style="margin-bottom:10px;">
+              <label for="adminArtistFilterSelect">आर्टिस्ट चुनें (Filter by Artist)</label>
+              <select id="adminArtistFilterSelect">
+                <option value="all">सभी Artist Partners (All Artists)</option>
+              </select>
+            </div>
+
+            <div class="stats-grid" style="margin-bottom:10px;">
+              <div class="stat-card" style="background:linear-gradient(135deg, #b45309 0%, #f59e0b 100%); padding:12px;">
+                <div class="stat-label" style="font-size:0.75rem;">📤 Artist को देना बाकी</div>
+                <div class="stat-value" style="font-size:1.2rem;" id="admArtUnpaidTotal">₹0</div>
+                <div style="font-size:0.65rem; opacity:0.9;">(Studio ne payment liya)</div>
+              </div>
+              <div class="stat-card expense" style="padding:12px;">
+                <div class="stat-label" style="font-size:0.75rem;">📥 Artist से लेना बाकी</div>
+                <div class="stat-value" style="font-size:1.2rem;" id="admArtCashDueTotal">₹0</div>
+                <div style="font-size:0.65rem; opacity:0.9;">(Artist ne Cash liya)</div>
+              </div>
+            </div>
+
+            <div style="background:var(--surface-soft); padding:10px 12px; border-radius:12px; font-size:0.8rem; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span id="admArtNetSummary">कुल बिल: ₹0 • Settled: ₹0</span>
+              <button type="button" id="releaseSelectedArtistPayoutBtn" class="btn-sm btn-green" style="display:none;">✅ सभी Pending Settle करें</button>
+            </div>
+
+            <div id="adminArtistPayoutsList"></div>
+          </div>
+        </div>
+
         <!-- MORE SECTION 1: ADD / EDIT SERVICE -->
-        <div id="more-panel-services" class="more-panel">
+        <div id="more-panel-services" class="more-panel" style="display:none;">
           <div class="card">
             <h3 class="card-title">💄 सर्विस, पैकेज और फोटो जोड़ें</h3>
             <form id="addServiceForm">
@@ -1812,21 +1950,27 @@
           </div>
         </div>
 
-        <!-- MORE SECTION 3: UNIVERSAL COINS RULES, STUDIO CONTACT & ACCOUNT CONTROL -->
+        <!-- MORE SECTION 3: UNIVERSAL COINS RULES, DEFAULT ARTIST COMMISSION & ACCOUNT CONTROL -->
         <div id="more-panel-users" class="more-panel" style="display:none;">
           <div class="card">
-            <h3 class="card-title">⚙️ सभी Customers के लिए Coins नियम व संपर्क</h3>
+            <h3 class="card-title">⚙️ Coins नियम, Default Commission व संपर्क</h3>
             <p style="font-size:0.76rem; color:var(--text-muted); margin-top:-6px;">
-              यहाँ सेट किए गए Coins नियम सभी Customers पर एक समान लागू होंगे।
+              यहाँ सेट किए गए नियम सभी Customers और नए Artists पर लागू होंगे।
             </p>
             <form id="studioSettingsForm">
               <div class="field-group">
                 <label for="cfgSupportEmail">कस्टमर हेल्प Email ID *</label>
                 <input type="email" id="cfgSupportEmail" value="surikasglamup@gmail.com" required />
               </div>
-              <div class="field-group">
-                <label for="cfgSupportPhone">स्टूडियो मोबाइल / WhatsApp नंबर *</label>
-                <input type="tel" id="cfgSupportPhone" placeholder="जैसे: 9876543210" maxlength="15" />
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div class="field-group">
+                  <label for="cfgSupportPhone">स्टूडियो WhatsApp नंबर</label>
+                  <input type="tel" id="cfgSupportPhone" placeholder="जैसे: 9876543210" maxlength="15" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgDefaultArtistComm">💄 Default Artist Comm (%)</label>
+                  <input type="number" id="cfgDefaultArtistComm" value="40" min="0" max="100" />
+                </div>
               </div>
 
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
@@ -1851,7 +1995,7 @@
                 </div>
               </div>
 
-              <button type="submit" class="btn-primary">💾 सभी नियम व संपर्क सेव करें</button>
+              <button type="submit" class="btn-primary">💾 सभी नियम, Commission व संपर्क सेव करें</button>
             </form>
 
             <!-- Universal Bulk Coins Adjuster for ALL Customers -->
@@ -1881,7 +2025,7 @@
 
           <div class="card">
             <h3 class="card-title">
-              <span>👑 कस्टमर व एडमिन कंट्रोल (Super Admin)</span>
+              <span>👑 कस्टमर, आर्टिस्ट व एडमिन कंट्रोल</span>
               <a href="https://console.firebase.google.com/project/surika-s-glam-up/authentication/users" target="_blank" class="btn-sm btn-gold" style="text-decoration:none;">🔐 Auth Panel</a>
             </h3>
 
@@ -1890,9 +2034,10 @@
               <div style="display:flex; gap:8px; align-items:center;">
                 <select id="userFilterSelect" style="flex:1; padding:9px 10px; font-size:0.84rem;">
                   <option value="all">सभी यूज़र्स (All Accounts)</option>
-                  <option value="unverified">सिर्फ़ Unverified / Fake Suspects ⏳</option>
-                  <option value="verified">सिर्फ़ Verified Users ✅</option>
+                  <option value="artists">सिर्फ़ Artist Partners 💄</option>
                   <option value="admins">सिर्फ़ Admins 👑</option>
+                  <option value="unverified">सिर्फ़ Unverified / Fake Suspects ⏳</option>
+                  <option value="verified">सिर्फ़ Verified Customers ✅</option>
                 </select>
                 <button type="button" id="bulkDeleteUsersBtn" class="btn-sm btn-red" style="display:none; padding:10px 12px; white-space:nowrap;">
                   🗑 चुनें हुए हटाएं (<span id="selectedUsersCount">0</span>)
@@ -1902,16 +2047,16 @@
 
             <div style="display:flex; align-items:center; gap:8px; padding:8px 4px; border-bottom:1px solid var(--border); font-size:0.82rem; font-weight:600; color:var(--text-muted);">
               <input type="checkbox" id="selectAllUsersCb" style="width:18px; height:18px; accent-color:var(--gold-dark);" />
-              <label for="selectAllUsersCb" style="margin:0; cursor:pointer;">सभी कस्टमर्स एक साथ चुनें (Select All)</label>
+              <label for="selectAllUsersCb" style="margin:0; cursor:pointer;">सभी यूज़र्स एक साथ चुनें (Select All)</label>
             </div>
 
             <div id="usersControlList"></div>
           </div>
 
-          <!-- Edit Customer Modal -->
+          <!-- Edit Customer / Artist Modal -->
           <div id="editCustomerModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:999; align-items:center; justify-content:center; padding:16px;">
             <div class="card" style="width:100%; max-width:400px; margin:0;">
-              <h3 class="card-title">✏️ कस्टमर अकाउंट एडिट करें</h3>
+              <h3 class="card-title">✏️ यूज़र अकाउंट एडिट करें</h3>
               <input type="hidden" id="editCustUid" />
               <div class="field-group">
                 <label for="editCustName">पूरा नाम (Name)</label>
@@ -1924,6 +2069,10 @@
               <div class="field-group">
                 <label for="editCustPhone">मोबाइल नंबर</label>
                 <input type="tel" id="editCustPhone" />
+              </div>
+              <div class="field-group" id="editArtistCommGroup" style="display:none;">
+                <label for="editArtistCommInput">💄 Artist Commission Rate (%)</label>
+                <input type="number" id="editArtistCommInput" min="0" max="100" />
               </div>
               <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
                 <input type="checkbox" id="editCustVerified" style="width:18px; height:18px; accent-color:var(--income);" />
@@ -2344,6 +2493,7 @@
     let studioConfig = {
       supportEmail: "surikasglamup@gmail.com",
       supportPhone: "",
+      defaultArtistComm: 40,
       welcomeCoins: 50,
       referralCoins: 100,
       bookingRewardCoins: 50,
@@ -2431,6 +2581,23 @@
           osc.stop(ctx.currentTime + i * 0.16 + 0.45);
         });
       } catch (e) {}
+    }
+
+    function getChatSenderTag(m) {
+      if (m.senderRole === "artist" || m.sender === "artist") {
+        const aName = (m.senderName || "Partner").trim();
+        return `Artist ${aName}`;
+      }
+      if (m.sender === "admin" || m.senderRole === "admin") {
+        return "Surika's Glam Up";
+      }
+      return currentRole === "customer" ? "आप" : "Customer";
+    }
+
+    function getChatBubbleClass(m) {
+      if (m.senderRole === "artist" || m.sender === "artist") return "artist";
+      if (m.sender === "admin" || m.senderRole === "admin") return "admin";
+      return "customer";
     }
 
     window.addEventListener("load", () => {
@@ -2616,8 +2783,9 @@
 
       if (!user.emailVerified && createdTime >= enforceFrom) {
         const preSnap = await getDoc(doc(USERS_COL, user.uid)).catch(() => null);
-        const isManuallyVerified = preSnap?.exists() && preSnap.data().adminVerified === true;
-        if (!isManuallyVerified) {
+        const preData = preSnap?.exists() ? preSnap.data() : {};
+        const isStaffOrVerified = preData.adminVerified === true || preData.role === "artist" || preData.role === "admin";
+        if (!isStaffOrVerified) {
           currentUser = user;
           $("authScreen").style.display = "none";
           $("appShell").style.display = "none";
@@ -2641,6 +2809,7 @@
             superAdminEmail: user.email || "",
             supportEmail: "surikasglamup@gmail.com",
             supportPhone: "",
+            defaultArtistComm: 40,
             welcomeCoins: 50,
             referralCoins: 100,
             bookingRewardCoins: 50,
@@ -2654,6 +2823,7 @@
           studioConfig = {
             supportEmail: cData.supportEmail || "surikasglamup@gmail.com",
             supportPhone: cData.supportPhone || "",
+            defaultArtistComm: Number(cData.defaultArtistComm ?? 40),
             welcomeCoins: Number(cData.welcomeCoins ?? 50),
             referralCoins: Number(cData.referralCoins ?? 100),
             bookingRewardCoins: Number(cData.bookingRewardCoins ?? 50),
@@ -2685,6 +2855,7 @@
           studioConfig = {
             supportEmail: d.supportEmail || "surikasglamup@gmail.com",
             supportPhone: d.supportPhone || "",
+            defaultArtistComm: Number(d.defaultArtistComm ?? 40),
             welcomeCoins: Number(d.welcomeCoins ?? 50),
             referralCoins: Number(d.referralCoins ?? 100),
             bookingRewardCoins: Number(d.bookingRewardCoins ?? 50),
@@ -2697,12 +2868,18 @@
         const unsubRole = onSnapshot(userRef, (snap) => {
           const data = snap.data() || {};
           currentUserProfile = data;
-          const nextRole = (user.uid === superAdminUid || data.role === "admin") ? "admin" : "customer";
+          let nextRole = "customer";
+          if (user.uid === superAdminUid || data.role === "admin") nextRole = "admin";
+          else if (data.role === "artist") nextRole = "artist";
+
           if (nextRole !== currentRole || !activeTab) {
             currentRole = nextRole;
             setupInterfaceForRole(currentRole, data);
           } else if (currentRole === "customer") {
             updateCustomerWalletUI(data);
+          } else if (currentRole === "artist") {
+            updateArtistProfileUI(data);
+            renderArtistEarningsDashboard();
           }
         });
         unsubscribers.push(unsubRole);
@@ -2716,6 +2893,7 @@
     function applyStudioConfigToUI() {
       if ($("cfgSupportEmail")) $("cfgSupportEmail").value = studioConfig.supportEmail;
       if ($("cfgSupportPhone")) $("cfgSupportPhone").value = studioConfig.supportPhone;
+      if ($("cfgDefaultArtistComm")) $("cfgDefaultArtistComm").value = studioConfig.defaultArtistComm;
       if ($("cfgWelcomeCoins")) $("cfgWelcomeCoins").value = studioConfig.welcomeCoins;
       if ($("cfgRefCoins")) $("cfgRefCoins").value = studioConfig.referralCoins;
       if ($("cfgBookingCoins")) $("cfgBookingCoins").value = studioConfig.bookingRewardCoins;
@@ -2733,6 +2911,9 @@
         } else {
           $("custDirectCallBtn").style.display = "none";
         }
+      }
+      if (currentRole === "artist") {
+        updateArtistProfileUI(currentUserProfile);
       }
       recalculateBookingSummary();
     }
@@ -2772,6 +2953,23 @@
         switchTab("dashboard");
         initAdminDefaults();
         startAdminStreams();
+      } else if (role === "artist") {
+        const artistName = userData?.name || (currentUser.email || "Partner").split("@")[0];
+        $("roleBadge").textContent = `💄 Artist ${artistName}`;
+        $("bellBtn").style.display = "inline-block";
+        nav.className = "bottom-nav artist-grid";
+        nav.innerHTML = `
+          <button type="button" class="nav-btn active" data-tab="admin-bookings">
+            <span class="ico">📅</span><span>कस्टमर बुकिंग</span>
+            <span class="nav-dot" id="navBookingDot">0</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="artist-earnings"><span class="ico">💰</span><span>मेरी कमाई</span></button>
+          <button type="button" class="nav-btn" data-tab="artist-profile"><span class="ico">👤</span><span>प्रोफ़ाइल</span></button>
+        `;
+        bindNavEvents();
+        switchTab("admin-bookings");
+        updateArtistProfileUI(userData);
+        startArtistStreams();
       } else {
         $("roleBadge").textContent = "✨ Customer";
         $("bellBtn").style.display = "none";
@@ -2811,12 +3009,15 @@
       if (tabName === "admin-bookings" || tabName === "cust-mybookings") {
         $("liveAlertBanner").style.display = "none";
       }
+      if (tabName === "artist-earnings") {
+        renderArtistEarningsDashboard();
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     $("bellBtn").addEventListener("click", () => switchTab("admin-bookings"));
     $("liveAlertBanner").addEventListener("click", () => {
-      switchTab(currentRole === "admin" ? "admin-bookings" : "cust-mybookings");
+      switchTab((currentRole === "admin" || currentRole === "artist") ? "admin-bookings" : "cust-mybookings");
     });
 
     document.querySelectorAll(".more-sub-btn").forEach((btn) => {
@@ -2827,7 +3028,345 @@
         document.querySelectorAll(".more-panel").forEach((p) => {
           p.style.display = (p.id === `more-panel-${target}`) ? "block" : "none";
         });
+        if (target === "artists") renderAdminArtistPayoutsDashboard();
       });
+    });
+
+    /* ============================================================
+       ARTIST PARTNER FUNCTIONS (BOOKINGS + CASH LEDGER + PROFILE)
+       ============================================================ */
+    function getEffectiveArtistCommPct(userObj) {
+      if (userObj && userObj.commissionPct !== undefined && userObj.commissionPct !== null && userObj.commissionPct !== "") {
+        return Math.max(0, Math.min(100, Number(userObj.commissionPct)));
+      }
+      return Math.max(0, Math.min(100, Number(studioConfig.defaultArtistComm ?? 40)));
+    }
+
+    function updateArtistProfileUI(userData) {
+      const aName = userData?.name || (currentUser?.email || "Partner").split("@")[0];
+      const commPct = getEffectiveArtistCommPct(userData);
+      if ($("artProfTitle")) $("artProfTitle").textContent = `Artist ${aName}`;
+      if ($("artChatTagPreview")) $("artChatTagPreview").textContent = aName;
+      if ($("artProfName")) $("artProfName").textContent = aName;
+      if ($("artProfEmail")) $("artProfEmail").textContent = currentUser?.email || "-";
+      if ($("artProfPhone")) $("artProfPhone").textContent = userData?.phone || "-";
+      if ($("artProfCommPct")) $("artProfCommPct").textContent = `${commPct}%`;
+      if ($("artMyCommPct")) $("artMyCommPct").textContent = `${commPct}%`;
+    }
+
+    function renderArtistEarningsDashboard() {
+      const box = $("artistEarningsHistoryList");
+      if (!box || !currentUser) return;
+
+      const commPct = getEffectiveArtistCommPct(currentUserProfile);
+      if ($("artMyCommPct")) $("artMyCommPct").textContent = `${commPct}%`;
+
+      const myCompleted = bookings.filter((b) =>
+        b.status === "completed" && b.completedByUid === currentUser.uid
+      );
+
+      let totalEarned = 0;
+      let pendingFromStudio = 0;
+      let dueToStudio = 0;
+      let settledCount = 0;
+
+      myCompleted.forEach((b) => {
+        const bill = Number(b.price) || 0;
+        const cAmt = Number(b.artistCommissionAmt) || Math.round(bill * (commPct / 100));
+        const sShare = Math.max(0, bill - cAmt);
+        const collectedBy = b.paymentCollectedBy || "studio";
+        const isSettled = b.artistPayoutStatus === "paid";
+
+        totalEarned += cAmt;
+        if (isSettled) {
+          settledCount += 1;
+        } else if (collectedBy === "artist") {
+          dueToStudio += sShare;
+        } else {
+          pendingFromStudio += cAmt;
+        }
+      });
+
+      if ($("artTotalEarned")) $("artTotalEarned").textContent = formatINR(totalEarned);
+      if ($("artPendingFromStudio")) $("artPendingFromStudio").textContent = formatINR(pendingFromStudio);
+      if ($("artDueToStudio")) $("artDueToStudio").textContent = formatINR(dueToStudio);
+      if ($("artSettledCountText")) $("artSettledCountText").textContent = `${settledCount} / ${myCompleted.length} बुकिंग्स`;
+
+      const banner = $("artNetSettlementBanner");
+      if (banner) {
+        const netDiff = pendingFromStudio - dueToStudio;
+        if (netDiff > 0) {
+          banner.innerHTML = `Net: आपको Studio से <strong style="color:#4ade80;">${formatINR(netDiff)}</strong> लेना है`;
+        } else if (netDiff < 0) {
+          banner.innerHTML = `Net: आपको Studio को Cash हिस्सा <strong style="color:#f87171;">${formatINR(Math.abs(netDiff))}</strong> जमा करना है`;
+        } else {
+          banner.textContent = "Net हिसाब बराबर (Settled) है ✨";
+        }
+      }
+
+      if (!myCompleted.length) {
+        box.innerHTML = `<div class="empty-state">आपने अभी तक कोई बुकिंग Complete नहीं की है।<br>जैसे ही आप बुकिंग Complete करेंगी, आपका कमीशन व Cash हिसाब यहाँ दिखेगा।</div>`;
+        return;
+      }
+
+      box.innerHTML = myCompleted.map((b) => {
+        const billPrice = Number(b.price) || 0;
+        const pctUsed = Number(b.artistCommissionPct ?? commPct);
+        const cAmt = Number(b.artistCommissionAmt) || Math.round(billPrice * (pctUsed / 100));
+        const sShare = Math.max(0, billPrice - cAmt);
+        const collectedBy = b.paymentCollectedBy || "studio";
+        const isSettled = b.artistPayoutStatus === "paid";
+
+        let statusBadge = "";
+        let actionLine = "";
+        if (isSettled) {
+          statusBadge = `<span class="status-badge st-confirmed">✅ Settled</span>`;
+          actionLine = `<span style="color:var(--income); font-weight:700;">हिसाब पूरा (Settled)</span>`;
+        } else if (collectedBy === "artist") {
+          statusBadge = `<span class="status-badge st-cancelled">💵 Cash Collected</span>`;
+          actionLine = `<span style="color:var(--expense); font-weight:700;">Studio को जमा करें: ${formatINR(sShare)}</span>`;
+        } else {
+          statusBadge = `<span class="status-badge st-pending">🏦 Studio Payment</span>`;
+          actionLine = `<span style="color:var(--gold-dark); font-weight:700;">Studio से मिलना है: +${formatINR(cAmt)}</span>`;
+        }
+
+        return `
+          <div class="booking-card" style="border-left:4px solid ${isSettled ? "var(--income)" : collectedBy === "artist" ? "var(--expense)" : "var(--gold-dark)"};">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <strong style="font-size:0.95rem;">💄 ${escapeHTML(b.serviceName)}</strong>
+                <div style="font-size:0.78rem; color:var(--text-muted);">👤 ${escapeHTML(b.customerName)} • 📅 ${escapeHTML(b.date)}</div>
+              </div>
+              ${statusBadge}
+            </div>
+            <div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:0.8rem;">
+              <span>बिल: <strong>${formatINR(billPrice)}</strong> (Comm ${pctUsed}%: <strong>${formatINR(cAmt)}</strong>)</span>
+              ${actionLine}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function startArtistStreams() {
+      unsubscribers.push(onSnapshot(BOOKINGS_COL, { includeMetadataChanges: true }, (snap) => {
+        updateSyncBadge(snap.metadata.fromCache);
+        const list = [];
+        let newArrived = null;
+
+        snap.forEach((d) => {
+          const item = { id: d.id, ...d.data() };
+          list.push(item);
+          if (initialBookingsLoaded && !knownBookingIds.has(d.id) && item.status === "pending") {
+            newArrived = item;
+          }
+          knownBookingIds.add(d.id);
+        });
+
+        initialBookingsLoaded = true;
+        list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        bookings = list;
+
+        const unreadCount = bookings.filter((b) => b.seenByAdmin === false || b.status === "pending").length;
+        updateNotificationBadges(unreadCount);
+
+        if (newArrived) {
+          playNotificationSound();
+          $("liveAlertText").textContent = `🔔 नई बुकिंग: ${newArrived.customerName} (${newArrived.serviceName})`;
+          $("liveAlertBanner").style.display = "flex";
+          showToast(`🔔 नई बुकिंग आई: ${newArrived.customerName}`);
+        }
+
+        renderAdminBookings();
+        renderArtistEarningsDashboard();
+      }));
+    }
+
+    $("artistChangePassForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const oldPass = $("oldArtistPass").value;
+      const newPass = $("newArtistPass").value;
+      const btn = $("artistChangePassBtn");
+      if (!auth.currentUser || !auth.currentUser.email) return;
+
+      btn.disabled = true;
+      try {
+        const cred = EmailAuthProvider.credential(auth.currentUser.email, oldPass);
+        await reauthenticateWithCredential(auth.currentUser, cred);
+        await updatePassword(auth.currentUser, newPass);
+        $("oldArtistPass").value = "";
+        $("newArtistPass").value = "";
+        showToast("✅ आपका पासवर्ड सफलतापूर्वक बदल गया!");
+      } catch (err) {
+        showToast("❌ पुराना पासवर्ड गलत है, दोबारा जांचें");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    /* ============================================================
+       ADMIN DEDICATED ARTIST COMMISSION & CASH SETTLEMENT DASHBOARD
+       ============================================================ */
+    $("adminArtistFilterSelect")?.addEventListener("change", renderAdminArtistPayoutsDashboard);
+
+    function renderAdminArtistPayoutsDashboard() {
+      const box = $("adminArtistPayoutsList");
+      const filterSel = $("adminArtistFilterSelect");
+      const releaseAllBtn = $("releaseSelectedArtistPayoutBtn");
+      if (!box || !filterSel) return;
+
+      const artistsList = allUsers.filter((u) => u.role === "artist");
+      const prevVal = filterSel.value || "all";
+      filterSel.innerHTML = `<option value="all">सभी Artist Partners (All Artists)</option>` +
+        artistsList.map((a) => {
+          const pct = getEffectiveArtistCommPct(a);
+          return `<option value="${escapeHTML(a.uid)}">💄 ${escapeHTML(a.name || a.email)} (${pct}% Comm)</option>`;
+        }).join("");
+      if (Array.from(filterSel.options).some((o) => o.value === prevVal)) {
+        filterSel.value = prevVal;
+      }
+
+      const selectedArtistUid = filterSel.value;
+      const completedArtistBookings = bookings.filter((b) => {
+        if (b.status !== "completed") return false;
+        if (!b.completedByUid || b.completedByRole !== "artist") return false;
+        if (selectedArtistUid !== "all" && b.completedByUid !== selectedArtistUid) return false;
+        return true;
+      });
+
+      let unpaidToArtistSum = 0;
+      let cashDueFromArtistSum = 0;
+      let grossSum = 0;
+      let settledCount = 0;
+
+      completedArtistBookings.forEach((b) => {
+        const gross = Number(b.price) || 0;
+        const cAmt = Number(b.artistCommissionAmt) || 0;
+        const sAmt = Math.max(0, gross - cAmt);
+        const collectedBy = b.paymentCollectedBy || "studio";
+        const isSettled = b.artistPayoutStatus === "paid";
+
+        grossSum += gross;
+        if (isSettled) {
+          settledCount += 1;
+        } else if (collectedBy === "artist") {
+          cashDueFromArtistSum += sAmt;
+        } else {
+          unpaidToArtistSum += cAmt;
+        }
+      });
+
+      if ($("admArtUnpaidTotal")) $("admArtUnpaidTotal").textContent = formatINR(unpaidToArtistSum);
+      if ($("admArtCashDueTotal")) $("admArtCashDueTotal").textContent = formatINR(cashDueFromArtistSum);
+
+      const netSummary = $("admArtNetSummary");
+      if (netSummary) {
+        const netAdminDiff = cashDueFromArtistSum - unpaidToArtistSum;
+        let netText = "Net: हिसाब बराबर है";
+        if (netAdminDiff > 0) netText = `Net: Artist से ${formatINR(netAdminDiff)} लेना है`;
+        else if (netAdminDiff < 0) netText = `Net: Artist को ${formatINR(Math.abs(netAdminDiff))} देना है`;
+        netSummary.textContent = `कुल बिल: ${formatINR(grossSum)} • Settled: ${settledCount}/${completedArtistBookings.length} • ${netText}`;
+      }
+
+      const unsettledCount = completedArtistBookings.filter((b) => b.artistPayoutStatus !== "paid").length;
+      if (releaseAllBtn) {
+        if (unsettledCount > 0) {
+          releaseAllBtn.style.display = "inline-block";
+          releaseAllBtn.textContent = `✅ सभी ${unsettledCount} Pending Settle करें`;
+        } else {
+          releaseAllBtn.style.display = "none";
+        }
+      }
+
+      if (!completedArtistBookings.length) {
+        box.innerHTML = `<div class="empty-state">अभी तक किसी Artist Partner की Completed सर्विस का रिकॉर्ड नहीं है।<br>जब कोई Artist बुकिंग Complete करेगा, तो यहाँ कमीशन व Cash सेटलमेंट दिखेगा।</div>`;
+        return;
+      }
+
+      box.innerHTML = completedArtistBookings.map((b) => {
+        const gross = Number(b.price) || 0;
+        const pct = Number(b.artistCommissionPct) || 0;
+        const cAmt = Number(b.artistCommissionAmt) || 0;
+        const sAmt = Math.max(0, gross - cAmt);
+        const collectedBy = b.paymentCollectedBy || "studio";
+        const isSettled = b.artistPayoutStatus === "paid";
+
+        let badgeHtml = "";
+        let settleExplain = "";
+        let actionBtnHtml = "";
+
+        if (isSettled) {
+          badgeHtml = `<span class="status-badge st-confirmed">✅ Settled</span>`;
+          settleExplain = `<span style="color:var(--income); font-weight:700;">हिसाब पूरा हो चुका है</span>`;
+          actionBtnHtml = `<button type="button" class="btn-sm btn-red" data-payout-id="${escapeHTML(b.id)}" data-payout-state="unpaid">↩️ Unsettled करें</button>`;
+        } else if (collectedBy === "artist") {
+          badgeHtml = `<span class="status-badge st-cancelled">💵 Cash with Artist</span>`;
+          settleExplain = `<span style="color:var(--expense); font-weight:700;">Artist से लेना है: ${formatINR(sAmt)}</span>`;
+          actionBtnHtml = `<button type="button" class="btn-sm btn-green" data-payout-id="${escapeHTML(b.id)}" data-payout-state="paid">✅ Cash Received (${formatINR(sAmt)})</button>`;
+        } else {
+          badgeHtml = `<span class="status-badge st-pending">🏦 Studio Payment</span>`;
+          settleExplain = `<span style="color:#d97706; font-weight:700;">Artist को देना है: ${formatINR(cAmt)}</span>`;
+          actionBtnHtml = `<button type="button" class="btn-sm btn-green" data-payout-id="${escapeHTML(b.id)}" data-payout-state="paid">✅ Mark Paid (${formatINR(cAmt)})</button>`;
+        }
+
+        return `
+          <div class="booking-card" style="border-left:4px solid ${isSettled ? "var(--income)" : collectedBy === "artist" ? "var(--expense)" : "#f59e0b"};">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <strong style="font-size:0.95rem; color:var(--gold-dark);">💄 Artist: ${escapeHTML(b.completedByName || "Partner")}</strong>
+                <div style="font-size:0.86rem; font-weight:700; margin-top:2px;">${escapeHTML(b.serviceName)} — बिल ${formatINR(gross)}</div>
+                <div style="font-size:0.75rem; color:var(--text-muted);">👤 कस्टमर: ${escapeHTML(b.customerName)} • 📅 ${escapeHTML(b.date)}</div>
+              </div>
+              ${badgeHtml}
+            </div>
+
+            <div style="background:var(--surface-soft); padding:8px 10px; border-radius:10px; margin-top:8px; font-size:0.78rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+              <span>Comm (${pct}%): <strong>${formatINR(cAmt)}</strong> | Studio: <strong>${formatINR(sAmt)}</strong></span>
+              ${settleExplain}
+            </div>
+
+            <div style="margin-top:8px; display:flex; justify-content:flex-end;">
+              ${actionBtnHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      box.querySelectorAll("button[data-payout-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const bkId = btn.dataset.payoutId;
+          const nextState = btn.dataset.payoutState;
+          await updateDoc(doc(BOOKINGS_COL, bkId), {
+            artistPayoutStatus: nextState,
+            artistPaidAt: nextState === "paid" ? serverTimestamp() : null
+          });
+          showToast(nextState === "paid" ? "✅ हिसाब Settled मार्क हो गया!" : "⏳ Unsettled कर दिया गया");
+        });
+      });
+    }
+
+    $("releaseSelectedArtistPayoutBtn")?.addEventListener("click", async () => {
+      const selectedArtistUid = $("adminArtistFilterSelect")?.value || "all";
+      const unsettledList = bookings.filter((b) =>
+        b.status === "completed" &&
+        b.completedByUid &&
+        b.completedByRole === "artist" &&
+        b.artistPayoutStatus !== "paid" &&
+        (selectedArtistUid === "all" || b.completedByUid === selectedArtistUid)
+      );
+      if (!unsettledList.length) return;
+
+      if (!confirm(`क्या आप इन सभी ${unsettledList.length} सेवाओं का हिसाब Settled (पूरा) मार्क करना चाहते हैं?`)) return;
+
+      const batch = writeBatch(db);
+      unsettledList.forEach((b) => {
+        batch.update(doc(BOOKINGS_COL, b.id), {
+          artistPayoutStatus: "paid",
+          artistPaidAt: serverTimestamp()
+        });
+      });
+      await batch.commit();
+      showToast(`✅ सभी ${unsettledList.length} सेवाओं का हिसाब Settle हो गया!`);
     });
 
     /* ============================================================
@@ -2975,6 +3514,7 @@
         }
 
         renderAdminBookings();
+        renderAdminArtistPayoutsDashboard();
       }));
 
       unsubscribers.push(onSnapshot(TICKETS_COL, (snap) => {
@@ -2990,6 +3530,7 @@
         snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
         allUsers = list;
         renderUsersControlList();
+        renderAdminArtistPayoutsDashboard();
       }));
     }
 
@@ -3020,7 +3561,18 @@
 
       const msgs = Array.isArray(bk.messages) ? [...bk.messages] : [];
       const autoText = customMsg || `आपकी बुकिंग ${newDate} (${formatTime12h(newTime)}) के लिए कन्फ़र्म कर दी गई है।`;
-      msgs.push({ sender: "admin", text: autoText, at: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) });
+      const sRole = currentRole === "artist" ? "artist" : "admin";
+      const sName = currentRole === "artist"
+        ? (currentUserProfile?.name || (currentUser?.email || "Partner").split("@")[0])
+        : "Surika's Glam Up";
+
+      msgs.push({
+        sender: sRole,
+        senderRole: sRole,
+        senderName: sName,
+        text: autoText,
+        at: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })
+      });
 
       await updateDoc(doc(BOOKINGS_COL, id), {
         date: newDate,
@@ -3034,6 +3586,92 @@
 
       $("modifyBookingModal").style.display = "none";
       showToast("✅ बुकिंग मॉडिफाई और कन्फ़र्म हो गई!");
+    });
+
+    /* Complete Booking Execution (With Payment Collector Selection) */
+    async function finalizeBookingCompletion(id, collectedBy) {
+      const bk = bookings.find((x) => x.id === id);
+      if (!bk) return;
+
+      const billAmount = Number(bk.price) || 0;
+      const isArt = currentRole === "artist";
+      const staffName = currentUserProfile?.name || (currentUser?.email || "Partner").split("@")[0];
+      const commPct = isArt ? getEffectiveArtistCommPct(currentUserProfile) : 0;
+      const commAmt = isArt ? Math.round(billAmount * (commPct / 100)) : 0;
+      const studioAmt = Math.max(0, billAmount - commAmt);
+
+      const collectorLabel = collectedBy === "artist" ? "Cash with Artist" : "Studio Payment";
+      const byTag = isArt ? ` [Artist: ${staffName} | ${collectorLabel} | Comm: Rs.${commAmt}]` : "";
+
+      await updateDoc(doc(BOOKINGS_COL, id), {
+        status: "completed",
+        seenByAdmin: true,
+        unreadForCustomer: true,
+        completedByUid: currentUser.uid,
+        completedByName: staffName,
+        completedByRole: currentRole,
+        paymentCollectedBy: isArt ? collectedBy : "studio",
+        artistCommissionPct: commPct,
+        artistCommissionAmt: commAmt,
+        artistPayoutStatus: isArt ? "unpaid" : "na"
+      });
+
+      await addDoc(ENTRIES_COL, {
+        type: "income",
+        amount: billAmount,
+        category: bk.serviceName || "Online Booking",
+        date: bk.date || getTodayStr(),
+        mode: collectedBy === "artist" ? "Cash (Artist)" : "Cash",
+        note: `Online Booking: ${bk.customerName} (${bk.customerPhone})${byTag}`,
+        createdAt: serverTimestamp(),
+        createdBy: currentUser?.email || ""
+      });
+
+      if (bk.customerUid) {
+        const uRef = doc(USERS_COL, bk.customerUid);
+        const uSnap = await getDoc(uRef).catch(() => null);
+        if (uSnap?.exists()) {
+          const uData = uSnap.data();
+          const prevCoins = Number(uData.coins) || 0;
+          const bReward = Number(studioConfig.bookingRewardCoins) || 0;
+          const updates = { coins: prevCoins + bReward };
+
+          if (uData.referredBy && !uData.referralRewarded && studioConfig.referralCoins > 0) {
+            const refDoc = doc(USERS_COL, uData.referredBy);
+            const refSnap = await getDoc(refDoc).catch(() => null);
+            if (refSnap?.exists()) {
+              const refPrev = Number(refSnap.data().coins) || 0;
+              await updateDoc(refDoc, { coins: refPrev + Number(studioConfig.referralCoins) }).catch(() => {});
+              updates.referralRewarded = true;
+            }
+          }
+          await updateDoc(uRef, updates).catch(() => {});
+        }
+      }
+
+      if (!isArt) {
+        showToast("✅ बुकिंग पूरी हुई और कमाई जुड़ गई!");
+      } else if (collectedBy === "artist") {
+        showToast(`✅ Complete! आपका हिस्सा ${formatINR(commAmt)}, Studio को ${formatINR(studioAmt)} जमा करें`);
+      } else {
+        showToast(`✅ Complete! Studio से आपका कमीशन ${formatINR(commAmt)} जुड़ गया`);
+      }
+    }
+
+    $("closeCompModalBtn")?.addEventListener("click", () => {
+      $("completePaymentModal").style.display = "none";
+    });
+
+    $("btnCollectedByArtist")?.addEventListener("click", async () => {
+      const id = $("compBkId").value;
+      $("completePaymentModal").style.display = "none";
+      if (id) await finalizeBookingCompletion(id, "artist");
+    });
+
+    $("btnCollectedByStudio")?.addEventListener("click", async () => {
+      const id = $("compBkId").value;
+      $("completePaymentModal").style.display = "none";
+      if (id) await finalizeBookingCompletion(id, "studio");
     });
 
     function renderAdminBookings() {
@@ -3057,6 +3695,16 @@
         const unreadCls = (b.seenByAdmin === false || b.status === "pending") ? "unread" : "";
         const msgs = Array.isArray(b.messages) ? b.messages : [];
 
+        let commPreviewBadge = "";
+        if (b.status === "completed" && b.completedByRole === "artist") {
+          const cMode = b.paymentCollectedBy === "artist" ? "💵 Cash with Artist" : "🏦 Studio Payment";
+          commPreviewBadge = `<div style="font-size:0.75rem; color:#c084fc; font-weight:600; margin-top:3px;">💄 Artist ${escapeHTML(b.completedByName || "")} • ${cMode} • Comm: ${formatINR(b.artistCommissionAmt || 0)} (${b.artistCommissionPct || 0}%)</div>`;
+        } else if (currentRole === "artist" && b.status !== "completed" && b.status !== "cancelled") {
+          const myPct = getEffectiveArtistCommPct(currentUserProfile);
+          const estComm = Math.round((Number(b.price) || 0) * (myPct / 100));
+          commPreviewBadge = `<div style="font-size:0.76rem; color:var(--income); font-weight:600; margin-top:3px;">💰 आपका कमीशन (${myPct}%): ${formatINR(estComm)}</div>`;
+        }
+
         return `
           <div class="booking-card ${unreadCls}">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
@@ -3065,6 +3713,7 @@
                 <div style="font-size:0.84rem; color:var(--gold-dark); font-weight:700; margin-top:2px;">
                   💄 ${escapeHTML(b.serviceName)} — ${formatINR(b.price)}
                 </div>
+                ${commPreviewBadge}
               </div>
               <span class="status-badge ${st.cls}">${st.text}</span>
             </div>
@@ -3080,8 +3729,8 @@
               <div style="font-size:0.74rem; font-weight:700; color:var(--gold-dark); margin-bottom:5px;">💬 कस्टमर से स्लॉट / टाइम चैट:</div>
               <div class="bk-chat-list">
                 ${msgs.length ? msgs.map((m) => `
-                  <div class="chat-bubble ${m.sender === "admin" ? "admin" : "customer"}">
-                    <strong>${m.sender === "admin" ? "Surika's Glam Up" : "Customer"}:</strong> ${escapeHTML(m.text)}
+                  <div class="chat-bubble ${getChatBubbleClass(m)}">
+                    <strong>${escapeHTML(getChatSenderTag(m))}:</strong> ${escapeHTML(m.text)}
                     <span style="font-size:0.65rem; opacity:0.7; display:block;">${escapeHTML(m.at || "")}</span>
                   </div>
                 `).join("") : `<div style="font-size:0.75rem; color:var(--text-muted);">अभी कोई मैसेज नहीं है—नीचे से स्लॉट टाइम या जवाब भेजें।</div>`}
@@ -3098,7 +3747,7 @@
               ${b.status === "confirmed" ? `<button type="button" class="btn-sm btn-gold" data-act="on_the_way" data-id="${escapeHTML(b.id)}">🚗 On the Way</button>` : ""}
               ${b.status === "on_the_way" ? `<button type="button" class="btn-sm btn-gold" data-act="arrived" data-id="${escapeHTML(b.id)}">📍 Arrived</button>` : ""}
               ${(b.status === "confirmed" || b.status === "arrived") ? `<button type="button" class="btn-sm btn-gold" data-act="in_progress" data-id="${escapeHTML(b.id)}">💄 Start Service</button>` : ""}
-              ${(b.status !== "completed" && b.status !== "cancelled") ? `<button type="button" class="btn-sm btn-green" data-act="complete" data-id="${escapeHTML(b.id)}">💰 Complete + कमाई</button>` : ""}
+              ${(b.status !== "completed" && b.status !== "cancelled") ? `<button type="button" class="btn-sm btn-green" data-act="complete" data-id="${escapeHTML(b.id)}">💰 Complete</button>` : ""}
               ${b.status !== "cancelled" && b.status !== "completed" ? `<button type="button" class="btn-sm btn-red" data-act="cancelled" data-id="${escapeHTML(b.id)}">❌ Cancel</button>` : ""}
             </div>
           </div>
@@ -3113,9 +3762,16 @@
           const bk = bookings.find((x) => x.id === id);
           if (!txt || !bk) return;
 
+          const sRole = currentRole === "artist" ? "artist" : "admin";
+          const sName = currentRole === "artist"
+            ? (currentUserProfile?.name || (currentUser?.email || "Partner").split("@")[0])
+            : "Surika's Glam Up";
+
           const msgs = Array.isArray(bk.messages) ? [...bk.messages] : [];
           msgs.push({
-            sender: "admin",
+            sender: sRole,
+            senderRole: sRole,
+            senderName: sName,
             text: txt,
             at: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })
           });
@@ -3151,40 +3807,18 @@
 
           try {
             if (act === "complete") {
-              await updateDoc(doc(BOOKINGS_COL, id), { status: "completed", seenByAdmin: true, unreadForCustomer: true });
-              await addDoc(ENTRIES_COL, {
-                type: "income",
-                amount: Number(bk.price) || 0,
-                category: bk.serviceName || "Online Booking",
-                date: bk.date || getTodayStr(),
-                mode: "Cash",
-                note: `Online Booking: ${bk.customerName} (${bk.customerPhone})`,
-                createdAt: serverTimestamp(),
-                createdBy: currentUser?.email || ""
-              });
-
-              if (bk.customerUid) {
-                const uRef = doc(USERS_COL, bk.customerUid);
-                const uSnap = await getDoc(uRef).catch(() => null);
-                if (uSnap?.exists()) {
-                  const uData = uSnap.data();
-                  const prevCoins = Number(uData.coins) || 0;
-                  const bReward = Number(studioConfig.bookingRewardCoins) || 0;
-                  const updates = { coins: prevCoins + bReward };
-
-                  if (uData.referredBy && !uData.referralRewarded && studioConfig.referralCoins > 0) {
-                    const refDoc = doc(USERS_COL, uData.referredBy);
-                    const refSnap = await getDoc(refDoc).catch(() => null);
-                    if (refSnap?.exists()) {
-                      const refPrev = Number(refSnap.data().coins) || 0;
-                      await updateDoc(refDoc, { coins: refPrev + Number(studioConfig.referralCoins) }).catch(() => {});
-                      updates.referralRewarded = true;
-                    }
-                  }
-                  await updateDoc(uRef, updates).catch(() => {});
-                }
+              if (currentRole === "artist") {
+                const bill = Number(bk.price) || 0;
+                const pct = getEffectiveArtistCommPct(currentUserProfile);
+                const cAmt = Math.round(bill * (pct / 100));
+                const sAmt = Math.max(0, bill - cAmt);
+                $("compBkId").value = id;
+                $("compBkSummary").innerHTML =
+                  `कुल बिल: <strong>${formatINR(bill)}</strong> • आपका कमीशन (${pct}%): <strong style="color:var(--gold-dark);">${formatINR(cAmt)}</strong> • Studio हिस्सा: <strong>${formatINR(sAmt)}</strong>`;
+                $("completePaymentModal").style.display = "flex";
+              } else {
+                await finalizeBookingCompletion(id, "studio");
               }
-              showToast("💰 बुकिंग पूरी हुई, कमाई जुड़ी और Coins मिल गए!");
             } else if (act === "cancelled") {
               if (!confirm("क्या यह बुकिंग रद्द करनी है?")) return;
               await updateDoc(doc(BOOKINGS_COL, id), { status: "cancelled", seenByAdmin: true, unreadForCustomer: true });
@@ -3195,7 +3829,7 @@
             }
           } catch (err) {
             console.error(err);
-            showToast("⚠️ अपडेट नहीं हो पाया");
+            showToast("⚠️ अपडेट नहीं हो पाया (Firestore Rules जांचें)");
           }
         });
       });
@@ -3214,6 +3848,7 @@
       e.preventDefault();
       const supportEmail = $("cfgSupportEmail").value.trim() || "surikasglamup@gmail.com";
       const supportPhone = $("cfgSupportPhone").value.trim();
+      const defaultArtistComm = Math.min(100, Math.max(0, Number($("cfgDefaultArtistComm").value) || 0));
       const welcomeCoins = Math.max(0, Number($("cfgWelcomeCoins").value) || 0);
       const referralCoins = Math.max(0, Number($("cfgRefCoins").value) || 0);
       const bookingRewardCoins = Math.max(0, Number($("cfgBookingCoins").value) || 0);
@@ -3222,12 +3857,13 @@
       await setDoc(CONFIG_DOC, {
         supportEmail,
         supportPhone,
+        defaultArtistComm,
         welcomeCoins,
         referralCoins,
         bookingRewardCoins,
         maxRedeemPct
       }, { merge: true });
-      showToast("✅ सभी Customers के Coins नियम व संपर्क सेव हो गए!");
+      showToast("✅ सभी नियम, Commission व संपर्क सेव हो गए!");
     });
 
     // Universal Bulk Coins Adjuster for ALL Customers
@@ -3237,7 +3873,7 @@
         showToast("⚠️ कृपया संख्या लिखें (जैसे 50 या -20)");
         return;
       }
-      const customerDocs = allUsers.filter((u) => u.uid !== superAdminUid && u.role !== "admin");
+      const customerDocs = allUsers.filter((u) => u.uid !== superAdminUid && u.role !== "admin" && u.role !== "artist");
       if (!customerDocs.length) {
         showToast("कोई कस्टमर अकाउंट नहीं मिला");
         return;
@@ -3522,16 +4158,17 @@
       const email = $("editCustEmail").value.trim();
       const phone = $("editCustPhone").value.trim();
       const adminVerified = $("editCustVerified").checked;
+      const targetUser = allUsers.find((x) => x.uid === uid);
       if (!uid) return;
 
-      await updateDoc(doc(USERS_COL, uid), {
-        name,
-        email,
-        phone,
-        adminVerified
-      });
+      const payload = { name, email, phone, adminVerified };
+      if (targetUser?.role === "artist") {
+        payload.commissionPct = Math.min(100, Math.max(0, Number($("editArtistCommInput").value) || 0));
+      }
+
+      await updateDoc(doc(USERS_COL, uid), payload);
       $("editCustomerModal").style.display = "none";
-      showToast("✅ कस्टमर अकाउंट अपडेट हो गया!");
+      showToast("✅ यूज़र अकाउंट अपडेट हो गया!");
     });
 
     $("bulkDeleteUsersBtn")?.addEventListener("click", async () => {
@@ -3574,7 +4211,8 @@
       const filteredUsers = allUsers.filter((u) => {
         const isSuper = u.uid === superAdminUid;
         const isAdm = isSuper || u.role === "admin";
-        const isVer = isAdm || u.adminVerified === true;
+        const isArt = u.role === "artist";
+        const isVer = isAdm || isArt || u.adminVerified === true;
 
         const matchesSearch = !q ||
           String(u.name || "").toLowerCase().includes(q) ||
@@ -3582,9 +4220,10 @@
           String(u.phone || "").toLowerCase().includes(q);
 
         if (!matchesSearch) return false;
-        if (filterMode === "unverified") return !isVer;
-        if (filterMode === "verified") return isVer && !isAdm;
+        if (filterMode === "artists") return isArt;
         if (filterMode === "admins") return isAdm;
+        if (filterMode === "unverified") return !isVer;
+        if (filterMode === "verified") return isVer && !isAdm && !isArt;
         return true;
       });
 
@@ -3596,8 +4235,23 @@
       box.innerHTML = filteredUsers.map((u) => {
         const isSuper = u.uid === superAdminUid;
         const isAdm = isSuper || u.role === "admin";
+        const isArt = u.role === "artist";
         const isVer = u.adminVerified === true;
         const userCoins = Number(u.coins) || 0;
+        const artPct = getEffectiveArtistCommPct(u);
+
+        let roleTag = "";
+        if (isSuper) roleTag = `<span class="status-badge st-completed">👑 Super Admin</span>`;
+        else if (isAdm) roleTag = `<span class="status-badge st-confirmed">🛡️ Admin</span>`;
+        else if (isArt) {
+          roleTag = `
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:4px;">
+              <span class="status-badge" style="background:rgba(168,85,247,0.18); color:#c084fc;">💄 Artist (${artPct}%)</span>
+              <input type="number" id="inlineComm_${escapeHTML(u.uid)}" value="${artPct}" min="0" max="100" style="width:66px; padding:4px 7px; font-size:0.78rem; border-radius:8px;" />
+              <button type="button" class="btn-sm btn-gold" style="padding:4px 8px; font-size:0.72rem;" data-save-comm="${escapeHTML(u.uid)}">💾 %</button>
+            </div>
+          `;
+        }
 
         return `
           <div class="user-row" style="align-items:flex-start;">
@@ -3610,32 +4264,47 @@
             <div style="min-width:0; flex:1;">
               <strong style="font-size:0.9rem; display:block; overflow:hidden; text-overflow:ellipsis;">
                 ${escapeHTML(u.name || "User")}
-                <span style="color:var(--gold-dark); font-size:0.75rem;">• 🪙 ${userCoins} Coins</span>
-                ${isVer && !isAdm ? `<span style="color:var(--income); font-size:0.75rem;"> ✅</span>` : ""}
+                ${!isAdm && !isArt ? `<span style="color:var(--gold-dark); font-size:0.75rem;">• 🪙 ${userCoins} Coins</span>` : ""}
+                ${isVer && !isAdm && !isArt ? `<span style="color:var(--income); font-size:0.75rem;"> ✅</span>` : ""}
               </strong>
               <span style="font-size:0.76rem; color:var(--text-muted); display:block; overflow:hidden; text-overflow:ellipsis;">
                 ${escapeHTML(u.email)}${u.phone ? " • " + escapeHTML(u.phone) : ""}
               </span>
+              ${roleTag ? `<div style="margin-top:4px;">${roleTag}</div>` : ""}
               <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:7px;">
                 ${!isSuper ? `<button type="button" class="btn-sm btn-gold" data-edit-user="${escapeHTML(u.uid)}">✏️ Edit</button>` : ""}
-                ${!isAdm ? `
+                ${!isAdm && !isArt ? `
                   <button type="button" class="btn-sm ${isVer ? "btn-red" : "btn-green"}" data-verify-uid="${escapeHTML(u.uid)}" data-verify-val="${!isVer}">
                     ${isVer ? "Unverify" : "✅ Verify"}
                   </button>
                 ` : ""}
                 ${u.email ? `<button type="button" class="btn-sm btn-gold" data-reset-email="${escapeHTML(u.email)}">🔑 Pass Reset</button>` : ""}
-                ${isSuper
-                  ? `<span class="status-badge st-completed">Super Admin</span>`
-                  : isAdm
+                ${!isSuper ? `
+                  ${isArt
+                    ? `<button type="button" class="btn-sm btn-red" data-uid="${escapeHTML(u.uid)}" data-make="customer">Artist हटाएं</button>`
+                    : `<button type="button" class="btn-sm" style="background:rgba(168,85,247,0.2); color:#c084fc;" data-uid="${escapeHTML(u.uid)}" data-make="artist">💄 Artist बनाएं</button>`
+                  }
+                  ${isAdm
                     ? `<button type="button" class="btn-sm btn-red" data-uid="${escapeHTML(u.uid)}" data-make="customer">Admin हटाएं</button>`
                     : `<button type="button" class="btn-sm btn-green" data-uid="${escapeHTML(u.uid)}" data-make="admin">Admin बनाएं</button>`
-                }
-                ${!isSuper ? `<button type="button" class="btn-sm btn-red" data-del-uid="${escapeHTML(u.uid)}" data-del-email="${escapeHTML(u.email || "")}">🗑 Delete</button>` : ""}
+                  }
+                  <button type="button" class="btn-sm btn-red" data-del-uid="${escapeHTML(u.uid)}" data-del-email="${escapeHTML(u.email || "")}">🗑 Delete</button>
+                ` : ""}
               </div>
             </div>
           </div>
         `;
       }).join("");
+
+      box.querySelectorAll("button[data-save-comm]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const uid = btn.dataset.saveComm;
+          const inp = document.getElementById("inlineComm_" + uid);
+          const pct = Math.min(100, Math.max(0, Number(inp?.value) || 0));
+          await updateDoc(doc(USERS_COL, uid), { commissionPct: pct });
+          showToast(`💰 Artist Commission ${pct}% सेव हो गया!`);
+        });
+      });
 
       box.querySelectorAll(".user-select-cb").forEach((cb) => {
         cb.addEventListener("change", updateBulkDeleteUI);
@@ -3650,6 +4319,12 @@
           $("editCustEmail").value = target.email || "";
           $("editCustPhone").value = target.phone || "";
           $("editCustVerified").checked = target.adminVerified === true;
+          if (target.role === "artist") {
+            $("editArtistCommGroup").style.display = "block";
+            $("editArtistCommInput").value = getEffectiveArtistCommPct(target);
+          } else {
+            $("editArtistCommGroup").style.display = "none";
+          }
           $("editCustomerModal").style.display = "flex";
         });
       });
@@ -3676,13 +4351,22 @@
         btn.addEventListener("click", async () => {
           const targetUid = btn.dataset.uid;
           const newRole = btn.dataset.make;
-          const msg = newRole === "admin"
-            ? "क्या इस यूज़र को Admin बनाना है? (इन्हें पूरा हिसाब और बुकिंग दिखेगी)"
-            : "क्या इस यूज़र से Admin अधिकार हटाना है?";
+          let msg = "क्या इस यूज़र को सामान्य Customer बनाना है?";
+          const payload = { role: newRole };
+
+          if (newRole === "admin") {
+            msg = "क्या इस यूज़र को Admin बनाना है? (इन्हें पूरा हिसाब, कमाई और सेटिंग्स दिखेंगी)";
+          } else if (newRole === "artist") {
+            const defPct = studioConfig.defaultArtistComm ?? 40;
+            msg = `क्या इस यूज़र को 💄 Artist Partner बनाना है?\n(Default Commission: ${defPct}% — जिसे आप कभी भी बदल सकते हैं)`;
+            payload.commissionPct = defPct;
+          }
           if (!confirm(msg)) return;
 
-          await updateDoc(doc(USERS_COL, targetUid), { role: newRole });
-          showToast(newRole === "admin" ? "👑 नया Admin बना दिया गया" : "✅ सामान्य कस्टमर कर दिया गया");
+          await updateDoc(doc(USERS_COL, targetUid), payload);
+          if (newRole === "admin") showToast("👑 नया Admin बना दिया गया");
+          else if (newRole === "artist") showToast("💄 नया Artist Partner बना दिया गया");
+          else showToast("✅ सामान्य Customer कर दिया गया");
         });
       });
 
@@ -3982,7 +4666,10 @@
 
       const subTotal = basePrice + addonPrice;
       const availCoins = Number(currentUserProfile?.coins) || 0;
-      const redeemRatio = (Number(studioConfig.maxRedeemPct) || 0) / 100;
+      const pctVal = (studioConfig.maxRedeemPct !== undefined && studioConfig.maxRedeemPct !== null)
+        ? Number(studioConfig.maxRedeemPct)
+        : 25;
+      const redeemRatio = Math.max(0, Math.min(100, pctVal)) / 100;
       const maxRedeem = Math.min(availCoins, Math.floor(subTotal * redeemRatio));
 
       const redeemRow = $("redeemCoinsRow");
@@ -4105,7 +4792,10 @@
 
       const subTotal = (Number(srv.price) || 0) + addonsTotal;
       const availCoins = Number(currentUserProfile?.coins) || 0;
-      const redeemRatio = (Number(studioConfig.maxRedeemPct) || 0) / 100;
+      const pctVal = (studioConfig.maxRedeemPct !== undefined && studioConfig.maxRedeemPct !== null)
+        ? Number(studioConfig.maxRedeemPct)
+        : 25;
+      const redeemRatio = Math.max(0, Math.min(100, pctVal)) / 100;
       const coinsUsed = ($("useCoinsCheckbox")?.checked) ? Math.min(availCoins, Math.floor(subTotal * redeemRatio)) : 0;
       const finalPrice = Math.max(0, subTotal - coinsUsed);
 
@@ -4219,8 +4909,8 @@
               </div>
               <div class="bk-chat-list">
                 ${msgs.length ? msgs.map((m) => `
-                  <div class="chat-bubble ${m.sender === "admin" ? "admin" : "customer"}">
-                    <strong>${m.sender === "admin" ? "Surika's Glam Up" : "आप"}:</strong> ${escapeHTML(m.text)}
+                  <div class="chat-bubble ${getChatBubbleClass(m)}">
+                    <strong>${escapeHTML(getChatSenderTag(m))}:</strong> ${escapeHTML(m.text)}
                     <span style="font-size:0.65rem; opacity:0.7; display:block;">${escapeHTML(m.at || "")}</span>
                   </div>
                 `).join("") : `<div style="font-size:0.75rem; color:var(--text-muted);">स्लॉट या समय पूछने के लिए यहाँ मैसेज लिखें...</div>`}
@@ -4245,6 +4935,8 @@
           const msgs = Array.isArray(bk.messages) ? [...bk.messages] : [];
           msgs.push({
             sender: "customer",
+            senderRole: "customer",
+            senderName: currentUserProfile?.name || "Customer",
             text: txt,
             at: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })
           });
@@ -4254,7 +4946,7 @@
             seenByAdmin: false,
             unreadForCustomer: false
           });
-          showToast("💬 आपका मैसेज स्टूडियो को भेज दिया गया!");
+          showToast("💬 आपका मैसेज भेज दिया गया!");
         });
       });
 
@@ -4774,7 +5466,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=8").then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=11").then((reg) => reg.update()).catch(() => {});
       });
     }
   </script>
