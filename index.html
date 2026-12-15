@@ -370,7 +370,7 @@
       border: 1px solid rgba(230, 199, 120, 0.4);
     }
 
-    /* Live Booking Alert Banner for Admin */
+    /* Live Alert Banner */
     #liveAlertBanner {
       display: none;
       background: linear-gradient(135deg, #b91c1c 0%, #ea580c 100%);
@@ -479,19 +479,6 @@
       transform: scale(0.98);
     }
 
-    .btn-outline-gold {
-      width: 100%;
-      border: 1.5px solid var(--gold-dark);
-      border-radius: 13px;
-      padding: 10px 14px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--gold-dark);
-      background: transparent;
-      cursor: pointer;
-    }
-
     .btn-sm {
       border: none;
       border-radius: 11px;
@@ -575,6 +562,24 @@
 
     .today-pill.in { background: var(--income-bg); color: var(--income); }
     .today-pill.ex { background: var(--expense-bg); color: var(--expense); }
+
+    /* Daily Report Table */
+    .daily-list {
+      max-height: 270px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+    .daily-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      gap: 8px;
+    }
+    .daily-row:last-child { border-bottom: none; }
 
     /* Progress Bars */
     .bar-row { margin-bottom: 12px; }
@@ -747,9 +752,7 @@
       cursor: pointer;
     }
 
-    /* ============================================================
-       SUNNDARI-LAYOUT CUSTOMER UI (IN YOUR ROYAL BLACK & GOLD THEME)
-       ============================================================ */
+    /* Customer UI */
     .cust-top-bar {
       display: flex;
       align-items: center;
@@ -826,7 +829,6 @@
       cursor: pointer;
     }
 
-    /* Circular Occasions Row */
     .occasions-row {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -868,7 +870,6 @@
       font-weight: 600;
     }
 
-    /* Promo Banner */
     .cust-hero-banner {
       background: linear-gradient(135deg, #121110 0%, #2a2319 55%, #47361b 100%);
       border: 1.5px solid rgba(230, 199, 120, 0.45);
@@ -907,7 +908,6 @@
       opacity: 0.92;
     }
 
-    /* Studio Profile Header Card */
     .studio-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -942,7 +942,6 @@
       border-radius: 999px;
     }
 
-    /* Sunndari-style Horizontal Service Package Row */
     .pkg-card {
       display: flex;
       align-items: center;
@@ -1024,7 +1023,6 @@
       border-color: transparent;
     }
 
-    /* Optional Add-ons Chips */
     .addons-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1049,7 +1047,6 @@
       background: rgba(184, 146, 63, 0.16);
     }
 
-    /* Ready-by Time Info Box */
     .time-calc-box {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1071,7 +1068,6 @@
       color: var(--gold-dark);
     }
 
-    /* Venue Toggle */
     .venue-toggle {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1095,7 +1091,6 @@
       color: var(--gold-dark);
     }
 
-    /* Looks Gallery Grid (Explore Tab) */
     .filter-chips {
       display: flex;
       gap: 7px;
@@ -1206,52 +1201,39 @@
       color: var(--text-muted);
     }
 
-    /* Floating Ask AiRA Button & Modal */
-    #askAiraFab {
-      position: fixed;
-      right: 16px;
-      bottom: calc(114px + var(--safe-bottom));
-      z-index: 45;
-      display: none;
-      align-items: center;
-      gap: 7px;
-      background: var(--black-grad);
-      color: var(--gold-light);
-      border: 1.5px solid var(--gold-dark);
-      border-radius: 999px;
-      padding: 10px 15px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-      cursor: pointer;
-    }
-    #airaModal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 998;
-      background: rgba(0, 0, 0, 0.68);
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .aira-sheet {
-      width: 100%;
-      max-width: 540px;
-      background: var(--surface);
-      border-top: 2px solid var(--gold-dark);
-      border-radius: 24px 24px 0 0;
-      padding: 18px 16px calc(20px + var(--safe-bottom));
-      max-height: 82dvh;
-      overflow-y: auto;
-    }
-    .aira-msg {
+    /* In-Booking Chat Box */
+    .bk-chat-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 13px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 11px 13px;
-      font-size: 0.84rem;
-      margin-bottom: 10px;
+    }
+    .bk-chat-list {
+      max-height: 150px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .chat-bubble {
+      padding: 7px 10px;
+      border-radius: 11px;
+      font-size: 0.78rem;
+      max-width: 88%;
+      word-break: break-word;
+    }
+    .chat-bubble.admin {
+      background: var(--black-grad);
+      color: #e6c778;
+      align-self: flex-start;
+      border: 1px solid rgba(230, 199, 120, 0.35);
+    }
+    .chat-bubble.customer {
+      background: rgba(184, 146, 63, 0.2);
+      color: var(--text);
+      align-self: flex-end;
     }
 
     /* Booking & Ticket Cards */
@@ -1472,6 +1454,10 @@
       <h1 style="margin: 0; font-size: 1.65rem;">Surika's Glam Up</h1>
       <div class="auth-sub">By Samarthika</div>
 
+      <div id="referralBannerInSignup" style="display:none; background:rgba(184,146,63,0.16); border:1px solid var(--gold-dark); color:var(--gold-dark); font-size:0.78rem; font-weight:700; padding:7px 10px; border-radius:12px; margin-bottom:12px;">
+        🎁 Referral Invite Applied! अकाउंट बनाने पर बोनस Coins मिलेंगे।
+      </div>
+
       <div class="auth-tabs">
         <button type="button" class="auth-tab active" id="tabLoginMode">लॉगिन करें</button>
         <button type="button" class="auth-tab" id="tabSignupMode">नया अकाउंट</button>
@@ -1546,18 +1532,17 @@
       </div>
     </header>
 
-    <!-- Live New Booking Notification Banner for Admins -->
+    <!-- Live Alert Banner -->
     <div id="liveAlertBanner">
-      <span id="liveAlertText">🔔 नई ऑनलाइन बुकिंग आई है! देखने के लिए यहाँ टैप करें</span>
+      <span id="liveAlertText">🔔 नया अपडेट आया है! देखने के लिए यहाँ टैप करें</span>
       <span>देखें →</span>
     </div>
 
     <main class="container">
 
       <!-- ============================================================
-           ADMIN TABS (UNCHANGED & FULLY PRESERVED)
+           ADMIN TAB 1: DASHBOARD (WITH 1 WEEK / 1 MONTH DAILY VIEW)
            ============================================================ -->
-      <!-- ADMIN TAB 1: DASHBOARD -->
       <section id="view-dashboard" class="tab-view">
         <div class="card" style="padding: 12px 15px;">
           <label for="monthPicker" style="margin-bottom:4px;">📅 महीना चुनें</label>
@@ -1585,6 +1570,19 @@
             <span class="today-pill in" id="todayIncome">कमाई: ₹0</span>
             <span class="today-pill ex" id="todayExpense">खर्चा: ₹0</span>
           </div>
+        </div>
+
+        <!-- Daily Breakdown Card (1 Week / 1 Month Toggle) -->
+        <div class="card">
+          <h3 class="card-title">
+            <span>📆 रोज़ाना (Daily) हिसाब</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-sm btn-gold" id="btnDaily7">1 Week</button>
+              <button type="button" class="btn-sm" id="btnDaily30" style="background:var(--surface-soft); color:var(--text);">1 Month</button>
+            </div>
+          </h3>
+          <div id="dailyReportSummary" style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;"></div>
+          <div class="daily-list" id="dailyBreakdownList"></div>
         </div>
 
         <div class="card">
@@ -1626,7 +1624,9 @@
         </div>
       </section>
 
-      <!-- ADMIN TAB 2: ADD ENTRY -->
+      <!-- ============================================================
+           ADMIN TAB 2: ADD ENTRY
+           ============================================================ -->
       <section id="view-add" class="tab-view">
         <div class="card">
           <h3 class="card-title">✍️ नया हिसाब जोड़ें</h3>
@@ -1667,15 +1667,16 @@
         </div>
       </section>
 
-      <!-- ADMIN TAB 3: LIST -->
+      <!-- ============================================================
+           ADMIN TAB 3: LIST (ONLY PDF DOWNLOAD)
+           ============================================================ -->
       <section id="view-list" class="tab-view">
         <div class="card">
           <div class="field-group" style="margin-bottom:10px;">
             <input type="search" id="searchInput" placeholder="🔍 नाम, कैटेगरी, तारीख या UPI खोजें..." />
           </div>
-          <button type="button" id="exportCsvBtn" class="btn-primary">⬇️ पूरा हिसाब डाउनलोड करें (Excel/CSV)</button>
 
-          <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(212,175,55,0.3); border-radius: 14px; padding: 14px; margin-top: 12px;">
+          <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(212,175,55,0.3); border-radius: 14px; padding: 14px;">
             <div style="color: #e5c158; font-weight: bold; font-size: 14px; margin-bottom: 10px;">
               📄 कस्टम समय का PDF हिसाब डाउनलोड करें
             </div>
@@ -1716,18 +1717,50 @@
         <div id="entriesContainer"></div>
       </section>
 
-      <!-- ADMIN TAB 4: CUSTOMER BOOKINGS -->
+      <!-- ============================================================
+           ADMIN TAB 4: CUSTOMER BOOKINGS + IN-BOOKING CHAT + MODIFY
+           ============================================================ -->
       <section id="view-admin-bookings" class="tab-view">
         <div class="card">
           <h3 class="card-title">
-            <span>📅 कस्टमर बुकिंग लिस्ट</span>
+            <span>📅 कस्टमर बुकिंग, चैट व कन्फ़र्म</span>
             <button type="button" id="markAllReadBtn" class="btn-sm btn-gold">सभी पढ़ा हुआ करें</button>
           </h3>
           <div id="adminBookingsList"></div>
         </div>
+
+        <!-- Modify Booking Modal -->
+        <div id="modifyBookingModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.68); z-index:999; align-items:center; justify-content:center; padding:16px;">
+          <div class="card" style="width:100%; max-width:400px; margin:0;">
+            <h3 class="card-title">✏️ बुकिंग मॉडिफाई और कन्फ़र्म करें</h3>
+            <input type="hidden" id="modBkId" />
+            <div class="field-group">
+              <label for="modBkDate">नई तारीख (Date)</label>
+              <input type="date" id="modBkDate" />
+            </div>
+            <div class="field-group">
+              <label for="modBkTime">नया स्लॉट समय (Time)</label>
+              <input type="time" id="modBkTime" />
+            </div>
+            <div class="field-group">
+              <label for="modBkPrice">फ़ाइनल रेट (₹)</label>
+              <input type="number" id="modBkPrice" min="0" />
+            </div>
+            <div class="field-group">
+              <label for="modBkMsg">कस्टमर को संदेश (वैकल्पिक)</label>
+              <input type="text" id="modBkMsg" placeholder="जैसे: आपका नया स्लॉट 5:00 PM कन्फ़र्म कर दिया गया है" />
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="saveModBkBtn" class="btn-primary">✅ Save & Confirm</button>
+              <button type="button" id="closeModBkBtn" class="btn-sm btn-red" style="padding:0 16px; border-radius:15px;">रद्द करें</button>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <!-- ADMIN TAB 5: MORE OPTIONS -->
+      <!-- ============================================================
+           ADMIN TAB 5: MORE OPTIONS
+           ============================================================ -->
       <section id="view-admin-settings" class="tab-view">
         <div class="more-subtabs">
           <button type="button" class="more-sub-btn active" data-more="services">💄 सर्विस</button>
@@ -1736,7 +1769,7 @@
           <button type="button" class="more-sub-btn" data-more="cats">📂 कैटेगरी</button>
         </div>
 
-        <!-- MORE SECTION 1: ADD / EDIT SERVICE WITH OCCASION, DURATION & BRANDS -->
+        <!-- MORE SECTION 1: ADD / EDIT SERVICE -->
         <div id="more-panel-services" class="more-panel">
           <div class="card">
             <h3 class="card-title">💄 सर्विस, पैकेज और फोटो जोड़ें</h3>
@@ -1806,8 +1839,58 @@
           </div>
         </div>
 
-        <!-- MORE SECTION 3: ADMIN ROLE CONTROL & PASSWORD CHANGE -->
+        <!-- MORE SECTION 3: UNIVERSAL COINS RULES, STUDIO CONTACT & ACCOUNT CONTROL -->
         <div id="more-panel-users" class="more-panel" style="display:none;">
+          <div class="card">
+            <h3 class="card-title">⚙️ सभी Customers के लिए Coins नियम व संपर्क</h3>
+            <p style="font-size:0.76rem; color:var(--text-muted); margin-top:-6px;">
+              यहाँ सेट किए गए Coins नियम सभी Customers पर एक समान लागू होंगे।
+            </p>
+            <form id="studioSettingsForm">
+              <div class="field-group">
+                <label for="cfgSupportEmail">कस्टमर हेल्प Email ID *</label>
+                <input type="email" id="cfgSupportEmail" value="surikasglamup@gmail.com" required />
+              </div>
+              <div class="field-group">
+                <label for="cfgSupportPhone">स्टूडियो मोबाइल / WhatsApp नंबर *</label>
+                <input type="tel" id="cfgSupportPhone" placeholder="जैसे: 9876543210" maxlength="15" />
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div class="field-group">
+                  <label for="cfgWelcomeCoins">🎉 Welcome Bonus Coins</label>
+                  <input type="number" id="cfgWelcomeCoins" value="50" min="0" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgBookingCoins">🪙 हर Booking पर Coins</label>
+                  <input type="number" id="cfgBookingCoins" value="50" min="0" />
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div class="field-group">
+                  <label for="cfgRefCoins">🎁 Referral Commission</label>
+                  <input type="number" id="cfgRefCoins" value="100" min="0" />
+                </div>
+                <div class="field-group">
+                  <label for="cfgMaxRedeemPct">💳 Max Redeem (%)</label>
+                  <input type="number" id="cfgMaxRedeemPct" value="25" min="0" max="100" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary">💾 सभी नियम व संपर्क सेव करें</button>
+            </form>
+
+            <!-- Universal Bulk Coins Adjuster for ALL Customers -->
+            <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);">
+              <label style="color:var(--gold-dark);">🪙 सभी Customers के Coins एक साथ कम/ज़्यादा करें:</label>
+              <div style="display:flex; gap:6px;">
+                <input type="number" id="universalCoinDelta" placeholder="जैसे: 50 या -20" style="padding:9px 11px; font-size:0.88rem;" />
+                <button type="button" id="applyUniversalCoinsBtn" class="btn-sm btn-gold" style="white-space:nowrap;">सबको Apply करें</button>
+              </div>
+            </div>
+          </div>
+
           <div class="card">
             <h3 class="card-title">🔐 अपना पासवर्ड बदलें (Direct Change)</h3>
             <form id="adminChangePassForm">
@@ -1828,9 +1911,6 @@
               <span>👑 कस्टमर व एडमिन कंट्रोल (Super Admin)</span>
               <a href="https://console.firebase.google.com/project/surika-s-glam-up/authentication/users" target="_blank" class="btn-sm btn-gold" style="text-decoration:none;">🔐 Auth Panel</a>
             </h3>
-            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:-6px;">
-              Fake या testing accounts को चुनकर एक साथ डिलीट करें, या किसी भी कस्टमर का नाम/ईमेल/फ़ोन एडिट और वेरिफाई करें।
-            </p>
 
             <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
               <input type="search" id="userSearchInput" placeholder="🔍 नाम, Email या मोबाइल खोजें..." style="padding:10px 12px; font-size:0.88rem;" />
@@ -1855,6 +1935,7 @@
             <div id="usersControlList"></div>
           </div>
 
+          <!-- Edit Customer Modal -->
           <div id="editCustomerModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:999; align-items:center; justify-content:center; padding:16px;">
             <div class="card" style="width:100%; max-width:400px; margin:0;">
               <h3 class="card-title">✏️ कस्टमर अकाउंट एडिट करें</h3>
@@ -1906,10 +1987,9 @@
       </section>
 
       <!-- ============================================================
-           CUSTOMER TAB 1: HOME (SUNNDARI-STYLE DISCOVERY + BOOKING)
+           CUSTOMER TAB 1: HOME
            ============================================================ -->
       <section id="view-cust-book" class="tab-view">
-        <!-- Top Location & Coins Row -->
         <div class="cust-top-bar">
           <div class="cust-loc-pill">📍 Rajajipuram, Lucknow</div>
           <button type="button" class="cust-coins-pill" id="topCoinsBadge">
@@ -1917,7 +1997,6 @@
           </button>
         </div>
 
-        <!-- Search & Quick Date/Time Pills -->
         <div class="field-group" style="margin-bottom:9px;">
           <input type="search" id="custServiceSearch" placeholder="🔍 Search packages, occasions or looks..." />
         </div>
@@ -1933,7 +2012,6 @@
           </div>
         </div>
 
-        <!-- Popular Occasions Circular Row -->
         <div class="sec-head">
           <h3>Popular Occasions</h3>
           <button type="button" class="sec-link" data-occ="All">See All ></button>
@@ -1961,7 +2039,6 @@
           </button>
         </div>
 
-        <!-- Promo Banner -->
         <div class="cust-hero-banner">
           <span class="cust-hero-badge">✨ Luxury Beauty Studio</span>
           <h2 class="cust-hero-title">A look for every occasion</h2>
@@ -1969,7 +2046,6 @@
           <button type="button" class="btn-sm btn-gold" id="bannerExploreBtn">Explore Looks & Packages →</button>
         </div>
 
-        <!-- Studio Profile Card -->
         <div class="studio-card">
           <div class="studio-top">
             <img src="icon-512.png" alt="Surika's Glam Up" class="studio-avatar" />
@@ -1988,14 +2064,12 @@
           </div>
         </div>
 
-        <!-- Services & Packages List -->
         <div class="sec-head">
           <h3>Services & Packages</h3>
           <span style="font-size:0.75rem; color:var(--text-muted);" id="pkgFilterLabel">All Packages</span>
         </div>
         <div id="customerServicesGrid"></div>
 
-        <!-- Optional Add-ons -->
         <div class="card" style="margin-top:12px;">
           <div style="display:flex; align-items:center; justify-content:space-between;">
             <strong style="font-size:0.94rem;">➕ Optional Add-ons</strong>
@@ -2004,11 +2078,9 @@
           <div class="addons-grid" id="addonsGrid"></div>
         </div>
 
-        <!-- When & Where? Booking Form -->
         <div class="card" id="bookingFormCard">
           <h3 class="card-title">📅 When & Where?</h3>
 
-          <!-- Ready-by & Duration Time Calculator -->
           <div class="time-calc-box" id="timeCalcSummary">
             <div><span>Service Duration</span><strong id="calcDuration">1 hr</strong></div>
             <div><span>Suggested Start</span><strong id="calcStart">6:00 PM</strong></div>
@@ -2053,7 +2125,6 @@
               <input type="text" id="bkLandmark" placeholder="Landmark (optional)" />
             </div>
 
-            <!-- Redeem Surika Coins Option -->
             <div id="redeemCoinsRow" style="display:none; align-items:center; justify-content:space-between; background:rgba(184,146,63,0.12); border:1px solid var(--gold-dark); padding:9px 12px; border-radius:12px; margin-bottom:12px; font-size:0.82rem;">
               <label style="margin:0; display:flex; align-items:center; gap:7px; color:var(--text); cursor:pointer;">
                 <input type="checkbox" id="useCoinsCheckbox" style="width:17px; height:17px; accent-color:var(--gold-dark);" />
@@ -2077,7 +2148,7 @@
       </section>
 
       <!-- ============================================================
-           CUSTOMER TAB 2: EXPLORE LOOKS & SMART FILTER
+           CUSTOMER TAB 2: EXPLORE LOOKS
            ============================================================ -->
       <section id="view-cust-explore" class="tab-view">
         <div class="card">
@@ -2094,7 +2165,6 @@
             <button type="button" class="f-chip" data-look-cat="Reception">Reception</button>
           </div>
 
-          <!-- Smart Filter Bar -->
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
             <select id="exploreTypeFilter" style="padding:9px 10px; font-size:0.82rem;">
               <option value="All">Makeup Type: All</option>
@@ -2115,28 +2185,39 @@
       </section>
 
       <!-- ============================================================
-           CUSTOMER TAB 3: MY BOOKINGS (WITH 5-STEP LIVE TRACKER)
+           CUSTOMER TAB 3: MY BOOKINGS (LIVE PROGRESS + IN-BOOKING CHAT)
            ============================================================ -->
       <section id="view-cust-mybookings" class="tab-view">
         <div class="card">
-          <h3 class="card-title">📋 My Bookings & Live Progress</h3>
+          <h3 class="card-title">📋 My Bookings, Live Tracking & Chat</h3>
           <div id="customerBookingsList"></div>
         </div>
       </section>
 
       <!-- ============================================================
-           CUSTOMER TAB 4: PROFILE, SURIKA COINS & SUPPORT TICKET
+           CUSTOMER TAB 4: PROFILE, REFERRAL LINK, PASSWORD CHANGE & HELP
            ============================================================ -->
       <section id="view-cust-help" class="tab-view">
-        <!-- Surika Coins Wallet Card -->
+        <!-- Surika Coins & Referral Link Card -->
         <div class="cust-hero-banner">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <span class="cust-hero-badge">🪙 Loyalty Rewards</span>
+              <span class="cust-hero-badge">🪙 Loyalty & Referral Wallet</span>
               <h2 class="cust-hero-title" style="font-size:1.5rem;">Surika Coins: <span id="walletCoinsBig">0</span></h2>
-              <p class="cust-hero-sub" style="margin-bottom:0;">1 Coin = ₹1 Discount • Earn 50 Coins on every completed booking!</p>
+              <p class="cust-hero-sub" style="margin-bottom:8px;">
+                1 Coin = ₹1 Discount • दोस्त को शेयर करें और पाएं <strong id="custRefEarnHint">100</strong> Coins!
+              </p>
             </div>
             <div style="font-size:2.4rem;">🪙</div>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(230,199,120,0.4); border-radius:13px; padding:9px 10px;">
+            <div style="font-size:0.7rem; color:#e6c778; margin-bottom:4px;">🔗 आपका Referral Link (दोस्तों को भेजें):</div>
+            <input type="text" id="custReferralLinkInput" readonly style="font-size:0.78rem; padding:7px 9px; background:#121110; color:#faf6ef; border-color:rgba(230,199,120,0.35); margin-bottom:8px;" />
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="copyRefLinkBtn" class="btn-sm btn-gold" style="flex:1;">📋 Copy Link</button>
+              <button type="button" id="shareRefWhatsappBtn" class="btn-sm btn-green" style="flex:1;">📲 WhatsApp Share</button>
+            </div>
           </div>
         </div>
 
@@ -2147,16 +2228,41 @@
             <div><strong>नाम:</strong> <span id="profCustName">-</span></div>
             <div><strong>ईमेल:</strong> <span id="profCustEmail">-</span></div>
             <div><strong>मोबाइल:</strong> <span id="profCustPhone">-</span></div>
-            <div><strong>सर्विस एरिया:</strong> Rajajipuram, Lucknow (Studio & Home Venue)</div>
+            <div><strong>सर्विस एरिया:</strong> Rajajipuram, Lucknow</div>
           </div>
         </div>
 
-        <!-- Raise Help Ticket -->
+        <!-- Customer Password Change Card -->
         <div class="card">
-          <h3 class="card-title">🆘 हेल्प और सपोर्ट (Get Support)</h3>
+          <h3 class="card-title">🔐 अपना पासवर्ड बदलें (Change Password)</h3>
+          <form id="custChangePassForm">
+            <div class="field-group">
+              <label for="oldCustPass">पुराना पासवर्ड (Current Password) *</label>
+              <input type="password" id="oldCustPass" placeholder="••••••" required />
+            </div>
+            <div class="field-group">
+              <label for="newCustPass">नया पासवर्ड (कम से कम 6 अक्षर) *</label>
+              <input type="password" id="newCustPass" placeholder="••••••" minlength="6" required />
+            </div>
+            <button type="submit" class="btn-primary" id="custChangePassBtn">🔑 पासवर्ड अपडेट करें</button>
+          </form>
+        </div>
+
+        <!-- Direct Contact & Help Card -->
+        <div class="card">
+          <h3 class="card-title">🆘 हेल्प और सीधा संपर्क (Contact Studio)</h3>
           <p style="font-size:0.82rem; color:var(--text-muted); margin-top:-6px;">
-            बुकिंग, सर्विस रेट या किसी भी समस्या के लिए टिकट भेजें—हमारी टीम जल्द जवाब देगी।
+            किसी भी सवाल या बुकिंग सहायता के लिए सीधे ईमेल या कॉल करें, या नीचे टिकट भेजें:
           </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <a id="custDirectMailBtn" href="mailto:surikasglamup@gmail.com" class="btn-sm btn-gold" style="text-decoration:none; flex:1; text-align:center;">
+              📧 Email: <span id="displaySupportEmail">surikasglamup@gmail.com</span>
+            </a>
+            <a id="custDirectCallBtn" href="tel:" class="btn-sm btn-green" style="text-decoration:none; display:none; text-align:center;">
+              📞 Call: <span id="displaySupportPhone"></span>
+            </a>
+          </div>
+
           <form id="raiseTicketForm">
             <div class="field-group">
               <label for="tkSubject">विषय (Query Topic) *</label>
@@ -2181,39 +2287,6 @@
         </div>
       </section>
     </main>
-
-    <!-- Floating Ask AiRA Button (Customer Only) -->
-    <button type="button" id="askAiraFab">✨ Ask AiRA</button>
-
-    <!-- Ask AiRA Beauty Discovery Assistant Modal -->
-    <div id="airaModal">
-      <div class="aira-sheet">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <div>
-            <strong style="font-size:1.1rem; color:var(--gold-dark);">✨ AiRA — Beauty Assistant</strong>
-            <div style="font-size:0.74rem; color:var(--text-muted);">Find your ideal look & package</div>
-          </div>
-          <button type="button" id="closeAiraBtn" class="btn-sm btn-red">✕ बंद करें</button>
-        </div>
-
-        <div id="airaChatBody">
-          <div class="aira-msg">
-            नमस्ते! मैं <strong>AiRA</strong> हूँ। बताइए आपको किस अवसर (Bridal, Party, Engagement) और किस बजट में मेकअप चाहिए?
-          </div>
-        </div>
-
-        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
-          <button type="button" class="f-chip aira-quick" data-q="Bridal makeup under 10000">👰 Bridal under ₹10,000</button>
-          <button type="button" class="f-chip aira-quick" data-q="Party makeup under 2500">🎉 Party under ₹2,500</button>
-          <button type="button" class="f-chip aira-quick" data-q="Facial and skin glow">✨ Facial & Glow</button>
-        </div>
-
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="airaInput" placeholder="Tell AiRA what you have in mind..." />
-          <button type="button" id="airaSendBtn" class="btn-sm btn-gold" style="padding:0 16px;">भेजें</button>
-        </div>
-      </div>
-    </div>
 
     <!-- Bottom Navigation -->
     <nav class="bottom-nav" id="bottomNav"></nav>
@@ -2306,6 +2379,14 @@
 
     let currentUser = null;
     let currentUserProfile = {};
+    let studioConfig = {
+      supportEmail: "surikasglamup@gmail.com",
+      supportPhone: "",
+      welcomeCoins: 50,
+      referralCoins: 100,
+      bookingRewardCoins: 50,
+      maxRedeemPct: 25
+    };
     let currentRole = "customer";
     let superAdminUid = "";
     let entries = [];
@@ -2320,6 +2401,7 @@
     let selectedOccasionFilter = "All";
     let selectedLookCategory = "All";
     let selectedVenueType = "studio";
+    let dailyWindowDays = 7;
     let currentEntryType = "income";
     let isSignupMode = false;
     let activeTab = "";
@@ -2330,6 +2412,12 @@
     let currentServiceImageBase64 = "";
 
     const $ = (id) => document.getElementById(id);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const incomingRefUid = (urlParams.get("ref") || "").trim();
+    if (incomingRefUid) {
+      localStorage.setItem("surika_ref_uid", incomingRefUid);
+    }
 
     function escapeHTML(str) {
       return String(str ?? "")
@@ -2384,7 +2472,11 @@
     }
 
     window.addEventListener("load", () => {
-      setTimeout(() => $("splashScreen").classList.add("hide"), 1600);
+      setTimeout(() => $("splashScreen").classList.add("hide"), 1500);
+      if (localStorage.getItem("surika_ref_uid")) {
+        $("tabSignupMode").click();
+        $("referralBannerInSignup").style.display = "block";
+      }
     });
 
     function updateSyncBadge(fromCache = false) {
@@ -2416,6 +2508,7 @@
       $("tabSignupMode").classList.remove("active");
       $("signupNameGroup").style.display = "none";
       $("signupPhoneGroup").style.display = "none";
+      $("referralBannerInSignup").style.display = "none";
       $("forgotPassWrap").style.display = "block";
       $("authSubmitBtn").textContent = "✨ अंदर जाएं (Login)";
       $("authError").textContent = "";
@@ -2427,6 +2520,9 @@
       $("tabLoginMode").classList.remove("active");
       $("signupNameGroup").style.display = "block";
       $("signupPhoneGroup").style.display = "block";
+      if (localStorage.getItem("surika_ref_uid")) {
+        $("referralBannerInSignup").style.display = "block";
+      }
       $("forgotPassWrap").style.display = "none";
       $("authSubmitBtn").textContent = "✨ नया अकाउंट बनाएं";
       $("authError").textContent = "";
@@ -2466,6 +2562,9 @@
 
       try {
         if (isSignupMode) {
+          const cfgPre = await getDoc(CONFIG_DOC).catch(() => null);
+          const welcomeBonus = cfgPre?.exists() ? Number(cfgPre.data().welcomeCoins ?? 50) : 50;
+
           const cred = await createUserWithEmailAndPassword(auth, email, pass);
           const oldSnap = await getDocs(query(USERS_COL, where("email", "==", email)));
           for (const oldDoc of oldSnap.docs) {
@@ -2473,18 +2572,23 @@
               await deleteDoc(doc(USERS_COL, oldDoc.id)).catch(() => {});
             }
           }
+          const savedRef = localStorage.getItem("surika_ref_uid") || "";
+          const validRef = (savedRef && savedRef !== cred.user.uid) ? savedRef : "";
           await setDoc(doc(USERS_COL, cred.user.uid), {
             uid: cred.user.uid,
             email,
             name: name || email.split("@")[0],
             phone: phone || "",
             role: "customer",
-            coins: 50,
+            coins: welcomeBonus,
+            referredBy: validRef,
+            referralRewarded: false,
             adminVerified: false,
             createdAt: serverTimestamp()
           });
+          localStorage.removeItem("surika_ref_uid");
           await sendEmailVerification(cred.user).catch(() => {});
-          showToast("🎉 वेलकम! आपको 50 Surika Coins मिले हैं!");
+          showToast(`🎉 वेलकम! आपको ${welcomeBonus} Surika Coins मिले हैं!`);
         } else {
           await signInWithEmailAndPassword(auth, email, pass);
         }
@@ -2541,7 +2645,6 @@
         activeTab = "";
         $("appShell").style.display = "none";
         $("verifyEmailScreen").style.display = "none";
-        $("askAiraFab").style.display = "none";
         $("authScreen").style.display = "flex";
         return;
       }
@@ -2574,11 +2677,26 @@
           await setDoc(CONFIG_DOC, {
             superAdminUid: user.uid,
             superAdminEmail: user.email || "",
+            supportEmail: "surikasglamup@gmail.com",
+            supportPhone: "",
+            welcomeCoins: 50,
+            referralCoins: 100,
+            bookingRewardCoins: 50,
+            maxRedeemPct: 25,
             createdAt: serverTimestamp()
           });
           superAdminUid = user.uid;
         } else {
-          superAdminUid = cfgSnap.data().superAdminUid || "";
+          const cData = cfgSnap.data();
+          superAdminUid = cData.superAdminUid || "";
+          studioConfig = {
+            supportEmail: cData.supportEmail || "surikasglamup@gmail.com",
+            supportPhone: cData.supportPhone || "",
+            welcomeCoins: Number(cData.welcomeCoins ?? 50),
+            referralCoins: Number(cData.referralCoins ?? 100),
+            bookingRewardCoins: Number(cData.bookingRewardCoins ?? 50),
+            maxRedeemPct: Number(cData.maxRedeemPct ?? 25)
+          };
         }
 
         const userRef = doc(USERS_COL, user.uid);
@@ -2591,13 +2709,28 @@
             email: user.email || "",
             name: (user.email || "User").split("@")[0],
             phone: "",
-            coins: 50,
+            coins: studioConfig.welcomeCoins,
             role: isSuper ? "admin" : "customer",
             createdAt: serverTimestamp()
           });
         } else if (isSuper && userSnap.data().role !== "admin") {
           await updateDoc(userRef, { role: "admin" });
         }
+
+        const unsubConfig = onSnapshot(CONFIG_DOC, (snap) => {
+          if (!snap.exists()) return;
+          const d = snap.data();
+          studioConfig = {
+            supportEmail: d.supportEmail || "surikasglamup@gmail.com",
+            supportPhone: d.supportPhone || "",
+            welcomeCoins: Number(d.welcomeCoins ?? 50),
+            referralCoins: Number(d.referralCoins ?? 100),
+            bookingRewardCoins: Number(d.bookingRewardCoins ?? 50),
+            maxRedeemPct: Number(d.maxRedeemPct ?? 25)
+          };
+          applyStudioConfigToUI();
+        });
+        unsubscribers.push(unsubConfig);
 
         const unsubRole = onSnapshot(userRef, (snap) => {
           const data = snap.data() || {};
@@ -2618,6 +2751,30 @@
       }
     });
 
+    function applyStudioConfigToUI() {
+      if ($("cfgSupportEmail")) $("cfgSupportEmail").value = studioConfig.supportEmail;
+      if ($("cfgSupportPhone")) $("cfgSupportPhone").value = studioConfig.supportPhone;
+      if ($("cfgWelcomeCoins")) $("cfgWelcomeCoins").value = studioConfig.welcomeCoins;
+      if ($("cfgRefCoins")) $("cfgRefCoins").value = studioConfig.referralCoins;
+      if ($("cfgBookingCoins")) $("cfgBookingCoins").value = studioConfig.bookingRewardCoins;
+      if ($("cfgMaxRedeemPct")) $("cfgMaxRedeemPct").value = studioConfig.maxRedeemPct;
+
+      if ($("custRefEarnHint")) $("custRefEarnHint").textContent = studioConfig.referralCoins;
+      if ($("displaySupportEmail")) $("displaySupportEmail").textContent = studioConfig.supportEmail;
+      if ($("custDirectMailBtn")) $("custDirectMailBtn").href = `mailto:${studioConfig.supportEmail}`;
+
+      if ($("custDirectCallBtn") && $("displaySupportPhone")) {
+        if (studioConfig.supportPhone) {
+          $("custDirectCallBtn").style.display = "inline-block";
+          $("custDirectCallBtn").href = `tel:${studioConfig.supportPhone}`;
+          $("displaySupportPhone").textContent = studioConfig.supportPhone;
+        } else {
+          $("custDirectCallBtn").style.display = "none";
+        }
+      }
+      recalculateBookingSummary();
+    }
+
     function clearSubscriptions() {
       unsubscribers.forEach((fn) => fn && fn());
       unsubscribers = [];
@@ -2626,9 +2783,9 @@
     }
 
     function setupInterfaceForRole(role, userData) {
-      const roleListener = unsubscribers[0];
-      unsubscribers.slice(1).forEach((fn) => fn && fn());
-      unsubscribers = roleListener ? [roleListener] : [];
+      const kept = unsubscribers.slice(0, 2);
+      unsubscribers.slice(2).forEach((fn) => fn && fn());
+      unsubscribers = kept;
       initialBookingsLoaded = false;
       knownBookingIds.clear();
 
@@ -2638,7 +2795,6 @@
       if (role === "admin") {
         $("roleBadge").textContent = currentUser.uid === superAdminUid ? "👑 Super Admin" : "🛡️ Admin";
         $("bellBtn").style.display = "inline-block";
-        $("askAiraFab").style.display = "none";
         nav.className = "bottom-nav admin-grid";
         nav.innerHTML = `
           <button type="button" class="nav-btn active" data-tab="dashboard"><span class="ico">📊</span><span>डैशबोर्ड</span></button>
@@ -2658,12 +2814,14 @@
         $("roleBadge").textContent = "✨ Customer";
         $("bellBtn").style.display = "none";
         $("liveAlertBanner").style.display = "none";
-        $("askAiraFab").style.display = "flex";
         nav.className = "bottom-nav cust-grid";
         nav.innerHTML = `
           <button type="button" class="nav-btn active" data-tab="cust-book"><span class="ico">🏠</span><span>Home</span></button>
           <button type="button" class="nav-btn" data-tab="cust-explore"><span class="ico">🔍</span><span>Explore</span></button>
-          <button type="button" class="nav-btn" data-tab="cust-mybookings"><span class="ico">📅</span><span>My Bookings</span></button>
+          <button type="button" class="nav-btn" data-tab="cust-mybookings">
+            <span class="ico">📅</span><span>My Bookings</span>
+            <span class="nav-dot" id="custBookingDot">0</span>
+          </button>
           <button type="button" class="nav-btn" data-tab="cust-help"><span class="ico">👤</span><span>Profile</span></button>
         `;
         bindNavEvents();
@@ -2671,6 +2829,7 @@
         initCustomerDefaults(userData);
         startCustomerStreams();
       }
+      applyStudioConfigToUI();
     }
 
     function bindNavEvents() {
@@ -2687,14 +2846,16 @@
       document.querySelectorAll(".tab-view").forEach((v) => {
         v.classList.toggle("active", v.id === `view-${tabName}`);
       });
-      if (tabName === "admin-bookings") {
+      if (tabName === "admin-bookings" || tabName === "cust-mybookings") {
         $("liveAlertBanner").style.display = "none";
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     $("bellBtn").addEventListener("click", () => switchTab("admin-bookings"));
-    $("liveAlertBanner").addEventListener("click", () => switchTab("admin-bookings"));
+    $("liveAlertBanner").addEventListener("click", () => {
+      switchTab(currentRole === "admin" ? "admin-bookings" : "cust-mybookings");
+    });
 
     document.querySelectorAll(".more-sub-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -2717,6 +2878,75 @@
       renderCategoriesTab();
     }
 
+    $("btnDaily7").addEventListener("click", () => {
+      dailyWindowDays = 7;
+      $("btnDaily7").className = "btn-sm btn-gold";
+      $("btnDaily30").className = "btn-sm";
+      $("btnDaily30").style.background = "var(--surface-soft)";
+      $("btnDaily30").style.color = "var(--text)";
+      renderDailyBreakdown();
+    });
+
+    $("btnDaily30").addEventListener("click", () => {
+      dailyWindowDays = 30;
+      $("btnDaily30").className = "btn-sm btn-gold";
+      $("btnDaily7").className = "btn-sm";
+      $("btnDaily7").style.background = "var(--surface-soft)";
+      $("btnDaily7").style.color = "var(--text)";
+      renderDailyBreakdown();
+    });
+
+    function renderDailyBreakdown() {
+      const box = $("dailyBreakdownList");
+      const sumBox = $("dailyReportSummary");
+      if (!box) return;
+
+      const dayMap = {};
+      for (let i = 0; i < dailyWindowDays; i++) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        dayMap[key] = { inc: 0, exp: 0 };
+      }
+
+      let periodInc = 0, periodExp = 0;
+      for (const item of entries) {
+        const dStr = String(item.date || "");
+        if (dayMap[dStr]) {
+          const amt = Number(item.amount) || 0;
+          if (item.type === "income") {
+            dayMap[dStr].inc += amt;
+            periodInc += amt;
+          } else {
+            dayMap[dStr].exp += amt;
+            periodExp += amt;
+          }
+        }
+      }
+
+      if (sumBox) {
+        sumBox.textContent = `पिछले ${dailyWindowDays} दिन: कमाई ${formatINR(periodInc)} | खर्चा ${formatINR(periodExp)} | नेट ${formatINR(periodInc - periodExp)}`;
+      }
+
+      box.innerHTML = Object.entries(dayMap).map(([dateKey, val]) => {
+        const net = val.inc - val.exp;
+        return `
+          <div class="daily-row">
+            <div>
+              <strong>📅 ${escapeHTML(dateKey)}</strong>
+              <div style="font-size:0.72rem; color:var(--text-muted);">
+                कमाई: <span style="color:var(--income); font-weight:600;">${formatINR(val.inc)}</span> •
+                खर्चा: <span style="color:var(--expense); font-weight:600;">${formatINR(val.exp)}</span>
+              </div>
+            </div>
+            <strong style="color:${net >= 0 ? "var(--gold-dark)" : "var(--loss)"};">
+              ${net >= 0 ? "+" : "-"}${formatINR(Math.abs(net))}
+            </strong>
+          </div>
+        `;
+      }).join("");
+    }
+
     function startAdminStreams() {
       const qEntries = query(ENTRIES_COL, orderBy("date", "desc"));
       unsubscribers.push(onSnapshot(qEntries, { includeMetadataChanges: true }, (snap) => {
@@ -2729,6 +2959,7 @@
         });
         entries = list;
         renderDashboard();
+        renderDailyBreakdown();
         renderEntriesList();
       }));
 
@@ -2812,6 +3043,37 @@
       }
     }
 
+    $("closeModBkBtn").addEventListener("click", () => {
+      $("modifyBookingModal").style.display = "none";
+    });
+
+    $("saveModBkBtn").addEventListener("click", async () => {
+      const id = $("modBkId").value;
+      const newDate = $("modBkDate").value;
+      const newTime = $("modBkTime").value;
+      const newPrice = Number($("modBkPrice").value) || 0;
+      const customMsg = $("modBkMsg").value.trim();
+      const bk = bookings.find((x) => x.id === id);
+      if (!bk || !newDate || !newTime) return;
+
+      const msgs = Array.isArray(bk.messages) ? [...bk.messages] : [];
+      const autoText = customMsg || `आपकी बुकिंग ${newDate} (${formatTime12h(newTime)}) के लिए कन्फ़र्म कर दी गई है।`;
+      msgs.push({ sender: "admin", text: autoText, at: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) });
+
+      await updateDoc(doc(BOOKINGS_COL, id), {
+        date: newDate,
+        time: newTime,
+        price: newPrice,
+        status: "confirmed",
+        seenByAdmin: true,
+        unreadForCustomer: true,
+        messages: msgs
+      });
+
+      $("modifyBookingModal").style.display = "none";
+      showToast("✅ बुकिंग मॉडिफाई और कन्फ़र्म हो गई!");
+    });
+
     function renderAdminBookings() {
       const box = $("adminBookingsList");
       if (!bookings.length) {
@@ -2831,6 +3093,7 @@
         };
         const st = stMap[b.status] || stMap.pending;
         const unreadCls = (b.seenByAdmin === false || b.status === "pending") ? "unread" : "";
+        const msgs = Array.isArray(b.messages) ? b.messages : [];
 
         return `
           <div class="booking-card ${unreadCls}">
@@ -2851,17 +3114,71 @@
             ${b.addonsText ? `<div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">➕ Add-ons: ${escapeHTML(b.addonsText)}</div>` : ""}
             ${b.note ? `<div style="font-size:0.82rem; margin-top:4px;">📝 ${escapeHTML(b.note)}</div>` : ""}
 
+            <div class="bk-chat-box">
+              <div style="font-size:0.74rem; font-weight:700; color:var(--gold-dark); margin-bottom:5px;">💬 कस्टमर से स्लॉट / टाइम चैट:</div>
+              <div class="bk-chat-list">
+                ${msgs.length ? msgs.map((m) => `
+                  <div class="chat-bubble ${m.sender === "admin" ? "admin" : "customer"}">
+                    <strong>${m.sender === "admin" ? "Studio" : "Customer"}:</strong> ${escapeHTML(m.text)}
+                    <span style="font-size:0.65rem; opacity:0.7; display:block;">${escapeHTML(m.at || "")}</span>
+                  </div>
+                `).join("") : `<div style="font-size:0.75rem; color:var(--text-muted);">अभी कोई मैसेज नहीं है—नीचे से स्लॉट टाइम या जवाब भेजें।</div>`}
+              </div>
+              <div style="display:flex; gap:6px;">
+                <input type="text" id="admChat_${escapeHTML(b.id)}" placeholder="जैसे: 5:00 PM स्लॉट खाली है..." style="padding:8px 10px; font-size:0.82rem;" />
+                <button type="button" class="btn-sm btn-gold" data-send-chat="${escapeHTML(b.id)}">भेजें</button>
+              </div>
+            </div>
+
             <div class="booking-actions">
+              <button type="button" class="btn-sm btn-gold" data-mod-bk="${escapeHTML(b.id)}">✏️ Modify & Confirm</button>
               ${b.status === "pending" ? `<button type="button" class="btn-sm btn-green" data-act="confirmed" data-id="${escapeHTML(b.id)}">✅ Confirm</button>` : ""}
               ${b.status === "confirmed" ? `<button type="button" class="btn-sm btn-gold" data-act="on_the_way" data-id="${escapeHTML(b.id)}">🚗 On the Way</button>` : ""}
               ${b.status === "on_the_way" ? `<button type="button" class="btn-sm btn-gold" data-act="arrived" data-id="${escapeHTML(b.id)}">📍 Arrived</button>` : ""}
               ${(b.status === "confirmed" || b.status === "arrived") ? `<button type="button" class="btn-sm btn-gold" data-act="in_progress" data-id="${escapeHTML(b.id)}">💄 Start Service</button>` : ""}
-              ${(b.status !== "completed" && b.status !== "cancelled") ? `<button type="button" class="btn-sm btn-green" data-act="complete" data-id="${escapeHTML(b.id)}">💰 Complete + कमाई जोड़ें</button>` : ""}
+              ${(b.status !== "completed" && b.status !== "cancelled") ? `<button type="button" class="btn-sm btn-green" data-act="complete" data-id="${escapeHTML(b.id)}">💰 Complete + कमाई</button>` : ""}
               ${b.status !== "cancelled" && b.status !== "completed" ? `<button type="button" class="btn-sm btn-red" data-act="cancelled" data-id="${escapeHTML(b.id)}">❌ Cancel</button>` : ""}
             </div>
           </div>
         `;
       }).join("");
+
+      box.querySelectorAll("button[data-send-chat]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.sendChat;
+          const inp = document.getElementById("admChat_" + id);
+          const txt = inp ? inp.value.trim() : "";
+          const bk = bookings.find((x) => x.id === id);
+          if (!txt || !bk) return;
+
+          const msgs = Array.isArray(bk.messages) ? [...bk.messages] : [];
+          msgs.push({
+            sender: "admin",
+            text: txt,
+            at: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })
+          });
+
+          await updateDoc(doc(BOOKINGS_COL, id), {
+            messages: msgs,
+            seenByAdmin: true,
+            unreadForCustomer: true
+          });
+          showToast("💬 मैसेज कस्टमर को भेज दिया गया!");
+        });
+      });
+
+      box.querySelectorAll("button[data-mod-bk]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const bk = bookings.find((x) => x.id === btn.dataset.modBk);
+          if (!bk) return;
+          $("modBkId").value = bk.id;
+          $("modBkDate").value = bk.date || getTodayStr();
+          $("modBkTime").value = bk.time || "17:00";
+          $("modBkPrice").value = bk.price || 0;
+          $("modBkMsg").value = "";
+          $("modifyBookingModal").style.display = "flex";
+        });
+      });
 
       box.querySelectorAll("button[data-act]").forEach((btn) => {
         btn.addEventListener("click", async () => {
@@ -2872,7 +3189,7 @@
 
           try {
             if (act === "complete") {
-              await updateDoc(doc(BOOKINGS_COL, id), { status: "completed", seenByAdmin: true });
+              await updateDoc(doc(BOOKINGS_COL, id), { status: "completed", seenByAdmin: true, unreadForCustomer: true });
               await addDoc(ENTRIES_COL, {
                 type: "income",
                 amount: Number(bk.price) || 0,
@@ -2883,22 +3200,35 @@
                 createdAt: serverTimestamp(),
                 createdBy: currentUser?.email || ""
               });
-              // Reward 50 Surika Coins to Customer
+
               if (bk.customerUid) {
                 const uRef = doc(USERS_COL, bk.customerUid);
                 const uSnap = await getDoc(uRef).catch(() => null);
                 if (uSnap?.exists()) {
-                  const prevCoins = Number(uSnap.data().coins) || 0;
-                  await updateDoc(uRef, { coins: prevCoins + 50 }).catch(() => {});
+                  const uData = uSnap.data();
+                  const prevCoins = Number(uData.coins) || 0;
+                  const bReward = Number(studioConfig.bookingRewardCoins) || 0;
+                  const updates = { coins: prevCoins + bReward };
+
+                  if (uData.referredBy && !uData.referralRewarded && studioConfig.referralCoins > 0) {
+                    const refDoc = doc(USERS_COL, uData.referredBy);
+                    const refSnap = await getDoc(refDoc).catch(() => null);
+                    if (refSnap?.exists()) {
+                      const refPrev = Number(refSnap.data().coins) || 0;
+                      await updateDoc(refDoc, { coins: refPrev + Number(studioConfig.referralCoins) }).catch(() => {});
+                      updates.referralRewarded = true;
+                    }
+                  }
+                  await updateDoc(uRef, updates).catch(() => {});
                 }
               }
-              showToast("💰 बुकिंग पूरी हुई, कमाई जुड़ी और कस्टमर को 50 Coins मिले!");
+              showToast("💰 बुकिंग पूरी हुई, कमाई जुड़ी और Coins मिल गए!");
             } else if (act === "cancelled") {
               if (!confirm("क्या यह बुकिंग रद्द करनी है?")) return;
-              await updateDoc(doc(BOOKINGS_COL, id), { status: "cancelled", seenByAdmin: true });
+              await updateDoc(doc(BOOKINGS_COL, id), { status: "cancelled", seenByAdmin: true, unreadForCustomer: true });
               showToast("❌ बुकिंग रद्द कर दी गई");
             } else {
-              await updateDoc(doc(BOOKINGS_COL, id), { status: act, seenByAdmin: true });
+              await updateDoc(doc(BOOKINGS_COL, id), { status: act, seenByAdmin: true, unreadForCustomer: true });
               showToast("✅ लाइव स्टेटस अपडेट हो गया!");
             }
           } catch (err) {
@@ -2916,6 +3246,57 @@
       }
       $("liveAlertBanner").style.display = "none";
       showToast("✅ सभी नोटिफिकेशन पढ़े जा चुके हैं");
+    });
+
+    $("studioSettingsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const supportEmail = $("cfgSupportEmail").value.trim() || "surikasglamup@gmail.com";
+      const supportPhone = $("cfgSupportPhone").value.trim();
+      const welcomeCoins = Math.max(0, Number($("cfgWelcomeCoins").value) || 0);
+      const referralCoins = Math.max(0, Number($("cfgRefCoins").value) || 0);
+      const bookingRewardCoins = Math.max(0, Number($("cfgBookingCoins").value) || 0);
+      const maxRedeemPct = Math.min(100, Math.max(0, Number($("cfgMaxRedeemPct").value) || 0));
+
+      await setDoc(CONFIG_DOC, {
+        supportEmail,
+        supportPhone,
+        welcomeCoins,
+        referralCoins,
+        bookingRewardCoins,
+        maxRedeemPct
+      }, { merge: true });
+      showToast("✅ सभी Customers के Coins नियम व संपर्क सेव हो गए!");
+    });
+
+    // Universal Bulk Coins Adjuster for ALL Customers
+    $("applyUniversalCoinsBtn").addEventListener("click", async () => {
+      const delta = parseInt($("universalCoinDelta").value, 10);
+      if (!delta || isNaN(delta)) {
+        showToast("⚠️ कृपया संख्या लिखें (जैसे 50 या -20)");
+        return;
+      }
+      const customerDocs = allUsers.filter((u) => u.uid !== superAdminUid && u.role !== "admin");
+      if (!customerDocs.length) {
+        showToast("कोई कस्टमर अकाउंट नहीं मिला");
+        return;
+      }
+      const actionWord = delta > 0 ? `+${delta} Coins जोड़ने` : `${delta} Coins घटाने`;
+      if (!confirm(`क्या आप सभी ${customerDocs.length} Customers के अकाउंट में ${actionWord} चाहते हैं?`)) return;
+
+      try {
+        const batch = writeBatch(db);
+        customerDocs.forEach((u) => {
+          const cur = Number(u.coins) || 0;
+          const next = Math.max(0, cur + delta);
+          batch.update(doc(USERS_COL, u.uid), { coins: next });
+        });
+        await batch.commit();
+        $("universalCoinDelta").value = "";
+        showToast(`🪙 सभी ${customerDocs.length} Customers के Coins अपडेट हो गए!`);
+      } catch (err) {
+        console.error(err);
+        showToast("❌ अपडेट नहीं हो पाया");
+      }
     });
 
     function renderAdminTicketsList() {
@@ -3197,7 +3578,7 @@
 
       const emails = checked.map((cb) => cb.dataset.email).filter(Boolean);
       const ok = confirm(
-        `⚠️ क्या आप इन ${checked.length} fake/testing accounts को डिलीट करना चाहते हैं?\n\n` +
+        `⚠️ क्या आप इन ${checked.length} accounts को डिलीट करना चाहते हैं?\n\n` +
         `${emails.join("\n")}\n\n` +
         `नोट: वेबसाइट लिस्ट से हटने के बाद यदि इन्हीं ईमेल से दोबारा नया अकाउंट बनाना हो, तो खुलने वाले Firebase Auth पेज से भी इन्हें Delete कर दें।`
       );
@@ -3254,6 +3635,7 @@
         const isSuper = u.uid === superAdminUid;
         const isAdm = isSuper || u.role === "admin";
         const isVer = u.adminVerified === true;
+        const userCoins = Number(u.coins) || 0;
 
         return `
           <div class="user-row" style="align-items:flex-start;">
@@ -3266,10 +3648,11 @@
             <div style="min-width:0; flex:1;">
               <strong style="font-size:0.9rem; display:block; overflow:hidden; text-overflow:ellipsis;">
                 ${escapeHTML(u.name || "User")}
-                ${isVer && !isAdm ? `<span style="color:var(--income); font-size:0.75rem;">✅ Verified</span>` : ""}
+                <span style="color:var(--gold-dark); font-size:0.75rem;">• 🪙 ${userCoins} Coins</span>
+                ${isVer && !isAdm ? `<span style="color:var(--income); font-size:0.75rem;"> ✅</span>` : ""}
               </strong>
               <span style="font-size:0.76rem; color:var(--text-muted); display:block; overflow:hidden; text-overflow:ellipsis;">
-                ${escapeHTML(u.email)}${u.phone ? "• " + escapeHTML(u.phone) : ""}
+                ${escapeHTML(u.email)}${u.phone ? " • " + escapeHTML(u.phone) : ""}
               </span>
               <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:7px;">
                 ${!isSuper ? `<button type="button" class="btn-sm btn-gold" data-edit-user="${escapeHTML(u.uid)}">✏️ Edit</button>` : ""}
@@ -3364,7 +3747,7 @@
     }
 
     /* ============================================================
-       CUSTOMER FUNCTIONS (SUNNDARI-LAYOUT + ROYAL BLACK & GOLD)
+       CUSTOMER FUNCTIONS
        ============================================================ */
     function initCustomerDefaults(userData) {
       const today = getTodayStr();
@@ -3374,10 +3757,58 @@
       $("quickDateInput").min = today;
       if (userData?.name) $("bkCustName").value = userData.name;
       if (userData?.phone) $("bkCustPhone").value = userData.phone;
+
+      const baseUrl = window.location.origin + window.location.pathname;
+      const myRefLink = `${baseUrl}?ref=${currentUser.uid}`;
+      if ($("custReferralLinkInput")) $("custReferralLinkInput").value = myRefLink;
+
       updateCustomerWalletUI(userData);
       renderAddonsGrid();
       recalculateBookingSummary();
     }
+
+    $("copyRefLinkBtn")?.addEventListener("click", async () => {
+      const link = $("custReferralLinkInput")?.value || "";
+      if (!link) return;
+      try {
+        await navigator.clipboard.writeText(link);
+        showToast("📋 Referral Link कॉपी हो गया!");
+      } catch (e) {
+        $("custReferralLinkInput").select();
+        document.execCommand("copy");
+        showToast("📋 Referral Link कॉपी हो गया!");
+      }
+    });
+
+    $("shareRefWhatsappBtn")?.addEventListener("click", () => {
+      const link = $("custReferralLinkInput")?.value || "";
+      const text = encodeURIComponent(
+        `✨ Surika's Glam Up by Samarthika पर अपना ब्यूटी अपॉइंटमेंट बुक करें और पाएं वेलकम बोनस Coins!\nअभी जॉइन करें: ${link}`
+      );
+      window.open(`https://wa.me/?text=${text}`, "_blank");
+    });
+
+    $("custChangePassForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const oldPass = $("oldCustPass").value;
+      const newPass = $("newCustPass").value;
+      const btn = $("custChangePassBtn");
+      if (!auth.currentUser || !auth.currentUser.email) return;
+
+      btn.disabled = true;
+      try {
+        const cred = EmailAuthProvider.credential(auth.currentUser.email, oldPass);
+        await reauthenticateWithCredential(auth.currentUser, cred);
+        await updatePassword(auth.currentUser, newPass);
+        $("oldCustPass").value = "";
+        $("newCustPass").value = "";
+        showToast("✅ आपका पासवर्ड सफलतापूर्वक बदल गया!");
+      } catch (err) {
+        showToast("❌ पुराना पासवर्ड गलत है, दोबारा जांचें");
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     function updateCustomerWalletUI(userData) {
       const coins = Number(userData?.coins) || 0;
@@ -3408,9 +3839,30 @@
       unsubscribers.push(onSnapshot(qMyBookings, { includeMetadataChanges: true }, (snap) => {
         updateSyncBadge(snap.metadata.fromCache);
         const list = [];
-        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+        let hasNewStudioMsg = false;
+
+        snap.forEach((d) => {
+          const item = { id: d.id, ...d.data() };
+          list.push(item);
+          if (item.unreadForCustomer === true) hasNewStudioMsg = true;
+        });
+
         list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
         bookings = list;
+
+        const unreadCnt = bookings.filter((b) => b.unreadForCustomer === true).length;
+        const cDot = $("custBookingDot");
+        if (cDot) {
+          cDot.style.display = unreadCnt > 0 ? "inline-block" : "none";
+          cDot.textContent = unreadCnt;
+        }
+
+        if (hasNewStudioMsg && activeTab !== "cust-mybookings") {
+          playNotificationSound();
+          $("liveAlertText").textContent = "💬 Studio से आपकी बुकिंग पर नया अपडेट / मैसेज आया है!";
+          $("liveAlertBanner").style.display = "flex";
+        }
+
         renderCustomerBookingsList();
       }));
 
@@ -3424,13 +3876,8 @@
       }));
     }
 
-    // Sync Quick Date/Time Pills with Booking Form
-    $("quickDateInput").addEventListener("change", (e) => {
-      $("bkDate").value = e.target.value;
-    });
-    $("bkDate").addEventListener("change", (e) => {
-      $("quickDateInput").value = e.target.value;
-    });
+    $("quickDateInput").addEventListener("change", (e) => { $("bkDate").value = e.target.value; });
+    $("bkDate").addEventListener("change", (e) => { $("quickDateInput").value = e.target.value; });
     $("quickTimeInput").addEventListener("change", (e) => {
       $("bkTime").value = e.target.value;
       recalculateBookingSummary();
@@ -3440,7 +3887,6 @@
       recalculateBookingSummary();
     });
 
-    // Circular Occasions Click
     document.querySelectorAll("[data-occ]").forEach((btn) => {
       btn.addEventListener("click", () => {
         selectedOccasionFilter = btn.dataset.occ;
@@ -3531,7 +3977,6 @@
       });
     }
 
-    // Venue Toggle (Studio vs Home)
     $("btnVenueStudio").addEventListener("click", () => {
       selectedVenueType = "studio";
       $("btnVenueStudio").classList.add("active");
@@ -3586,7 +4031,8 @@
 
       const subTotal = basePrice + addonPrice;
       const availCoins = Number(currentUserProfile?.coins) || 0;
-      const maxRedeem = Math.min(availCoins, Math.floor(subTotal * 0.25));
+      const redeemRatio = (Number(studioConfig.maxRedeemPct) || 0) / 100;
+      const maxRedeem = Math.min(availCoins, Math.floor(subTotal * redeemRatio));
 
       const redeemRow = $("redeemCoinsRow");
       if (redeemRow) {
@@ -3604,7 +4050,6 @@
       const finalTotal = Math.max(0, subTotal - discount);
       if ($("bookingTotalPayable")) $("bookingTotalPayable").textContent = formatINR(finalTotal);
 
-      // Update Ready-by Time Calculator
       const readyVal = $("bkTime")?.value || "19:00";
       const durText = srv?.duration || "1 hr";
       const durMins = parseDurationMins(durText);
@@ -3613,7 +4058,6 @@
       if ($("calcStart")) $("calcStart").textContent = subtractMinutes12h(readyVal, durMins);
     }
 
-    // Explore Looks Tab
     document.querySelectorAll("[data-look-cat]").forEach((btn) => {
       btn.addEventListener("click", () => {
         selectedLookCategory = btn.dataset.lookCat;
@@ -3676,7 +4120,6 @@
       });
     }
 
-    // Submit Customer Booking
     $("customerBookingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const srv = services.find((s) => s.id === selectedServiceId) || services[0];
@@ -3711,7 +4154,8 @@
 
       const subTotal = (Number(srv.price) || 0) + addonsTotal;
       const availCoins = Number(currentUserProfile?.coins) || 0;
-      const coinsUsed = ($("useCoinsCheckbox")?.checked) ? Math.min(availCoins, Math.floor(subTotal * 0.25)) : 0;
+      const redeemRatio = (Number(studioConfig.maxRedeemPct) || 0) / 100;
+      const coinsUsed = ($("useCoinsCheckbox")?.checked) ? Math.min(availCoins, Math.floor(subTotal * redeemRatio)) : 0;
       const finalPrice = Math.max(0, subTotal - coinsUsed);
 
       if (!customerName || !customerPhone || !date || !time) return;
@@ -3735,8 +4179,10 @@
           date,
           time,
           note,
+          messages: [],
           status: "pending",
           seenByAdmin: false,
+          unreadForCustomer: false,
           createdAt: serverTimestamp()
         });
 
@@ -3757,7 +4203,6 @@
       }
     });
 
-    // Render Customer Bookings with 5-Step Progress Timeline
     function renderCustomerBookingsList() {
       const box = $("customerBookingsList");
       if (!bookings.length) {
@@ -3770,6 +4215,7 @@
       box.innerHTML = bookings.map((b) => {
         const isCancelled = b.status === "cancelled";
         const curIdx = stepsOrder.indexOf(b.status);
+        const msgs = Array.isArray(b.messages) ? b.messages : [];
 
         const stepsHTML = isCancelled
           ? `<div style="color:var(--expense); font-size:0.82rem; font-weight:700; margin-top:8px;">❌ यह बुकिंग रद्द कर दी गई है।</div>`
@@ -3780,7 +4226,7 @@
                 { key: "on_the_way", title: "On the Way", sub: "Artist is heading to venue / preparing studio" },
                 { key: "arrived", title: "Arrived", sub: "Artist ready at location" },
                 { key: "in_progress", title: "Service Started", sub: "Your glam session is underway" },
-                { key: "completed", title: "Completed", sub: "Session completed (+50 Surika Coins earned)" }
+                { key: "completed", title: "Completed", sub: `Session completed (+${studioConfig.bookingRewardCoins} Surika Coins earned)` }
               ].map((st, idx) => {
                 const done = curIdx >= idx;
                 const current = curIdx === idx;
@@ -3798,7 +4244,7 @@
           `;
 
         return `
-          <div class="booking-card">
+          <div class="booking-card ${b.unreadForCustomer ? "unread" : ""}">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
               <div>
                 <strong style="font-size:1rem;">💄 ${escapeHTML(b.serviceName)}</strong>
@@ -3813,82 +4259,61 @@
             </div>
             ${b.venueAddress ? `<div style="font-size:0.78rem; color:var(--text-muted); margin-top:3px;">📍 ${escapeHTML(b.venueAddress)}</div>` : ""}
             ${b.addonsText ? `<div style="font-size:0.76rem; color:var(--gold-dark); margin-top:3px;">➕ ${escapeHTML(b.addonsText)}</div>` : ""}
+
             ${stepsHTML}
-            <div style="display:flex; gap:8px; margin-top:10px;">
-              <button type="button" class="btn-sm btn-gold" style="flex:1;" onclick="document.querySelector('[data-tab=cust-help]').click()">🆘 Get Support</button>
+
+            <div class="bk-chat-box">
+              <div style="font-size:0.75rem; font-weight:700; color:var(--gold-dark); margin-bottom:5px;">
+                💬 Studio Chat (स्लॉट या टाइम की बात करें):
+              </div>
+              <div class="bk-chat-list">
+                ${msgs.length ? msgs.map((m) => `
+                  <div class="chat-bubble ${m.sender === "admin" ? "admin" : "customer"}">
+                    <strong>${m.sender === "admin" ? "Surika Studio" : "आप"}:</strong> ${escapeHTML(m.text)}
+                    <span style="font-size:0.65rem; opacity:0.7; display:block;">${escapeHTML(m.at || "")}</span>
+                  </div>
+                `).join("") : `<div style="font-size:0.75rem; color:var(--text-muted);">स्लॉट या समय पूछने के लिए यहाँ मैसेज लिखें...</div>`}
+              </div>
+              <div style="display:flex; gap:6px;">
+                <input type="text" id="custChat_${escapeHTML(b.id)}" placeholder="अपना मैसेज लिखें..." style="padding:8px 10px; font-size:0.82rem;" />
+                <button type="button" class="btn-sm btn-gold" data-cust-chat="${escapeHTML(b.id)}">भेजें</button>
+              </div>
             </div>
           </div>
         `;
       }).join("");
-    }
 
-    // Ask AiRA Assistant Logic
-    $("askAiraFab").addEventListener("click", () => {
-      $("airaModal").style.display = "flex";
-    });
-    $("closeAiraBtn").addEventListener("click", () => {
-      $("airaModal").style.display = "none";
-    });
+      box.querySelectorAll("button[data-cust-chat]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.custChat;
+          const inp = document.getElementById("custChat_" + id);
+          const txt = inp ? inp.value.trim() : "";
+          const bk = bookings.find((x) => x.id === id);
+          if (!txt || !bk) return;
 
-    function runAiraAssistant(promptText) {
-      const q = promptText.trim();
-      if (!q) return;
-      const chat = $("airaChatBody");
-      chat.innerHTML += `<div class="aira-msg" style="background:rgba(184,146,63,0.16); border-color:var(--gold-dark);"><strong>आप:</strong> ${escapeHTML(q)}</div>`;
+          const msgs = Array.isArray(bk.messages) ? [...bk.messages] : [];
+          msgs.push({
+            sender: "customer",
+            text: txt,
+            at: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })
+          });
 
-      const numMatch = q.match(/(\d{3,6})/);
-      const budget = numMatch ? parseInt(numMatch[1], 10) : 999999;
-      const lower = q.toLowerCase();
-
-      const matches = services.filter((s) => {
-        const priceOk = (Number(s.price) || 0) <= budget;
-        if (lower.includes("bridal")) return priceOk && String(s.name + s.occasion).toLowerCase().includes("bridal");
-        if (lower.includes("party")) return priceOk && String(s.name + s.occasion).toLowerCase().includes("party");
-        if (lower.includes("facial") || lower.includes("glow") || lower.includes("skin")) {
-          return priceOk && String(s.name + s.occasion).toLowerCase().match(/facial|skin|spa/);
-        }
-        return priceOk;
-      });
-
-      if (!matches.length) {
-        chat.innerHTML += `<div class="aira-msg"><strong>AiRA ✨:</strong> इस बजट में सटीक पैकेज नहीं मिला, लेकिन हमारे पास <strong>${formatINR(services[0]?.price || 800)}</strong> से शानदार पैकेज शुरू हैं!</div>`;
-      } else {
-        const cards = matches.slice(0, 3).map((m) => `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px dashed var(--border);">
-            <div><strong>${escapeHTML(m.name)}</strong><br><span style="font-size:0.75rem; color:var(--gold-dark);">${formatINR(m.price)} • ${escapeHTML(m.duration || "1 hr")}</span></div>
-            <button type="button" class="btn-sm btn-gold aira-pick" data-pick="${escapeHTML(m.id)}">Select</button>
-          </div>
-        `).join("");
-        chat.innerHTML += `<div class="aira-msg"><strong>AiRA ✨:</strong> आपके लिए ये बेस्ट पैकेज मिले हैं:<br>${cards}</div>`;
-      }
-
-      chat.querySelectorAll(".aira-pick").forEach((b) => {
-        b.addEventListener("click", () => {
-          selectedServiceId = b.dataset.pick;
-          $("airaModal").style.display = "none";
-          renderCustomerServicesGrid();
-          recalculateBookingSummary();
-          switchTab("cust-book");
-          setTimeout(() => $("bookingFormCard").scrollIntoView({ behavior: "smooth" }), 120);
+          await updateDoc(doc(BOOKINGS_COL, id), {
+            messages: msgs,
+            seenByAdmin: false,
+            unreadForCustomer: false
+          });
+          showToast("💬 आपका मैसेज स्टूडियो को भेज दिया गया!");
         });
       });
 
-      $("airaInput").value = "";
-      chat.scrollTop = chat.scrollHeight;
+      if (activeTab === "cust-mybookings") {
+        bookings.filter((b) => b.unreadForCustomer === true).forEach((b) => {
+          updateDoc(doc(BOOKINGS_COL, b.id), { unreadForCustomer: false }).catch(() => {});
+        });
+      }
     }
 
-    $("airaSendBtn").addEventListener("click", () => runAiraAssistant($("airaInput").value));
-    $("airaInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        runAiraAssistant($("airaInput").value);
-      }
-    });
-    document.querySelectorAll(".aira-quick").forEach((btn) => {
-      btn.addEventListener("click", () => runAiraAssistant(btn.dataset.q));
-    });
-
-    // Customer Raise Help Ticket
     $("raiseTicketForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const subject = $("tkSubject").value;
@@ -3947,7 +4372,7 @@
     }
 
     /* ============================================================
-       ACCOUNTING, DASHBOARD, CSV & PDF EXPORT
+       ACCOUNTING, DASHBOARD & PDF EXPORT
        ============================================================ */
     function setEntryType(type) {
       currentEntryType = type;
@@ -4152,35 +4577,6 @@
         });
       });
     }
-
-    $("exportCsvBtn").addEventListener("click", () => {
-      if (!entries.length) {
-        showToast("डाउनलोड के लिए कोई डेटा नहीं है");
-        return;
-      }
-      const headers = ["तारीख", "प्रकार", "कैटेगरी", "रकम", "पेमेंट", "नोट"];
-      const rows = entries.map((e) => [
-        e.date || "",
-        e.type === "income" ? "कमाई" : "खर्चा",
-        e.category || "",
-        e.amount || 0,
-        e.mode || "",
-        e.note || ""
-      ]);
-      const csvContent = [headers, ...rows]
-        .map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
-        .join("\r\n");
-      const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `Surikas_Glam_Up_Hisab_${getTodayStr()}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("⬇️ Excel/CSV फ़ाइल डाउनलोड हो गई");
-    });
 
     window.togglePdfInputs = function () {
       const type = document.getElementById('pdfFilterType').value;
@@ -4400,7 +4796,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=5").then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=7").then((reg) => reg.update()).catch(() => {});
       });
     }
   </script>
