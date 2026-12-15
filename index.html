@@ -783,33 +783,6 @@
       box-shadow: var(--shadow);
     }
 
-    .quick-date-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .quick-pill-input {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 11px;
-      box-shadow: var(--shadow);
-    }
-    .quick-pill-input span {
-      display: block;
-      font-size: 0.68rem;
-      color: var(--gold-dark);
-      font-weight: 700;
-    }
-    .quick-pill-input input {
-      border: none;
-      background: transparent;
-      padding: 2px 0 0;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-
     .sec-head {
       display: flex;
       align-items: center;
@@ -2001,17 +1974,6 @@
           <input type="search" id="custServiceSearch" placeholder="🔍 Search packages, occasions or looks..." />
         </div>
 
-        <div class="quick-date-row">
-          <div class="quick-pill-input">
-            <span>📅 Choose Date</span>
-            <input type="date" id="quickDateInput" />
-          </div>
-          <div class="quick-pill-input">
-            <span>⏰ Ready by</span>
-            <input type="time" id="quickTimeInput" value="19:00" />
-          </div>
-        </div>
-
         <div class="sec-head">
           <h3>Popular Occasions</h3>
           <button type="button" class="sec-link" data-occ="All">See All ></button>
@@ -3119,7 +3081,7 @@
               <div class="bk-chat-list">
                 ${msgs.length ? msgs.map((m) => `
                   <div class="chat-bubble ${m.sender === "admin" ? "admin" : "customer"}">
-                    <strong>${m.sender === "admin" ? "Studio" : "Customer"}:</strong> ${escapeHTML(m.text)}
+                    <strong>${m.sender === "admin" ? "Surika's Glam Up" : "Customer"}:</strong> ${escapeHTML(m.text)}
                     <span style="font-size:0.65rem; opacity:0.7; display:block;">${escapeHTML(m.at || "")}</span>
                   </div>
                 `).join("") : `<div style="font-size:0.75rem; color:var(--text-muted);">अभी कोई मैसेज नहीं है—नीचे से स्लॉट टाइम या जवाब भेजें।</div>`}
@@ -3196,7 +3158,7 @@
                 category: bk.serviceName || "Online Booking",
                 date: bk.date || getTodayStr(),
                 mode: "Cash",
-                note: `ऑनलाइन बुकिंग: ${bk.customerName} (${bk.customerPhone})`,
+                note: `Online Booking: ${bk.customerName} (${bk.customerPhone})`,
                 createdAt: serverTimestamp(),
                 createdBy: currentUser?.email || ""
               });
@@ -3753,8 +3715,6 @@
       const today = getTodayStr();
       $("bkDate").value = today;
       $("bkDate").min = today;
-      $("quickDateInput").value = today;
-      $("quickDateInput").min = today;
       if (userData?.name) $("bkCustName").value = userData.name;
       if (userData?.phone) $("bkCustPhone").value = userData.phone;
 
@@ -3859,7 +3819,7 @@
 
         if (hasNewStudioMsg && activeTab !== "cust-mybookings") {
           playNotificationSound();
-          $("liveAlertText").textContent = "💬 Studio से आपकी बुकिंग पर नया अपडेट / मैसेज आया है!";
+          $("liveAlertText").textContent = "💬 Surika's Glam Up से आपकी बुकिंग पर नया अपडेट / मैसेज आया है!";
           $("liveAlertBanner").style.display = "flex";
         }
 
@@ -3876,16 +3836,7 @@
       }));
     }
 
-    $("quickDateInput").addEventListener("change", (e) => { $("bkDate").value = e.target.value; });
-    $("bkDate").addEventListener("change", (e) => { $("quickDateInput").value = e.target.value; });
-    $("quickTimeInput").addEventListener("change", (e) => {
-      $("bkTime").value = e.target.value;
-      recalculateBookingSummary();
-    });
-    $("bkTime").addEventListener("change", (e) => {
-      $("quickTimeInput").value = e.target.value;
-      recalculateBookingSummary();
-    });
+    $("bkTime").addEventListener("change", recalculateBookingSummary);
 
     document.querySelectorAll("[data-occ]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -4269,7 +4220,7 @@
               <div class="bk-chat-list">
                 ${msgs.length ? msgs.map((m) => `
                   <div class="chat-bubble ${m.sender === "admin" ? "admin" : "customer"}">
-                    <strong>${m.sender === "admin" ? "Surika Studio" : "आप"}:</strong> ${escapeHTML(m.text)}
+                    <strong>${m.sender === "admin" ? "Surika's Glam Up" : "आप"}:</strong> ${escapeHTML(m.text)}
                     <span style="font-size:0.65rem; opacity:0.7; display:block;">${escapeHTML(m.at || "")}</span>
                   </div>
                 `).join("") : `<div style="font-size:0.75rem; color:var(--text-muted);">स्लॉट या समय पूछने के लिए यहाँ मैसेज लिखें...</div>`}
@@ -4642,6 +4593,14 @@
         return;
       }
 
+      const cleanForPdf = (str) => {
+        return String(str || "")
+          .replace(/ऑनलाइन बुकिंग/g, "Online Booking")
+          .replace(/[^\x20-\x7E]/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      };
+
       let totalIncome = 0;
       let totalExpense = 0;
 
@@ -4652,19 +4611,30 @@
         if (isIncome) totalIncome += amt;
         else totalExpense += amt;
 
-        const itemTitle = e.note ? `${e.category || ''} (${e.note})` : (e.category || '-');
+        const cleanCat = cleanForPdf(e.category) || "-";
+        const cleanNote = cleanForPdf(e.note);
+        const itemTitle = cleanNote ? `${cleanCat} (${cleanNote})` : cleanCat;
+
         return [
           index + 1,
           e.date || '-',
           isIncome ? 'Income' : 'Expense',
           itemTitle,
-          e.mode || 'Cash',
+          cleanForPdf(e.mode) || 'Cash',
           isIncome ? `+ Rs. ${amt}` : `- Rs. ${amt}`
         ];
       });
 
       const netProfit = totalIncome - totalExpense;
-      const totalDays = Math.max(1, Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)));
+
+      let effectiveStart = startDate;
+      if (filterType === 'all') {
+        const validDates = filtered
+          .map((e) => e.date ? new Date(e.date + "T00:00:00").getTime() : NaN)
+          .filter((t) => !isNaN(t));
+        effectiveStart = validDates.length ? new Date(Math.min(...validDates)) : new Date();
+      }
+      const totalDays = Math.max(1, Math.ceil((endDate - effectiveStart) / (1000 * 60 * 60 * 24)));
       const dailyAvg = (netProfit / totalDays).toFixed(2);
 
       const getLogoDataUrl = () => {
@@ -4733,7 +4703,15 @@
         body: tableRows,
         theme: 'grid',
         headStyles: { fillColor: [35, 35, 35], textColor: [212, 175, 55] },
-        styles: { fontSize: 9 }
+        styles: { fontSize: 8.5, overflow: 'linebreak', cellPadding: 2.5 },
+        columnStyles: {
+          0: { cellWidth: 9 },
+          1: { cellWidth: 23 },
+          2: { cellWidth: 19 },
+          3: { cellWidth: 74 },
+          4: { cellWidth: 33 },
+          5: { cellWidth: 24, halign: 'right' }
+        }
       });
 
       const fileName = `Surikas_Glam_Up_PDF_${rangeLabel.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`;
@@ -4796,7 +4774,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=7").then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=8").then((reg) => reg.update()).catch(() => {});
       });
     }
   </script>
