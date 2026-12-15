@@ -4,15 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Surika's Glam Up</title>
-<link rel="canonical" href="https://surikasglamup.netlify.app/" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Surika's Glam Up",
-    "url": "https://surikasglamup.netlify.app/"
-  }
-  </script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -244,7 +235,7 @@
     /* Main App Layout */
     #appShell {
       display: none;
-      padding-bottom: calc(105px + var(--safe-bottom));
+      padding-bottom: calc(115px + var(--safe-bottom));
     }
 
     .app-header {
@@ -486,6 +477,19 @@
 
     .btn-primary:active {
       transform: scale(0.98);
+    }
+
+    .btn-outline-gold {
+      width: 100%;
+      border: 1.5px solid var(--gold-dark);
+      border-radius: 13px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: transparent;
+      cursor: pointer;
     }
 
     .btn-sm {
@@ -743,21 +747,144 @@
       cursor: pointer;
     }
 
-    /* Visual Customer UI & Service Cards */
+    /* ============================================================
+       SUNNDARI-LAYOUT CUSTOMER UI (IN YOUR ROYAL BLACK & GOLD THEME)
+       ============================================================ */
+    .cust-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .cust-loc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .cust-coins-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      border: 1.5px solid var(--gold-dark);
+      color: var(--gold-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .quick-date-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .quick-pill-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 11px;
+      box-shadow: var(--shadow);
+    }
+    .quick-pill-input span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+    .quick-pill-input input {
+      border: none;
+      background: transparent;
+      padding: 2px 0 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0 9px;
+    }
+    .sec-head h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+    .sec-link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Circular Occasions Row */
+    .occasions-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .occ-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+    }
+    .occ-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      box-shadow: var(--shadow);
+      transition: all 0.18s ease;
+    }
+    .occ-item.active .occ-circle {
+      background: var(--gold-grad);
+      border-color: var(--gold-dark);
+      transform: scale(1.06);
+    }
+    .occ-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    /* Promo Banner */
     .cust-hero-banner {
-      background: linear-gradient(135deg, #161412 0%, #2d251b 60%, #433219 100%);
+      background: linear-gradient(135deg, #121110 0%, #2a2319 55%, #47361b 100%);
       border: 1.5px solid rgba(230, 199, 120, 0.45);
       border-radius: 22px;
       padding: 18px 16px;
       color: #faf6ef;
       margin-bottom: 14px;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      position: relative;
+      overflow: hidden;
     }
     .cust-hero-badge {
       display: inline-block;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       background: rgba(230, 199, 120, 0.2);
       color: #e6c778;
@@ -774,101 +901,357 @@
       -webkit-text-fill-color: transparent;
     }
     .cust-hero-sub {
-      margin: 4px 0 0;
+      margin: 4px 0 12px;
       font-size: 0.8rem;
       color: #e5dccb;
       opacity: 0.92;
     }
-    .service-grid.visual-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .visual-srv-card {
-      border: 2px solid var(--border);
+
+    /* Studio Profile Header Card */
+    .studio-card {
       background: var(--surface);
-      border-radius: 18px;
-      padding: 0;
-      overflow: hidden;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
-      transition: transform 0.16s ease, border-color 0.2s ease;
     }
-    .visual-srv-card.selected {
+    .studio-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .studio-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--gold-dark);
+      background: #faf6ef;
+      flex-shrink: 0;
+    }
+    .avail-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--income-bg);
+      color: var(--income);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Sunndari-style Horizontal Service Package Row */
+    .pkg-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 11px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+    .pkg-card.selected {
       border-color: var(--gold-dark);
-      box-shadow: 0 8px 22px rgba(184, 146, 63, 0.32);
+      background: rgba(184, 146, 63, 0.06);
     }
-    .srv-img-wrap {
-      position: relative;
-      width: 100%;
-      height: 118px;
+    .pkg-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 14px;
       background: linear-gradient(135deg, #26211b 0%, #3d3121 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      flex-shrink: 0;
+      font-size: 1.9rem;
     }
-    .srv-img-wrap img {
+    .pkg-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
     }
-    .srv-img-placeholder {
-      font-size: 2.2rem;
-    }
-    .srv-price-pill {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      background: rgba(18, 17, 16, 0.88);
-      color: #e6c778;
-      border: 1px solid rgba(230, 199, 120, 0.55);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .srv-check-pill {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: var(--gold-grad);
-      color: #161412;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-    .srv-card-body {
-      padding: 10px 11px 12px;
+    .pkg-info {
       flex: 1;
+      min-width: 0;
     }
-    .srv-name {
+    .pkg-tag {
+      display: inline-block;
+      font-size: 0.65rem;
       font-weight: 700;
-      font-size: 0.92rem;
+      background: var(--surface-soft);
+      color: var(--gold-dark);
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 2px;
+    }
+    .pkg-title {
+      font-weight: 700;
+      font-size: 0.95rem;
       color: var(--text);
     }
-    .srv-desc {
-      font-size: 0.74rem;
+    .pkg-meta {
+      font-size: 0.73rem;
       color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .pkg-price {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--gold-dark);
       margin-top: 3px;
     }
-    .selected-srv-bar {
+    .pkg-select-btn {
+      border: 1.5px solid var(--gold-dark);
+      background: transparent;
+      color: var(--gold-dark);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .pkg-card.selected .pkg-select-btn {
+      background: var(--gold-grad);
+      color: #161412;
+      border-color: transparent;
+    }
+
+    /* Optional Add-ons Chips */
+    .addons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .addon-chip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: rgba(184, 146, 63, 0.14);
-      border: 1.5px solid var(--gold-dark);
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .addon-chip.active {
+      border-color: var(--gold-dark);
+      background: rgba(184, 146, 63, 0.16);
+    }
+
+    /* Ready-by Time Info Box */
+    .time-calc-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 13px;
-      margin-bottom: 13px;
-      font-size: 0.85rem;
+      padding: 10px 8px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .time-calc-box div span {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+    .time-calc-box div strong {
+      font-size: 0.82rem;
+      color: var(--gold-dark);
+    }
+
+    /* Venue Toggle */
+    .venue-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .venue-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px;
+      border-radius: 13px;
+      cursor: pointer;
+    }
+    .venue-btn.active {
+      border-color: var(--gold-dark);
+      background: rgba(184, 146, 63, 0.16);
+      color: var(--gold-dark);
+    }
+
+    /* Looks Gallery Grid (Explore Tab) */
+    .filter-chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+    .f-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .f-chip.active {
+      background: var(--black-grad);
+      color: var(--gold-light);
+      border-color: var(--gold-dark);
+    }
+    .looks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+    .look-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .look-img {
+      height: 145px;
+      background: linear-gradient(135deg, #26211b 0%, #3d3121 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      overflow: hidden;
+    }
+    .look-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .look-body {
+      padding: 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* 5-Step Live Booking Progress Timeline */
+    .timeline-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--surface-soft);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .tl-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      position: relative;
+      padding-bottom: 12px;
+    }
+    .tl-step:last-child { padding-bottom: 0; }
+    .tl-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .tl-step.done .tl-dot {
+      background: var(--gold-grad);
+      border-color: var(--gold-dark);
+      color: #161412;
+    }
+    .tl-step.current .tl-dot {
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 4px rgba(184, 146, 63, 0.25);
+      background: var(--black-grad);
+      color: var(--gold-light);
+    }
+    .tl-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .tl-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Floating Ask AiRA Button & Modal */
+    #askAiraFab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(114px + var(--safe-bottom));
+      z-index: 45;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      background: var(--black-grad);
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold-dark);
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+    #airaModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 998;
+      background: rgba(0, 0, 0, 0.68);
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .aira-sheet {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border-top: 2px solid var(--gold-dark);
+      border-radius: 24px 24px 0 0;
+      padding: 18px 16px calc(20px + var(--safe-bottom));
+      max-height: 82dvh;
+      overflow-y: auto;
+    }
+    .aira-msg {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 13px;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
     }
 
     /* Booking & Ticket Cards */
@@ -996,7 +1379,7 @@
     }
 
     .bottom-nav.admin-grid { grid-template-columns: repeat(5, 1fr); }
-    .bottom-nav.cust-grid { grid-template-columns: repeat(3, 1fr); }
+    .bottom-nav.cust-grid { grid-template-columns: repeat(4, 1fr); }
 
     .nav-btn {
       position: relative;
@@ -1038,7 +1421,7 @@
     #toast {
       position: fixed;
       left: 50%;
-      bottom: calc(105px + var(--safe-bottom));
+      bottom: calc(115px + var(--safe-bottom));
       transform: translateX(-50%) translateY(20px);
       background: #181512;
       color: #e6c778;
@@ -1171,6 +1554,9 @@
 
     <main class="container">
 
+      <!-- ============================================================
+           ADMIN TABS (UNCHANGED & FULLY PRESERVED)
+           ============================================================ -->
       <!-- ADMIN TAB 1: DASHBOARD -->
       <section id="view-dashboard" class="tab-view">
         <div class="card" style="padding: 12px 15px;">
@@ -1341,7 +1727,7 @@
         </div>
       </section>
 
-      <!-- ADMIN TAB 5: MORE OPTIONS (SERVICES + TICKETS + USERS + CATEGORIES + PASSWORD) -->
+      <!-- ADMIN TAB 5: MORE OPTIONS -->
       <section id="view-admin-settings" class="tab-view">
         <div class="more-subtabs">
           <button type="button" class="more-sub-btn active" data-more="services">💄 सर्विस</button>
@@ -1350,23 +1736,50 @@
           <button type="button" class="more-sub-btn" data-more="cats">📂 कैटेगरी</button>
         </div>
 
-        <!-- MORE SECTION 1: ADD / EDIT SERVICE WITH IMAGE -->
+        <!-- MORE SECTION 1: ADD / EDIT SERVICE WITH OCCASION, DURATION & BRANDS -->
         <div id="more-panel-services" class="more-panel">
           <div class="card">
-            <h3 class="card-title">💄 सर्विस, रेट और फोटो जोड़ें</h3>
+            <h3 class="card-title">💄 सर्विस, पैकेज और फोटो जोड़ें</h3>
             <form id="addServiceForm">
               <input type="hidden" id="editingServiceId" value="" />
               <div class="field-group">
                 <label for="srvNameInput">सर्विस का नाम *</label>
                 <input type="text" id="srvNameInput" placeholder="जैसे: Bridal HD Makeup" required maxlength="50" />
               </div>
-              <div class="field-group">
-                <label for="srvPriceInput">रेट / कीमत (₹ में) *</label>
-                <input type="number" id="srvPriceInput" placeholder="जैसे: 5000" min="1" required />
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div class="field-group">
+                  <label for="srvPriceInput">रेट / कीमत (₹) *</label>
+                  <input type="number" id="srvPriceInput" placeholder="जैसे: 8000" min="1" required />
+                </div>
+                <div class="field-group">
+                  <label for="srvDurationInput">समय (Duration)</label>
+                  <input type="text" id="srvDurationInput" placeholder="जैसे: 2 hr" value="1 hr" maxlength="20" />
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div class="field-group">
+                  <label for="srvOccasionInput">Occasion कैटेगरी</label>
+                  <select id="srvOccasionInput">
+                    <option value="Bridal">Bridal</option>
+                    <option value="Party">Party</option>
+                    <option value="Engagement">Engagement</option>
+                    <option value="Reception">Reception</option>
+                    <option value="Skin & Hair">Skin & Hair</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="srvTypeInput">Makeup Type</label>
+                  <select id="srvTypeInput">
+                    <option value="HD">HD Makeup</option>
+                    <option value="Regular">Regular</option>
+                    <option value="Airbrush">Airbrush</option>
+                    <option value="Care">Skin / Hair Care</option>
+                  </select>
+                </div>
               </div>
               <div class="field-group">
-                <label for="srvDescInput">छोटा विवरण (वैकल्पिक)</label>
-                <input type="text" id="srvDescInput" placeholder="जैसे: हेयरस्टाइल + ड्रेपिंग शामिल" maxlength="80" />
+                <label for="srvBrandsInput">Brands / विवरण (वैकल्पिक)</label>
+                <input type="text" id="srvBrandsInput" placeholder="जैसे: MAC • Huda Beauty | हेयरस्टाइल शामिल" maxlength="90" />
               </div>
               <div class="field-group">
                 <label for="srvImageInput">सर्विस की फोटो लगाएं (Gallery से चुनें)</label>
@@ -1410,7 +1823,7 @@
             </form>
           </div>
 
-                    <div class="card">
+          <div class="card">
             <h3 class="card-title">
               <span>👑 कस्टमर व एडमिन कंट्रोल (Super Admin)</span>
               <a href="https://console.firebase.google.com/project/surika-s-glam-up/authentication/users" target="_blank" class="btn-sm btn-gold" style="text-decoration:none;">🔐 Auth Panel</a>
@@ -1419,7 +1832,6 @@
               Fake या testing accounts को चुनकर एक साथ डिलीट करें, या किसी भी कस्टमर का नाम/ईमेल/फ़ोन एडिट और वेरिफाई करें।
             </p>
 
-            <!-- Search & Fake Filter -->
             <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
               <input type="search" id="userSearchInput" placeholder="🔍 नाम, Email या मोबाइल खोजें..." style="padding:10px 12px; font-size:0.88rem;" />
               <div style="display:flex; gap:8px; align-items:center;">
@@ -1435,7 +1847,6 @@
               </div>
             </div>
 
-            <!-- Select All Bar -->
             <div style="display:flex; align-items:center; gap:8px; padding:8px 4px; border-bottom:1px solid var(--border); font-size:0.82rem; font-weight:600; color:var(--text-muted);">
               <input type="checkbox" id="selectAllUsersCb" style="width:18px; height:18px; accent-color:var(--gold-dark);" />
               <label for="selectAllUsersCb" style="margin:0; cursor:pointer;">सभी कस्टमर्स एक साथ चुनें (Select All)</label>
@@ -1444,7 +1855,6 @@
             <div id="usersControlList"></div>
           </div>
 
-          <!-- Edit Customer Modal -->
           <div id="editCustomerModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:999; align-items:center; justify-content:center; padding:16px;">
             <div class="card" style="width:100%; max-width:400px; margin:0;">
               <h3 class="card-title">✏️ कस्टमर अकाउंट एडिट करें</h3>
@@ -1471,7 +1881,6 @@
               </div>
             </div>
           </div>
-
         </div>
 
         <!-- MORE SECTION 4: INCOME & EXPENSE CATEGORIES -->
@@ -1496,27 +1905,114 @@
         </div>
       </section>
 
-      <!-- CUSTOMER TAB 1: ATTRACTIVE VISUAL DASHBOARD & BOOKING -->
+      <!-- ============================================================
+           CUSTOMER TAB 1: HOME (SUNNDARI-STYLE DISCOVERY + BOOKING)
+           ============================================================ -->
       <section id="view-cust-book" class="tab-view">
+        <!-- Top Location & Coins Row -->
+        <div class="cust-top-bar">
+          <div class="cust-loc-pill">📍 Rajajipuram, Lucknow</div>
+          <button type="button" class="cust-coins-pill" id="topCoinsBadge">
+            🪙 <span id="topCoinsCount">0</span> Coins
+          </button>
+        </div>
+
+        <!-- Search & Quick Date/Time Pills -->
+        <div class="field-group" style="margin-bottom:9px;">
+          <input type="search" id="custServiceSearch" placeholder="🔍 Search packages, occasions or looks..." />
+        </div>
+
+        <div class="quick-date-row">
+          <div class="quick-pill-input">
+            <span>📅 Choose Date</span>
+            <input type="date" id="quickDateInput" />
+          </div>
+          <div class="quick-pill-input">
+            <span>⏰ Ready by</span>
+            <input type="time" id="quickTimeInput" value="19:00" />
+          </div>
+        </div>
+
+        <!-- Popular Occasions Circular Row -->
+        <div class="sec-head">
+          <h3>Popular Occasions</h3>
+          <button type="button" class="sec-link" data-occ="All">See All ></button>
+        </div>
+        <div class="occasions-row" id="occasionsRow">
+          <button type="button" class="occ-item active" data-occ="All">
+            <div class="occ-circle">✨</div>
+            <span class="occ-label">All</span>
+          </button>
+          <button type="button" class="occ-item" data-occ="Bridal">
+            <div class="occ-circle">👰🏻‍♀️</div>
+            <span class="occ-label">Bridal</span>
+          </button>
+          <button type="button" class="occ-item" data-occ="Engagement">
+            <div class="occ-circle">💍</div>
+            <span class="occ-label">Engagement</span>
+          </button>
+          <button type="button" class="occ-item" data-occ="Party">
+            <div class="occ-circle">🎉</div>
+            <span class="occ-label">Party</span>
+          </button>
+          <button type="button" class="occ-item" data-occ="Reception">
+            <div class="occ-circle">👑</div>
+            <span class="occ-label">Reception</span>
+          </button>
+        </div>
+
+        <!-- Promo Banner -->
         <div class="cust-hero-banner">
           <span class="cust-hero-badge">✨ Luxury Beauty Studio</span>
-          <h2 class="cust-hero-title">Surika's Glam Up</h2>
-          <p class="cust-hero-sub">अपनी पसंदीदा ब्यूटी सर्विस चुनें और घर बैठे अपॉइंटमेंट बुक करें।</p>
+          <h2 class="cust-hero-title">A look for every occasion</h2>
+          <p class="cust-hero-sub">Bridal glam, party looks and more, by Samarthika — at studio or your venue.</p>
+          <button type="button" class="btn-sm btn-gold" id="bannerExploreBtn">Explore Looks & Packages →</button>
         </div>
 
-        <div class="field-group" style="margin-bottom:12px;">
-          <input type="search" id="custServiceSearch" placeholder="🔍 सर्विस खोजें (Bridal, Facial, Hair Spa...)" />
+        <!-- Studio Profile Card -->
+        <div class="studio-card">
+          <div class="studio-top">
+            <img src="icon-512.png" alt="Surika's Glam Up" class="studio-avatar" />
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                <strong style="font-size:1rem;">Surika's Glam Up</strong>
+                <span class="avail-pill">● Available for bookings</span>
+              </div>
+              <div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">
+                📍 Rajajipuram, Lucknow • By Samarthika
+              </div>
+              <div style="font-size:0.74rem; color:var(--gold-dark); font-weight:600; margin-top:3px;">
+                🏠 At your venue &nbsp;•&nbsp; 💄 Studio appointments
+              </div>
+            </div>
+          </div>
         </div>
 
-        <label style="margin-bottom:8px;">1. सर्विस चुनें (फोटो व रेट सहित)</label>
-        <div class="service-grid visual-grid" id="customerServicesGrid"></div>
+        <!-- Services & Packages List -->
+        <div class="sec-head">
+          <h3>Services & Packages</h3>
+          <span style="font-size:0.75rem; color:var(--text-muted);" id="pkgFilterLabel">All Packages</span>
+        </div>
+        <div id="customerServicesGrid"></div>
 
-        <div class="card" id="bookingFormCard" style="margin-top:14px;">
-          <h3 class="card-title">📅 अपॉइंटमेंट डिटेल्स भरें</h3>
+        <!-- Optional Add-ons -->
+        <div class="card" style="margin-top:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <strong style="font-size:0.94rem;">➕ Optional Add-ons</strong>
+            <span style="font-size:0.74rem; color:var(--text-muted);">Enhance your look</span>
+          </div>
+          <div class="addons-grid" id="addonsGrid"></div>
+        </div>
 
-          <div class="selected-srv-bar" id="selectedSrvSummary">
-            <span>चुनी गई सर्विस: <strong>-</strong></span>
-            <strong style="color:var(--gold-dark);">₹0</strong>
+        <!-- When & Where? Booking Form -->
+        <div class="card" id="bookingFormCard">
+          <h3 class="card-title">📅 When & Where?</h3>
+
+          <!-- Ready-by & Duration Time Calculator -->
+          <div class="time-calc-box" id="timeCalcSummary">
+            <div><span>Service Duration</span><strong id="calcDuration">1 hr</strong></div>
+            <div><span>Suggested Start</span><strong id="calcStart">6:00 PM</strong></div>
+            <div><span>Ready By</span><strong id="calcReady">7:00 PM</strong></div>
           </div>
 
           <form id="customerBookingForm">
@@ -1528,37 +2024,136 @@
               <label for="bkCustPhone">मोबाइल / WhatsApp नंबर *</label>
               <input type="tel" id="bkCustPhone" placeholder="10 अंकों का मोबाइल नंबर" required maxlength="15" />
             </div>
+
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
               <div class="field-group">
-                <label for="bkDate">तारीख *</label>
+                <label for="bkDate">Select Date *</label>
                 <input type="date" id="bkDate" required />
               </div>
               <div class="field-group">
-                <label for="bkTime">समय *</label>
-                <input type="time" id="bkTime" value="11:00" required />
+                <label for="bkTime">I need to be ready by *</label>
+                <input type="time" id="bkTime" value="19:00" required />
               </div>
             </div>
+
+            <label>Where should we come?</label>
+            <div class="venue-toggle">
+              <button type="button" class="venue-btn active" id="btnVenueStudio">💄 Artist Studio (Parlour)</button>
+              <button type="button" class="venue-btn" id="btnVenueHome">🏠 My Venue (Home)</button>
+            </div>
+
+            <div id="homeVenueFields" style="display:none; background:var(--surface-soft); padding:11px; border-radius:14px; border:1px solid var(--border); margin-bottom:12px;">
+              <div class="field-group" style="margin-bottom:8px;">
+                <input type="text" id="bkHouse" placeholder="House / Venue Name *" />
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                <input type="text" id="bkLocality" placeholder="Locality (e.g. Rajajipuram)" />
+                <input type="text" id="bkCity" value="Lucknow" placeholder="City" />
+              </div>
+              <input type="text" id="bkLandmark" placeholder="Landmark (optional)" />
+            </div>
+
+            <!-- Redeem Surika Coins Option -->
+            <div id="redeemCoinsRow" style="display:none; align-items:center; justify-content:space-between; background:rgba(184,146,63,0.12); border:1px solid var(--gold-dark); padding:9px 12px; border-radius:12px; margin-bottom:12px; font-size:0.82rem;">
+              <label style="margin:0; display:flex; align-items:center; gap:7px; color:var(--text); cursor:pointer;">
+                <input type="checkbox" id="useCoinsCheckbox" style="width:17px; height:17px; accent-color:var(--gold-dark);" />
+                <span>🪙 Use <strong id="redeemableCoinsText">0</strong> Surika Coins (-₹<span id="redeemDiscountText">0</span>)</span>
+              </label>
+            </div>
+
             <div class="field-group">
               <label for="bkNote">कोई खास संदेश (वैकल्पिक)</label>
-              <input type="text" id="bkNote" placeholder="जैसे: घर पर सर्विस चाहिए या पार्लर में" maxlength="120" />
+              <input type="text" id="bkNote" placeholder="जैसे: स्किन टाइप या स्पेशल रिक्वेस्ट" maxlength="120" />
             </div>
-            <button type="submit" class="btn-primary" id="submitBookingBtn">✨ बुकिंग कन्फ़र्म करें</button>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:var(--surface-soft); border-radius:13px; margin-bottom:12px; font-size:0.9rem;">
+              <span>Total Payable:</span>
+              <strong style="font-size:1.15rem; color:var(--gold-dark);" id="bookingTotalPayable">₹0</strong>
+            </div>
+
+            <button type="submit" class="btn-primary" id="submitBookingBtn">✨ Check Availability & Book</button>
           </form>
         </div>
       </section>
 
-      <!-- CUSTOMER TAB 2: MY BOOKINGS -->
+      <!-- ============================================================
+           CUSTOMER TAB 2: EXPLORE LOOKS & SMART FILTER
+           ============================================================ -->
+      <section id="view-cust-explore" class="tab-view">
+        <div class="card">
+          <h3 class="card-title">✨ Looks by Surika</h3>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:-6px;">
+            Handpicked makeup looks to inspire your next booking.
+          </p>
+
+          <div class="filter-chips" id="lookCategoryChips">
+            <button type="button" class="f-chip active" data-look-cat="All">All</button>
+            <button type="button" class="f-chip" data-look-cat="Bridal">Bridal</button>
+            <button type="button" class="f-chip" data-look-cat="Party">Party</button>
+            <button type="button" class="f-chip" data-look-cat="Engagement">Engagement</button>
+            <button type="button" class="f-chip" data-look-cat="Reception">Reception</button>
+          </div>
+
+          <!-- Smart Filter Bar -->
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+            <select id="exploreTypeFilter" style="padding:9px 10px; font-size:0.82rem;">
+              <option value="All">Makeup Type: All</option>
+              <option value="HD">HD Makeup</option>
+              <option value="Regular">Regular</option>
+              <option value="Airbrush">Airbrush</option>
+            </select>
+            <select id="exploreBudgetFilter" style="padding:9px 10px; font-size:0.82rem;">
+              <option value="999999">Budget: Any</option>
+              <option value="1500">Under ₹1,500</option>
+              <option value="3500">Under ₹3,500</option>
+              <option value="10000">Under ₹10,000</option>
+            </select>
+          </div>
+
+          <div class="looks-grid" id="exploreLooksGrid"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           CUSTOMER TAB 3: MY BOOKINGS (WITH 5-STEP LIVE TRACKER)
+           ============================================================ -->
       <section id="view-cust-mybookings" class="tab-view">
         <div class="card">
-          <h3 class="card-title">📋 मेरी बुकिंग और स्टेटस</h3>
+          <h3 class="card-title">📋 My Bookings & Live Progress</h3>
           <div id="customerBookingsList"></div>
         </div>
       </section>
 
-      <!-- CUSTOMER TAB 3: HELP & TICKET RAISE -->
+      <!-- ============================================================
+           CUSTOMER TAB 4: PROFILE, SURIKA COINS & SUPPORT TICKET
+           ============================================================ -->
       <section id="view-cust-help" class="tab-view">
+        <!-- Surika Coins Wallet Card -->
+        <div class="cust-hero-banner">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <span class="cust-hero-badge">🪙 Loyalty Rewards</span>
+              <h2 class="cust-hero-title" style="font-size:1.5rem;">Surika Coins: <span id="walletCoinsBig">0</span></h2>
+              <p class="cust-hero-sub" style="margin-bottom:0;">1 Coin = ₹1 Discount • Earn 50 Coins on every completed booking!</p>
+            </div>
+            <div style="font-size:2.4rem;">🪙</div>
+          </div>
+        </div>
+
+        <!-- Profile Summary Card -->
         <div class="card">
-          <h3 class="card-title">🆘 हेल्प और सपोर्ट (Raise Ticket)</h3>
+          <h3 class="card-title">👤 मेरा प्रोफ़ाइल (My Profile)</h3>
+          <div style="font-size:0.86rem; line-height:1.7;">
+            <div><strong>नाम:</strong> <span id="profCustName">-</span></div>
+            <div><strong>ईमेल:</strong> <span id="profCustEmail">-</span></div>
+            <div><strong>मोबाइल:</strong> <span id="profCustPhone">-</span></div>
+            <div><strong>सर्विस एरिया:</strong> Rajajipuram, Lucknow (Studio & Home Venue)</div>
+          </div>
+        </div>
+
+        <!-- Raise Help Ticket -->
+        <div class="card">
+          <h3 class="card-title">🆘 हेल्प और सपोर्ट (Get Support)</h3>
           <p style="font-size:0.82rem; color:var(--text-muted); margin-top:-6px;">
             बुकिंग, सर्विस रेट या किसी भी समस्या के लिए टिकट भेजें—हमारी टीम जल्द जवाब देगी।
           </p>
@@ -1586,6 +2181,39 @@
         </div>
       </section>
     </main>
+
+    <!-- Floating Ask AiRA Button (Customer Only) -->
+    <button type="button" id="askAiraFab">✨ Ask AiRA</button>
+
+    <!-- Ask AiRA Beauty Discovery Assistant Modal -->
+    <div id="airaModal">
+      <div class="aira-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div>
+            <strong style="font-size:1.1rem; color:var(--gold-dark);">✨ AiRA — Beauty Assistant</strong>
+            <div style="font-size:0.74rem; color:var(--text-muted);">Find your ideal look & package</div>
+          </div>
+          <button type="button" id="closeAiraBtn" class="btn-sm btn-red">✕ बंद करें</button>
+        </div>
+
+        <div id="airaChatBody">
+          <div class="aira-msg">
+            नमस्ते! मैं <strong>AiRA</strong> हूँ। बताइए आपको किस अवसर (Bridal, Party, Engagement) और किस बजट में मेकअप चाहिए?
+          </div>
+        </div>
+
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+          <button type="button" class="f-chip aira-quick" data-q="Bridal makeup under 10000">👰 Bridal under ₹10,000</button>
+          <button type="button" class="f-chip aira-quick" data-q="Party makeup under 2500">🎉 Party under ₹2,500</button>
+          <button type="button" class="f-chip aira-quick" data-q="Facial and skin glow">✨ Facial & Glow</button>
+        </div>
+
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="airaInput" placeholder="Tell AiRA what you have in mind..." />
+          <button type="button" id="airaSendBtn" class="btn-sm btn-gold" style="padding:0 16px;">भेजें</button>
+        </div>
+      </div>
+    </div>
 
     <!-- Bottom Navigation -->
     <nav class="bottom-nav" id="bottomNav"></nav>
@@ -1661,15 +2289,23 @@
       "Salary", "Marketing", "Other"
     ];
     const DEFAULT_SERVICES = [
-      { id: "s1", name: "Bridal HD Makeup", price: 8000, desc: "हेयरस्टाइल + ड्रेपिंग + ज्वेलरी सेटिंग" },
-      { id: "s2", name: "Party Makeup", price: 2000, desc: "लाइट या ग्लैम पार्टी लुक" },
-      { id: "s3", name: "Gold / Diamond Facial", price: 1200, desc: "डीप क्लीनअप और ग्लो" },
-      { id: "s4", name: "Hair Spa & Cut", price: 800, desc: "हेयर स्पा + स्टाइलिश कटिंग" },
-      { id: "s5", name: "Full Body Waxing", price: 1000, desc: "रीका / चॉकलेट वैक्स" },
-      { id: "s6", name: "Manicure & Pedicure", price: 700, desc: "हैंड और फुट केयर" }
+      { id: "s1", name: "Bridal HD Makeup", price: 8000, duration: "2 hr", occasion: "Bridal", makeupType: "HD", desc: "Brands: MAC • Huda Beauty | हेयरस्टाइल + ड्रेपिंग शामिल" },
+      { id: "s2", name: "Party Makeup", price: 2000, duration: "1 hr", occasion: "Party", makeupType: "HD", desc: "Brands: MAC • Maybelline | सॉफ्ट ग्लैम पार्टी लुक" },
+      { id: "s3", name: "Engagement Glam Look", price: 3500, duration: "1 hr 30 min", occasion: "Engagement", makeupType: "HD", desc: "Brands: MAC • NARS | एंगेजमेंट स्पेशल लुक" },
+      { id: "s4", name: "Reception Royal Makeup", price: 5500, duration: "2 hr", occasion: "Reception", makeupType: "Airbrush", desc: "Brands: Huda Beauty • Kryolan | रिसेप्शन ग्लो" },
+      { id: "s5", name: "Gold / Diamond Facial", price: 1200, duration: "1 hr", occasion: "Skin & Hair", makeupType: "Care", desc: "डीप क्लीनअप और इंस्टेंट ग्लो" },
+      { id: "s6", name: "Hair Spa & Cut", price: 800, duration: "1 hr", occasion: "Skin & Hair", makeupType: "Care", desc: "हेयर स्पा + स्टाइलिश कटिंग" }
+    ];
+
+    const OPTIONAL_ADDONS = [
+      { id: "ad1", name: "Saree / Dupatta Draping", price: 300 },
+      { id: "ad2", name: "Advance Hair Styling", price: 500 },
+      { id: "ad3", name: "Eye Lashes & Lens Fit", price: 250 },
+      { id: "ad4", name: "Express Nail Art", price: 400 }
     ];
 
     let currentUser = null;
+    let currentUserProfile = {};
     let currentRole = "customer";
     let superAdminUid = "";
     let entries = [];
@@ -1680,6 +2316,10 @@
     let incomeCategories = [...DEFAULT_INCOME_CATS];
     let expenseCategories = [...DEFAULT_EXPENSE_CATS];
     let selectedServiceId = "s1";
+    let selectedAddons = new Set();
+    let selectedOccasionFilter = "All";
+    let selectedLookCategory = "All";
+    let selectedVenueType = "studio";
     let currentEntryType = "income";
     let isSignupMode = false;
     let activeTab = "";
@@ -1825,26 +2465,27 @@
       btn.disabled = true;
 
       try {
-             if (isSignupMode) {
-       const cred = await createUserWithEmailAndPassword(auth, email, pass);
-       const oldSnap = await getDocs(query(USERS_COL, where("email", "==", email)));
-       for (const oldDoc of oldSnap.docs) {
-         if (oldDoc.id !== cred.user.uid) {
-           await deleteDoc(doc(USERS_COL, oldDoc.id)).catch(() => {});
-         }
-       }
-       await setDoc(doc(USERS_COL, cred.user.uid), {
-         uid: cred.user.uid,
-         email,
-         name: name || email.split("@")[0],
-         phone: phone || "",
-         role: "customer",
-         adminVerified: false,
-         createdAt: serverTimestamp()
-       });
-       await sendEmailVerification(cred.user).catch(() => {});
-       showToast("📧 वेरिफिकेशन लिंक आपकी Gmail पर भेजा गया है!");
-   } else {
+        if (isSignupMode) {
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          const oldSnap = await getDocs(query(USERS_COL, where("email", "==", email)));
+          for (const oldDoc of oldSnap.docs) {
+            if (oldDoc.id !== cred.user.uid) {
+              await deleteDoc(doc(USERS_COL, oldDoc.id)).catch(() => {});
+            }
+          }
+          await setDoc(doc(USERS_COL, cred.user.uid), {
+            uid: cred.user.uid,
+            email,
+            name: name || email.split("@")[0],
+            phone: phone || "",
+            role: "customer",
+            coins: 50,
+            adminVerified: false,
+            createdAt: serverTimestamp()
+          });
+          await sendEmailVerification(cred.user).catch(() => {});
+          showToast("🎉 वेलकम! आपको 50 Surika Coins मिले हैं!");
+        } else {
           await signInWithEmailAndPassword(auth, email, pass);
         }
       } catch (err) {
@@ -1900,15 +2541,15 @@
         activeTab = "";
         $("appShell").style.display = "none";
         $("verifyEmailScreen").style.display = "none";
+        $("askAiraFab").style.display = "none";
         $("authScreen").style.display = "flex";
         return;
       }
 
-      // Check real email verification for new signups
       const createdTime = new Date(user.metadata?.creationTime || 0).getTime();
       const enforceFrom = new Date("2026-12-13T17:00:00Z").getTime();
 
-            if (!user.emailVerified && createdTime >= enforceFrom) {
+      if (!user.emailVerified && createdTime >= enforceFrom) {
         const preSnap = await getDoc(doc(USERS_COL, user.uid)).catch(() => null);
         const isManuallyVerified = preSnap?.exists() && preSnap.data().adminVerified === true;
         if (!isManuallyVerified) {
@@ -1920,7 +2561,6 @@
           return;
         }
       }
-
 
       currentUser = user;
       $("authScreen").style.display = "none";
@@ -1951,6 +2591,7 @@
             email: user.email || "",
             name: (user.email || "User").split("@")[0],
             phone: "",
+            coins: 50,
             role: isSuper ? "admin" : "customer",
             createdAt: serverTimestamp()
           });
@@ -1960,10 +2601,13 @@
 
         const unsubRole = onSnapshot(userRef, (snap) => {
           const data = snap.data() || {};
+          currentUserProfile = data;
           const nextRole = (user.uid === superAdminUid || data.role === "admin") ? "admin" : "customer";
           if (nextRole !== currentRole || !activeTab) {
             currentRole = nextRole;
             setupInterfaceForRole(currentRole, data);
+          } else if (currentRole === "customer") {
+            updateCustomerWalletUI(data);
           }
         });
         unsubscribers.push(unsubRole);
@@ -1994,6 +2638,7 @@
       if (role === "admin") {
         $("roleBadge").textContent = currentUser.uid === superAdminUid ? "👑 Super Admin" : "🛡️ Admin";
         $("bellBtn").style.display = "inline-block";
+        $("askAiraFab").style.display = "none";
         nav.className = "bottom-nav admin-grid";
         nav.innerHTML = `
           <button type="button" class="nav-btn active" data-tab="dashboard"><span class="ico">📊</span><span>डैशबोर्ड</span></button>
@@ -2013,11 +2658,13 @@
         $("roleBadge").textContent = "✨ Customer";
         $("bellBtn").style.display = "none";
         $("liveAlertBanner").style.display = "none";
+        $("askAiraFab").style.display = "flex";
         nav.className = "bottom-nav cust-grid";
         nav.innerHTML = `
-          <button type="button" class="nav-btn active" data-tab="cust-book"><span class="ico">💄</span><span>ऑनलाइन बुकिंग</span></button>
-          <button type="button" class="nav-btn" data-tab="cust-mybookings"><span class="ico">📋</span><span>मेरी बुकिंग</span></button>
-          <button type="button" class="nav-btn" data-tab="cust-help"><span class="ico">🆘</span><span>Help</span></button>
+          <button type="button" class="nav-btn active" data-tab="cust-book"><span class="ico">🏠</span><span>Home</span></button>
+          <button type="button" class="nav-btn" data-tab="cust-explore"><span class="ico">🔍</span><span>Explore</span></button>
+          <button type="button" class="nav-btn" data-tab="cust-mybookings"><span class="ico">📅</span><span>My Bookings</span></button>
+          <button type="button" class="nav-btn" data-tab="cust-help"><span class="ico">👤</span><span>Profile</span></button>
         `;
         bindNavEvents();
         switchTab("cust-book");
@@ -2060,6 +2707,9 @@
       });
     });
 
+    /* ============================================================
+       ADMIN FUNCTIONS
+       ============================================================ */
     function initAdminDefaults() {
       if (!$("monthPicker").value) $("monthPicker").value = getCurrentMonthStr();
       if (!$("entryDate").value) $("entryDate").value = getTodayStr();
@@ -2172,9 +2822,12 @@
       box.innerHTML = bookings.map((b) => {
         const stMap = {
           pending: { cls: "st-pending", text: "⏳ नई / पेंडिंग" },
-          confirmed: { cls: "st-confirmed", text: "✅ कन्फ़र्म" },
-          completed: { cls: "st-completed", text: "✨ पूरी हुई" },
-          cancelled: { cls: "st-cancelled", text: "❌ रद्द" }
+          confirmed: { cls: "st-confirmed", text: "✅ Confirmed" },
+          on_the_way: { cls: "st-confirmed", text: "🚗 On the Way" },
+          arrived: { cls: "st-confirmed", text: "📍 Arrived" },
+          in_progress: { cls: "st-confirmed", text: "💄 Service Started" },
+          completed: { cls: "st-completed", text: "✨ Completed" },
+          cancelled: { cls: "st-cancelled", text: "❌ Cancelled" }
         };
         const st = stMap[b.status] || stMap.pending;
         const unreadCls = (b.seenByAdmin === false || b.status === "pending") ? "unread" : "";
@@ -2194,12 +2847,17 @@
               📞 <a href="tel:${escapeHTML(b.customerPhone)}" style="color:inherit; font-weight:600;">${escapeHTML(b.customerPhone)}</a>
               &nbsp;|&nbsp; 📅 ${escapeHTML(b.date)} &nbsp;⏰ ${escapeHTML(b.time)}
             </div>
+            ${b.venueAddress ? `<div style="font-size:0.8rem; color:var(--gold-dark); margin-top:3px;">🏠 Venue: ${escapeHTML(b.venueAddress)}</div>` : ""}
+            ${b.addonsText ? `<div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">➕ Add-ons: ${escapeHTML(b.addonsText)}</div>` : ""}
             ${b.note ? `<div style="font-size:0.82rem; margin-top:4px;">📝 ${escapeHTML(b.note)}</div>` : ""}
 
             <div class="booking-actions">
-              ${b.status === "pending" ? `<button type="button" class="btn-sm btn-green" data-act="confirm" data-id="${escapeHTML(b.id)}">✅ Confirm करें</button>` : ""}
-              ${(b.status === "pending" || b.status === "confirmed") ? `<button type="button" class="btn-sm btn-gold" data-act="complete" data-id="${escapeHTML(b.id)}">💰 Complete + कमाई जोड़ें</button>` : ""}
-              ${b.status !== "cancelled" && b.status !== "completed" ? `<button type="button" class="btn-sm btn-red" data-act="cancel" data-id="${escapeHTML(b.id)}">❌ Cancel</button>` : ""}
+              ${b.status === "pending" ? `<button type="button" class="btn-sm btn-green" data-act="confirmed" data-id="${escapeHTML(b.id)}">✅ Confirm</button>` : ""}
+              ${b.status === "confirmed" ? `<button type="button" class="btn-sm btn-gold" data-act="on_the_way" data-id="${escapeHTML(b.id)}">🚗 On the Way</button>` : ""}
+              ${b.status === "on_the_way" ? `<button type="button" class="btn-sm btn-gold" data-act="arrived" data-id="${escapeHTML(b.id)}">📍 Arrived</button>` : ""}
+              ${(b.status === "confirmed" || b.status === "arrived") ? `<button type="button" class="btn-sm btn-gold" data-act="in_progress" data-id="${escapeHTML(b.id)}">💄 Start Service</button>` : ""}
+              ${(b.status !== "completed" && b.status !== "cancelled") ? `<button type="button" class="btn-sm btn-green" data-act="complete" data-id="${escapeHTML(b.id)}">💰 Complete + कमाई जोड़ें</button>` : ""}
+              ${b.status !== "cancelled" && b.status !== "completed" ? `<button type="button" class="btn-sm btn-red" data-act="cancelled" data-id="${escapeHTML(b.id)}">❌ Cancel</button>` : ""}
             </div>
           </div>
         `;
@@ -2213,10 +2871,7 @@
           if (!bk) return;
 
           try {
-            if (act === "confirm") {
-              await updateDoc(doc(BOOKINGS_COL, id), { status: "confirmed", seenByAdmin: true });
-              showToast("✅ बुकिंग कन्फ़र्म हो गई");
-            } else if (act === "complete") {
+            if (act === "complete") {
               await updateDoc(doc(BOOKINGS_COL, id), { status: "completed", seenByAdmin: true });
               await addDoc(ENTRIES_COL, {
                 type: "income",
@@ -2228,11 +2883,23 @@
                 createdAt: serverTimestamp(),
                 createdBy: currentUser?.email || ""
               });
-              showToast("💰 बुकिंग पूरी हुई और कमाई में जुड़ गई!");
-            } else if (act === "cancel") {
+              // Reward 50 Surika Coins to Customer
+              if (bk.customerUid) {
+                const uRef = doc(USERS_COL, bk.customerUid);
+                const uSnap = await getDoc(uRef).catch(() => null);
+                if (uSnap?.exists()) {
+                  const prevCoins = Number(uSnap.data().coins) || 0;
+                  await updateDoc(uRef, { coins: prevCoins + 50 }).catch(() => {});
+                }
+              }
+              showToast("💰 बुकिंग पूरी हुई, कमाई जुड़ी और कस्टमर को 50 Coins मिले!");
+            } else if (act === "cancelled") {
               if (!confirm("क्या यह बुकिंग रद्द करनी है?")) return;
               await updateDoc(doc(BOOKINGS_COL, id), { status: "cancelled", seenByAdmin: true });
               showToast("❌ बुकिंग रद्द कर दी गई");
+            } else {
+              await updateDoc(doc(BOOKINGS_COL, id), { status: act, seenByAdmin: true });
+              showToast("✅ लाइव स्टेटस अपडेट हो गया!");
             }
           } catch (err) {
             console.error(err);
@@ -2251,7 +2918,6 @@
       showToast("✅ सभी नोटिफिकेशन पढ़े जा चुके हैं");
     });
 
-    // Admin Support Tickets Render & Resolve
     function renderAdminTicketsList() {
       const box = $("adminTicketsList");
       if (!box) return;
@@ -2310,7 +2976,6 @@
       });
     }
 
-    // Service Image Compression, Add & Edit
     function compressServiceImage(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -2362,7 +3027,8 @@
       $("editingServiceId").value = "";
       $("srvNameInput").value = "";
       $("srvPriceInput").value = "";
-      $("srvDescInput").value = "";
+      $("srvDurationInput").value = "1 hr";
+      $("srvBrandsInput").value = "";
       $("srvImageInput").value = "";
       $("srvImagePreviewWrap").style.display = "none";
       $("srvSubmitBtn").textContent = "+ सर्विस लिस्ट में जोड़ें";
@@ -2376,18 +3042,21 @@
       const editId = $("editingServiceId").value.trim();
       const name = $("srvNameInput").value.trim();
       const price = parseFloat($("srvPriceInput").value);
-      const desc = $("srvDescInput").value.trim();
+      const duration = $("srvDurationInput").value.trim() || "1 hr";
+      const occasion = $("srvOccasionInput").value || "Party";
+      const makeupType = $("srvTypeInput").value || "HD";
+      const desc = $("srvBrandsInput").value.trim();
       if (!name || !price || price <= 0) return;
 
       let updated;
       if (editId) {
         updated = services.map((s) =>
-          s.id === editId ? { ...s, name, price, desc, image: currentServiceImageBase64 } : s
+          s.id === editId ? { ...s, name, price, duration, occasion, makeupType, desc, image: currentServiceImageBase64 } : s
         );
       } else {
         updated = [
           ...services,
-          { id: "srv_" + Date.now(), name, price, desc, image: currentServiceImageBase64 }
+          { id: "srv_" + Date.now(), name, price, duration, occasion, makeupType, desc, image: currentServiceImageBase64 }
         ];
       }
 
@@ -2411,6 +3080,7 @@
             }
             <div class="entry-left">
               <div class="entry-cat">${escapeHTML(s.name)} — <span style="color:var(--gold-dark);">${formatINR(s.price)}</span></div>
+              <div class="entry-date">${escapeHTML(s.occasion || "Party")} • ${escapeHTML(s.makeupType || "HD")} • ${escapeHTML(s.duration || "1 hr")}</div>
               ${s.desc ? `<div class="entry-date">${escapeHTML(s.desc)}</div>` : ""}
             </div>
           </div>
@@ -2428,7 +3098,10 @@
           $("editingServiceId").value = srv.id;
           $("srvNameInput").value = srv.name || "";
           $("srvPriceInput").value = srv.price || "";
-          $("srvDescInput").value = srv.desc || "";
+          $("srvDurationInput").value = srv.duration || "1 hr";
+          $("srvOccasionInput").value = srv.occasion || "Party";
+          $("srvTypeInput").value = srv.makeupType || "HD";
+          $("srvBrandsInput").value = srv.desc || "";
           currentServiceImageBase64 = srv.image || "";
           if (currentServiceImageBase64) {
             $("srvImagePreview").src = currentServiceImageBase64;
@@ -2455,7 +3128,6 @@
       });
     }
 
-    // Admin Direct Password Change
     $("adminChangePassForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const oldPass = $("oldAdminPass").value;
@@ -2478,7 +3150,7 @@
       }
     });
 
-        function updateBulkDeleteUI() {
+    function updateBulkDeleteUI() {
       const checked = document.querySelectorAll(".user-select-cb:checked");
       const btn = $("bulkDeleteUsersBtn");
       const cnt = $("selectedUsersCount");
@@ -2599,7 +3271,7 @@
               <span style="font-size:0.76rem; color:var(--text-muted); display:block; overflow:hidden; text-overflow:ellipsis;">
                 ${escapeHTML(u.email)}${u.phone ? "• " + escapeHTML(u.phone) : ""}
               </span>
-                            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:7px;">
+              <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:7px;">
                 ${!isSuper ? `<button type="button" class="btn-sm btn-gold" data-edit-user="${escapeHTML(u.uid)}">✏️ Edit</button>` : ""}
                 ${!isAdm ? `
                   <button type="button" class="btn-sm ${isVer ? "btn-red" : "btn-green"}" data-verify-uid="${escapeHTML(u.uid)}" data-verify-val="${!isVer}">
@@ -2691,12 +3363,30 @@
       });
     }
 
-    // Customer Functions
+    /* ============================================================
+       CUSTOMER FUNCTIONS (SUNNDARI-LAYOUT + ROYAL BLACK & GOLD)
+       ============================================================ */
     function initCustomerDefaults(userData) {
-      $("bkDate").value = getTodayStr();
-      $("bkDate").min = getTodayStr();
+      const today = getTodayStr();
+      $("bkDate").value = today;
+      $("bkDate").min = today;
+      $("quickDateInput").value = today;
+      $("quickDateInput").min = today;
       if (userData?.name) $("bkCustName").value = userData.name;
       if (userData?.phone) $("bkCustPhone").value = userData.phone;
+      updateCustomerWalletUI(userData);
+      renderAddonsGrid();
+      recalculateBookingSummary();
+    }
+
+    function updateCustomerWalletUI(userData) {
+      const coins = Number(userData?.coins) || 0;
+      if ($("topCoinsCount")) $("topCoinsCount").textContent = coins;
+      if ($("walletCoinsBig")) $("walletCoinsBig").textContent = coins;
+      if ($("profCustName")) $("profCustName").textContent = userData?.name || "-";
+      if ($("profCustEmail")) $("profCustEmail").textContent = currentUser?.email || "-";
+      if ($("profCustPhone")) $("profCustPhone").textContent = userData?.phone || "-";
+      recalculateBookingSummary();
     }
 
     function startCustomerStreams() {
@@ -2710,6 +3400,8 @@
           selectedServiceId = services[0]?.id || "";
         }
         renderCustomerServicesGrid();
+        renderExploreLooksGrid();
+        recalculateBookingSummary();
       }));
 
       const qMyBookings = query(BOOKINGS_COL, where("customerUid", "==", currentUser.uid));
@@ -2732,58 +3424,259 @@
       }));
     }
 
+    // Sync Quick Date/Time Pills with Booking Form
+    $("quickDateInput").addEventListener("change", (e) => {
+      $("bkDate").value = e.target.value;
+    });
+    $("bkDate").addEventListener("change", (e) => {
+      $("quickDateInput").value = e.target.value;
+    });
+    $("quickTimeInput").addEventListener("change", (e) => {
+      $("bkTime").value = e.target.value;
+      recalculateBookingSummary();
+    });
+    $("bkTime").addEventListener("change", (e) => {
+      $("quickTimeInput").value = e.target.value;
+      recalculateBookingSummary();
+    });
+
+    // Circular Occasions Click
+    document.querySelectorAll("[data-occ]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedOccasionFilter = btn.dataset.occ;
+        document.querySelectorAll(".occ-item").forEach((el) => {
+          el.classList.toggle("active", el.dataset.occ === selectedOccasionFilter);
+        });
+        $("pkgFilterLabel").textContent = selectedOccasionFilter === "All" ? "All Packages" : selectedOccasionFilter;
+        renderCustomerServicesGrid();
+      });
+    });
+
+    $("bannerExploreBtn").addEventListener("click", () => switchTab("cust-explore"));
+    $("topCoinsBadge").addEventListener("click", () => switchTab("cust-help"));
     $("custServiceSearch").addEventListener("input", renderCustomerServicesGrid);
 
     function renderCustomerServicesGrid() {
       const grid = $("customerServicesGrid");
       const q = ($("custServiceSearch")?.value || "").trim().toLowerCase();
-      const filteredList = services.filter((s) =>
-        !q ||
-        String(s.name || "").toLowerCase().includes(q) ||
-        String(s.desc || "").toLowerCase().includes(q)
-      );
+      const filteredList = services.filter((s) => {
+        const occMatch = selectedOccasionFilter === "All" ||
+          String(s.occasion || "").toLowerCase() === selectedOccasionFilter.toLowerCase();
+        const searchMatch = !q ||
+          String(s.name || "").toLowerCase().includes(q) ||
+          String(s.desc || "").toLowerCase().includes(q) ||
+          String(s.occasion || "").toLowerCase().includes(q);
+        return occMatch && searchMatch;
+      });
 
       if (!filteredList.length) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">कोई सर्विस नहीं मिली।</div>`;
-      } else {
-        grid.innerHTML = filteredList.map((s) => {
-          const isSel = s.id === selectedServiceId;
-          return `
-            <button type="button" class="visual-srv-card ${isSel ? "selected" : ""}" data-id="${escapeHTML(s.id)}">
-              <div class="srv-img-wrap">
-                ${s.image
-                  ? `<img src="${s.image}" alt="${escapeHTML(s.name)}" loading="lazy" />`
-                  : `<span class="srv-img-placeholder">💄</span>`
-                }
-                <span class="srv-price-pill">${formatINR(s.price)}</span>
-                ${isSel ? `<span class="srv-check-pill">✓ Selected</span>` : ""}
-              </div>
-              <div class="srv-card-body">
-                <div class="srv-name">${escapeHTML(s.name)}</div>
-                ${s.desc ? `<div class="srv-desc">${escapeHTML(s.desc)}</div>` : ""}
-              </div>
+        grid.innerHTML = `<div class="empty-state">इस कैटेगरी में कोई सर्विस नहीं मिली।</div>`;
+        return;
+      }
+
+      grid.innerHTML = filteredList.map((s) => {
+        const isSel = s.id === selectedServiceId;
+        return `
+          <div class="pkg-card ${isSel ? "selected" : ""}">
+            <div class="pkg-thumb">
+              ${s.image
+                ? `<img src="${s.image}" alt="${escapeHTML(s.name)}" loading="lazy" />`
+                : `<span>💄</span>`
+              }
+            </div>
+            <div class="pkg-info">
+              <span class="pkg-tag">${escapeHTML(s.occasion || "Luxury")} • ${escapeHTML(s.makeupType || "HD")}</span>
+              <div class="pkg-title">${escapeHTML(s.name)}</div>
+              <div class="pkg-meta">⏱ ${escapeHTML(s.duration || "1 hr")}${s.desc ? " • " + escapeHTML(s.desc) : ""}</div>
+              <div class="pkg-price">${formatINR(s.price)}</div>
+            </div>
+            <button type="button" class="pkg-select-btn" data-select-srv="${escapeHTML(s.id)}">
+              ${isSel ? "✓ Selected" : "Select"}
             </button>
-          `;
-        }).join("");
-      }
-
-      const activeSrv = services.find((s) => s.id === selectedServiceId) || services[0];
-      const summaryBox = $("selectedSrvSummary");
-      if (summaryBox && activeSrv) {
-        summaryBox.innerHTML = `
-          <span>चुनी गई: <strong>${escapeHTML(activeSrv.name)}</strong></span>
-          <strong style="color:var(--gold-dark); font-size:0.95rem;">${formatINR(activeSrv.price)}</strong>
+          </div>
         `;
-      }
+      }).join("");
 
-      grid.querySelectorAll(".visual-srv-card").forEach((btn) => {
+      grid.querySelectorAll("button[data-select-srv]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          selectedServiceId = btn.dataset.id;
+          selectedServiceId = btn.dataset.selectSrv;
           renderCustomerServicesGrid();
+          recalculateBookingSummary();
+          $("bookingFormCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
         });
       });
     }
 
+    function renderAddonsGrid() {
+      const box = $("addonsGrid");
+      if (!box) return;
+      box.innerHTML = OPTIONAL_ADDONS.map((ad) => {
+        const active = selectedAddons.has(ad.id);
+        return `
+          <div class="addon-chip ${active ? "active" : ""}" data-addon="${ad.id}">
+            <span>${active ? "☑" : "☐"} ${escapeHTML(ad.name)}</span>
+            <strong style="color:var(--gold-dark);">+₹${ad.price}</strong>
+          </div>
+        `;
+      }).join("");
+
+      box.querySelectorAll(".addon-chip").forEach((el) => {
+        el.addEventListener("click", () => {
+          const id = el.dataset.addon;
+          if (selectedAddons.has(id)) selectedAddons.delete(id);
+          else selectedAddons.add(id);
+          renderAddonsGrid();
+          recalculateBookingSummary();
+        });
+      });
+    }
+
+    // Venue Toggle (Studio vs Home)
+    $("btnVenueStudio").addEventListener("click", () => {
+      selectedVenueType = "studio";
+      $("btnVenueStudio").classList.add("active");
+      $("btnVenueHome").classList.remove("active");
+      $("homeVenueFields").style.display = "none";
+    });
+    $("btnVenueHome").addEventListener("click", () => {
+      selectedVenueType = "home";
+      $("btnVenueHome").classList.add("active");
+      $("btnVenueStudio").classList.remove("active");
+      $("homeVenueFields").style.display = "block";
+    });
+
+    $("useCoinsCheckbox")?.addEventListener("change", recalculateBookingSummary);
+
+    function formatTime12h(hhmm) {
+      if (!hhmm || !hhmm.includes(":")) return "7:00 PM";
+      let [h, m] = hhmm.split(":").map(Number);
+      const ampm = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      return `${h}:${String(m).padStart(2, "0")} ${ampm}`;
+    }
+
+    function subtractMinutes12h(hhmm, mins) {
+      if (!hhmm || !hhmm.includes(":")) return "6:00 PM";
+      let [h, m] = hhmm.split(":").map(Number);
+      let total = h * 60 + m - mins;
+      if (total < 0) total += 1440;
+      const nh = Math.floor(total / 60) % 24;
+      const nm = total % 60;
+      return formatTime12h(`${String(nh).padStart(2, "0")}:${String(nm).padStart(2, "0")}`);
+    }
+
+    function parseDurationMins(durStr) {
+      const s = String(durStr || "1 hr").toLowerCase();
+      let mins = 0;
+      const hrMatch = s.match(/(\d+)\s*hr/);
+      const minMatch = s.match(/(\d+)\s*min/);
+      if (hrMatch) mins += parseInt(hrMatch[1], 10) * 60;
+      if (minMatch) mins += parseInt(minMatch[1], 10);
+      return mins || 60;
+    }
+
+    function recalculateBookingSummary() {
+      const srv = services.find((s) => s.id === selectedServiceId) || services[0];
+      const basePrice = Number(srv?.price) || 0;
+      let addonPrice = 0;
+      selectedAddons.forEach((id) => {
+        const found = OPTIONAL_ADDONS.find((x) => x.id === id);
+        if (found) addonPrice += found.price;
+      });
+
+      const subTotal = basePrice + addonPrice;
+      const availCoins = Number(currentUserProfile?.coins) || 0;
+      const maxRedeem = Math.min(availCoins, Math.floor(subTotal * 0.25));
+
+      const redeemRow = $("redeemCoinsRow");
+      if (redeemRow) {
+        if (maxRedeem > 0) {
+          redeemRow.style.display = "flex";
+          $("redeemableCoinsText").textContent = maxRedeem;
+          $("redeemDiscountText").textContent = maxRedeem;
+        } else {
+          redeemRow.style.display = "none";
+          $("useCoinsCheckbox").checked = false;
+        }
+      }
+
+      const discount = ($("useCoinsCheckbox")?.checked) ? maxRedeem : 0;
+      const finalTotal = Math.max(0, subTotal - discount);
+      if ($("bookingTotalPayable")) $("bookingTotalPayable").textContent = formatINR(finalTotal);
+
+      // Update Ready-by Time Calculator
+      const readyVal = $("bkTime")?.value || "19:00";
+      const durText = srv?.duration || "1 hr";
+      const durMins = parseDurationMins(durText);
+      if ($("calcDuration")) $("calcDuration").textContent = durText;
+      if ($("calcReady")) $("calcReady").textContent = formatTime12h(readyVal);
+      if ($("calcStart")) $("calcStart").textContent = subtractMinutes12h(readyVal, durMins);
+    }
+
+    // Explore Looks Tab
+    document.querySelectorAll("[data-look-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedLookCategory = btn.dataset.lookCat;
+        document.querySelectorAll("[data-look-cat]").forEach((el) => {
+          el.classList.toggle("active", el.dataset.lookCat === selectedLookCategory);
+        });
+        renderExploreLooksGrid();
+      });
+    });
+
+    $("exploreTypeFilter")?.addEventListener("change", renderExploreLooksGrid);
+    $("exploreBudgetFilter")?.addEventListener("change", renderExploreLooksGrid);
+
+    function renderExploreLooksGrid() {
+      const grid = $("exploreLooksGrid");
+      if (!grid) return;
+      const typeF = $("exploreTypeFilter")?.value || "All";
+      const maxBudget = Number($("exploreBudgetFilter")?.value || 999999);
+
+      const list = services.filter((s) => {
+        const catOk = selectedLookCategory === "All" ||
+          String(s.occasion || "").toLowerCase() === selectedLookCategory.toLowerCase();
+        const typeOk = typeF === "All" ||
+          String(s.makeupType || "").toLowerCase() === typeF.toLowerCase();
+        const priceOk = (Number(s.price) || 0) <= maxBudget;
+        return catOk && typeOk && priceOk;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">इस फ़िल्टर में कोई लुक नहीं मिला।</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((s) => `
+        <div class="look-card">
+          <div class="look-img">
+            ${s.image ? `<img src="${s.image}" alt="${escapeHTML(s.name)}" loading="lazy" />` : `<span>👑</span>`}
+          </div>
+          <div class="look-body">
+            <div>
+              <strong style="font-size:0.88rem; display:block;">${escapeHTML(s.name)}</strong>
+              <span style="font-size:0.72rem; color:var(--text-muted);">${escapeHTML(s.occasion || "Glam")} • ${formatINR(s.price)}</span>
+            </div>
+            <button type="button" class="btn-sm btn-gold" style="width:100%; margin-top:8px;" data-book-look="${escapeHTML(s.id)}">
+              Book Similar Look >
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll("button[data-book-look]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedServiceId = btn.dataset.bookLook;
+          selectedOccasionFilter = "All";
+          renderCustomerServicesGrid();
+          recalculateBookingSummary();
+          switchTab("cust-book");
+          setTimeout(() => $("bookingFormCard").scrollIntoView({ behavior: "smooth" }), 120);
+        });
+      });
+    }
+
+    // Submit Customer Booking
     $("customerBookingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const srv = services.find((s) => s.id === selectedServiceId) || services[0];
@@ -2798,6 +3691,29 @@
       const time = $("bkTime").value;
       const note = $("bkNote").value.trim();
 
+      let venueAddress = "Artist Studio (Rajajipuram, Lucknow)";
+      if (selectedVenueType === "home") {
+        const house = $("bkHouse").value.trim();
+        const loc = $("bkLocality").value.trim();
+        const city = $("bkCity").value.trim() || "Lucknow";
+        const lm = $("bkLandmark").value.trim();
+        if (!house) {
+          showToast("⚠️ कृपया अपना House / Venue नाम लिखें");
+          $("bkHouse").focus();
+          return;
+        }
+        venueAddress = `${house}${loc ? ", " + loc : ""}, ${city}${lm ? " (" + lm + ")" : ""}`;
+      }
+
+      const chosenAddonsList = OPTIONAL_ADDONS.filter((a) => selectedAddons.has(a.id));
+      const addonsTotal = chosenAddonsList.reduce((sum, a) => sum + a.price, 0);
+      const addonsText = chosenAddonsList.map((a) => `${a.name} (+₹${a.price})`).join(", ");
+
+      const subTotal = (Number(srv.price) || 0) + addonsTotal;
+      const availCoins = Number(currentUserProfile?.coins) || 0;
+      const coinsUsed = ($("useCoinsCheckbox")?.checked) ? Math.min(availCoins, Math.floor(subTotal * 0.25)) : 0;
+      const finalPrice = Math.max(0, subTotal - coinsUsed);
+
       if (!customerName || !customerPhone || !date || !time) return;
 
       const btn = $("submitBookingBtn");
@@ -2811,7 +3727,11 @@
           customerPhone,
           serviceId: srv.id,
           serviceName: srv.name,
-          price: Number(srv.price) || 0,
+          price: finalPrice,
+          addonsText,
+          venueType: selectedVenueType,
+          venueAddress,
+          coinsUsed,
           date,
           time,
           note,
@@ -2820,11 +3740,12 @@
           createdAt: serverTimestamp()
         });
 
-        await updateDoc(doc(USERS_COL, currentUser.uid), {
-          name: customerName,
-          phone: customerPhone
-        }).catch(() => {});
+        const userUpdate = { name: customerName, phone: customerPhone };
+        if (coinsUsed > 0) userUpdate.coins = Math.max(0, availCoins - coinsUsed);
+        await updateDoc(doc(USERS_COL, currentUser.uid), userUpdate).catch(() => {});
 
+        selectedAddons.clear();
+        renderAddonsGrid();
         $("bkNote").value = "";
         showToast("🎉 आपकी बुकिंग भेज दी गई है!");
         switchTab("cust-mybookings");
@@ -2836,38 +3757,136 @@
       }
     });
 
+    // Render Customer Bookings with 5-Step Progress Timeline
     function renderCustomerBookingsList() {
       const box = $("customerBookingsList");
       if (!bookings.length) {
-        box.innerHTML = `<div class="empty-state">आपने अभी तक कोई बुकिंग नहीं की है।<br>पहले टैब से अपनी बुकिंग करें!</div>`;
+        box.innerHTML = `<div class="empty-state">आपने अभी तक कोई बुकिंग नहीं की है।<br>Home टैब से अपनी बुकिंग करें!</div>`;
         return;
       }
 
+      const stepsOrder = ["confirmed", "on_the_way", "arrived", "in_progress", "completed"];
+
       box.innerHTML = bookings.map((b) => {
-        const stMap = {
-          pending: { cls: "st-pending", text: "⏳ पेंडिंग (कन्फ़र्मेशन बाकी)" },
-          confirmed: { cls: "st-confirmed", text: "✅ कन्फ़र्म हो गई" },
-          completed: { cls: "st-completed", text: "✨ सर्विस पूरी हुई" },
-          cancelled: { cls: "st-cancelled", text: "❌ रद्द की गई" }
-        };
-        const st = stMap[b.status] || stMap.pending;
+        const isCancelled = b.status === "cancelled";
+        const curIdx = stepsOrder.indexOf(b.status);
+
+        const stepsHTML = isCancelled
+          ? `<div style="color:var(--expense); font-size:0.82rem; font-weight:700; margin-top:8px;">❌ यह बुकिंग रद्द कर दी गई है।</div>`
+          : `
+            <div class="timeline-box">
+              ${[
+                { key: "confirmed", title: "Confirmed", sub: b.status === "pending" ? "Waiting for studio confirmation" : "Your booking has been confirmed" },
+                { key: "on_the_way", title: "On the Way", sub: "Artist is heading to venue / preparing studio" },
+                { key: "arrived", title: "Arrived", sub: "Artist ready at location" },
+                { key: "in_progress", title: "Service Started", sub: "Your glam session is underway" },
+                { key: "completed", title: "Completed", sub: "Session completed (+50 Surika Coins earned)" }
+              ].map((st, idx) => {
+                const done = curIdx >= idx;
+                const current = curIdx === idx;
+                return `
+                  <div class="tl-step ${done ? "done" : ""} ${current ? "current" : ""}">
+                    <div class="tl-dot">${done ? "✓" : idx + 1}</div>
+                    <div>
+                      <div class="tl-title">${st.title}</div>
+                      <div class="tl-sub">${st.sub}</div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+
         return `
           <div class="booking-card">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
               <div>
-                <strong style="font-size:0.98rem;">💄 ${escapeHTML(b.serviceName)}</strong>
-                <div style="color:var(--gold-dark); font-weight:700; font-size:0.92rem;">${formatINR(b.price)}</div>
+                <strong style="font-size:1rem;">💄 ${escapeHTML(b.serviceName)}</strong>
+                <div style="color:var(--gold-dark); font-weight:700; font-size:0.94rem;">${formatINR(b.price)}</div>
               </div>
-              <span class="status-badge ${st.cls}">${st.text}</span>
+              <span class="status-badge ${isCancelled ? "st-cancelled" : b.status === "completed" ? "st-completed" : "st-confirmed"}">
+                ${escapeHTML(String(b.status || "pending").toUpperCase())}
+              </span>
             </div>
-            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">
-              📅 ${escapeHTML(b.date)} &nbsp;•&nbsp; ⏰ ${escapeHTML(b.time)}
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;">
+              📅 ${escapeHTML(b.date)} &nbsp;•&nbsp; ⏰ Ready by ${escapeHTML(formatTime12h(b.time))}
             </div>
-            ${b.note ? `<div style="font-size:0.82rem; margin-top:4px;">📝 ${escapeHTML(b.note)}</div>` : ""}
+            ${b.venueAddress ? `<div style="font-size:0.78rem; color:var(--text-muted); margin-top:3px;">📍 ${escapeHTML(b.venueAddress)}</div>` : ""}
+            ${b.addonsText ? `<div style="font-size:0.76rem; color:var(--gold-dark); margin-top:3px;">➕ ${escapeHTML(b.addonsText)}</div>` : ""}
+            ${stepsHTML}
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button type="button" class="btn-sm btn-gold" style="flex:1;" onclick="document.querySelector('[data-tab=cust-help]').click()">🆘 Get Support</button>
+            </div>
           </div>
         `;
       }).join("");
     }
+
+    // Ask AiRA Assistant Logic
+    $("askAiraFab").addEventListener("click", () => {
+      $("airaModal").style.display = "flex";
+    });
+    $("closeAiraBtn").addEventListener("click", () => {
+      $("airaModal").style.display = "none";
+    });
+
+    function runAiraAssistant(promptText) {
+      const q = promptText.trim();
+      if (!q) return;
+      const chat = $("airaChatBody");
+      chat.innerHTML += `<div class="aira-msg" style="background:rgba(184,146,63,0.16); border-color:var(--gold-dark);"><strong>आप:</strong> ${escapeHTML(q)}</div>`;
+
+      const numMatch = q.match(/(\d{3,6})/);
+      const budget = numMatch ? parseInt(numMatch[1], 10) : 999999;
+      const lower = q.toLowerCase();
+
+      const matches = services.filter((s) => {
+        const priceOk = (Number(s.price) || 0) <= budget;
+        if (lower.includes("bridal")) return priceOk && String(s.name + s.occasion).toLowerCase().includes("bridal");
+        if (lower.includes("party")) return priceOk && String(s.name + s.occasion).toLowerCase().includes("party");
+        if (lower.includes("facial") || lower.includes("glow") || lower.includes("skin")) {
+          return priceOk && String(s.name + s.occasion).toLowerCase().match(/facial|skin|spa/);
+        }
+        return priceOk;
+      });
+
+      if (!matches.length) {
+        chat.innerHTML += `<div class="aira-msg"><strong>AiRA ✨:</strong> इस बजट में सटीक पैकेज नहीं मिला, लेकिन हमारे पास <strong>${formatINR(services[0]?.price || 800)}</strong> से शानदार पैकेज शुरू हैं!</div>`;
+      } else {
+        const cards = matches.slice(0, 3).map((m) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px dashed var(--border);">
+            <div><strong>${escapeHTML(m.name)}</strong><br><span style="font-size:0.75rem; color:var(--gold-dark);">${formatINR(m.price)} • ${escapeHTML(m.duration || "1 hr")}</span></div>
+            <button type="button" class="btn-sm btn-gold aira-pick" data-pick="${escapeHTML(m.id)}">Select</button>
+          </div>
+        `).join("");
+        chat.innerHTML += `<div class="aira-msg"><strong>AiRA ✨:</strong> आपके लिए ये बेस्ट पैकेज मिले हैं:<br>${cards}</div>`;
+      }
+
+      chat.querySelectorAll(".aira-pick").forEach((b) => {
+        b.addEventListener("click", () => {
+          selectedServiceId = b.dataset.pick;
+          $("airaModal").style.display = "none";
+          renderCustomerServicesGrid();
+          recalculateBookingSummary();
+          switchTab("cust-book");
+          setTimeout(() => $("bookingFormCard").scrollIntoView({ behavior: "smooth" }), 120);
+        });
+      });
+
+      $("airaInput").value = "";
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    $("airaSendBtn").addEventListener("click", () => runAiraAssistant($("airaInput").value));
+    $("airaInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runAiraAssistant($("airaInput").value);
+      }
+    });
+    document.querySelectorAll(".aira-quick").forEach((btn) => {
+      btn.addEventListener("click", () => runAiraAssistant(btn.dataset.q));
+    });
 
     // Customer Raise Help Ticket
     $("raiseTicketForm").addEventListener("submit", async (e) => {
@@ -2927,7 +3946,9 @@
       }).join("");
     }
 
-    // Accounting & Dashboard
+    /* ============================================================
+       ACCOUNTING, DASHBOARD, CSV & PDF EXPORT
+       ============================================================ */
     function setEntryType(type) {
       currentEntryType = type;
       $("btnTypeIncome").className = type === "income" ? "type-btn active-income" : "type-btn";
@@ -3161,7 +4182,6 @@
       showToast("⬇️ Excel/CSV फ़ाइल डाउनलोड हो गई");
     });
 
-    // PDF Download Feature
     window.togglePdfInputs = function () {
       const type = document.getElementById('pdfFilterType').value;
       document.getElementById('pdfDurationBox').style.display = (type === 'duration') ? 'flex' : 'none';
@@ -3380,7 +4400,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=4").then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=5").then((reg) => reg.update()).catch(() => {});
       });
     }
   </script>
