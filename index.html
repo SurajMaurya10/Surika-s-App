@@ -1410,13 +1410,68 @@
             </form>
           </div>
 
-          <div class="card">
-            <h3 class="card-title">👑 यूज़र और एडमिन कंट्रोल</h3>
-            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:-6px;">
-              जिस यूज़र को <strong>Admin</strong> बनाएंगे, उसे पूरा हिसाब दिखेगा। किसी यूज़र का पासवर्ड रीसेट करने के लिए <strong>Reset Link</strong> दबाएं।
+                    <div class="card">
+            <h3 class="card-title">
+              <span>👑 कस्टमर व एडमिन कंट्रोल (Super Admin)</span>
+              <a href="https://console.firebase.google.com/project/surika-s-glam-up/authentication/users" target="_blank" class="btn-sm btn-gold" style="text-decoration:none;">🔐 Auth Panel</a>
+            </h3>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:-6px;">
+              Fake या testing accounts को चुनकर एक साथ डिलीट करें, या किसी भी कस्टमर का नाम/ईमेल/फ़ोन एडिट और वेरिफाई करें।
             </p>
+
+            <!-- Search & Fake Filter -->
+            <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+              <input type="search" id="userSearchInput" placeholder="🔍 नाम, Email या मोबाइल खोजें..." style="padding:10px 12px; font-size:0.88rem;" />
+              <div style="display:flex; gap:8px; align-items:center;">
+                <select id="userFilterSelect" style="flex:1; padding:9px 10px; font-size:0.84rem;">
+                  <option value="all">सभी यूज़र्स (All Accounts)</option>
+                  <option value="unverified">सिर्फ़ Unverified / Fake Suspects ⏳</option>
+                  <option value="verified">सिर्फ़ Verified Users ✅</option>
+                  <option value="admins">सिर्फ़ Admins 👑</option>
+                </select>
+                <button type="button" id="bulkDeleteUsersBtn" class="btn-sm btn-red" style="display:none; padding:10px 12px; white-space:nowrap;">
+                  🗑 चुनें हुए हटाएं (<span id="selectedUsersCount">0</span>)
+                </button>
+              </div>
+            </div>
+
+            <!-- Select All Bar -->
+            <div style="display:flex; align-items:center; gap:8px; padding:8px 4px; border-bottom:1px solid var(--border); font-size:0.82rem; font-weight:600; color:var(--text-muted);">
+              <input type="checkbox" id="selectAllUsersCb" style="width:18px; height:18px; accent-color:var(--gold-dark);" />
+              <label for="selectAllUsersCb" style="margin:0; cursor:pointer;">सभी कस्टमर्स एक साथ चुनें (Select All)</label>
+            </div>
+
             <div id="usersControlList"></div>
           </div>
+
+          <!-- Edit Customer Modal -->
+          <div id="editCustomerModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:999; align-items:center; justify-content:center; padding:16px;">
+            <div class="card" style="width:100%; max-width:400px; margin:0;">
+              <h3 class="card-title">✏️ कस्टमर अकाउंट एडिट करें</h3>
+              <input type="hidden" id="editCustUid" />
+              <div class="field-group">
+                <label for="editCustName">पूरा नाम (Name)</label>
+                <input type="text" id="editCustName" />
+              </div>
+              <div class="field-group">
+                <label for="editCustEmail">ईमेल (Profile Email)</label>
+                <input type="email" id="editCustEmail" />
+              </div>
+              <div class="field-group">
+                <label for="editCustPhone">मोबाइल नंबर</label>
+                <input type="tel" id="editCustPhone" />
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
+                <input type="checkbox" id="editCustVerified" style="width:18px; height:18px; accent-color:var(--income);" />
+                <label for="editCustVerified" style="margin:0; font-size:0.86rem; color:var(--text);">✅ Manually Verified मार्क करें</label>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" id="saveCustEditBtn" class="btn-primary">💾 सेव करें</button>
+                <button type="button" id="closeCustEditBtn" class="btn-sm btn-red" style="padding:0 16px; border-radius:15px;">रद्द करें</button>
+              </div>
+            </div>
+          </div>
+
         </div>
 
         <!-- MORE SECTION 4: INCOME & EXPENSE CATEGORIES -->
@@ -1559,10 +1614,12 @@
       collection,
       doc,
       getDoc,
+      getDocs,
       addDoc,
       updateDoc,
       deleteDoc,
       setDoc,
+      writeBatch,
       onSnapshot,
       query,
       where,
@@ -1768,19 +1825,26 @@
       btn.disabled = true;
 
       try {
-        if (isSignupMode) {
-          const cred = await createUserWithEmailAndPassword(auth, email, pass);
-          await setDoc(doc(USERS_COL, cred.user.uid), {
-            uid: cred.user.uid,
-            email,
-            name: name || email.split("@")[0],
-            phone: phone || "",
-            role: "customer",
-            createdAt: serverTimestamp()
-          });
-          await sendEmailVerification(cred.user).catch(() => {});
-          showToast("📧 वेरिफिकेशन लिंक आपकी Gmail पर भेजा गया है!");
-        } else {
+             if (isSignupMode) {
+       const cred = await createUserWithEmailAndPassword(auth, email, pass);
+       const oldSnap = await getDocs(query(USERS_COL, where("email", "==", email)));
+       for (const oldDoc of oldSnap.docs) {
+         if (oldDoc.id !== cred.user.uid) {
+           await deleteDoc(doc(USERS_COL, oldDoc.id)).catch(() => {});
+         }
+       }
+       await setDoc(doc(USERS_COL, cred.user.uid), {
+         uid: cred.user.uid,
+         email,
+         name: name || email.split("@")[0],
+         phone: phone || "",
+         role: "customer",
+         adminVerified: false,
+         createdAt: serverTimestamp()
+       });
+       await sendEmailVerification(cred.user).catch(() => {});
+       showToast("📧 वेरिफिकेशन लिंक आपकी Gmail पर भेजा गया है!");
+   } else {
           await signInWithEmailAndPassword(auth, email, pass);
         }
       } catch (err) {
@@ -1844,14 +1908,19 @@
       const createdTime = new Date(user.metadata?.creationTime || 0).getTime();
       const enforceFrom = new Date("2026-12-13T17:00:00Z").getTime();
 
-      if (!user.emailVerified && createdTime >= enforceFrom) {
-        currentUser = user;
-        $("authScreen").style.display = "none";
-        $("appShell").style.display = "none";
-        $("verifyEmailScreen").style.display = "flex";
-        $("verifyUserEmail").textContent = user.email || "";
-        return;
+            if (!user.emailVerified && createdTime >= enforceFrom) {
+        const preSnap = await getDoc(doc(USERS_COL, user.uid)).catch(() => null);
+        const isManuallyVerified = preSnap?.exists() && preSnap.data().adminVerified === true;
+        if (!isManuallyVerified) {
+          currentUser = user;
+          $("authScreen").style.display = "none";
+          $("appShell").style.display = "none";
+          $("verifyEmailScreen").style.display = "flex";
+          $("verifyUserEmail").textContent = user.email || "";
+          return;
+        }
       }
+
 
       currentUser = user;
       $("authScreen").style.display = "none";
@@ -2409,38 +2478,173 @@
       }
     });
 
+        function updateBulkDeleteUI() {
+      const checked = document.querySelectorAll(".user-select-cb:checked");
+      const btn = $("bulkDeleteUsersBtn");
+      const cnt = $("selectedUsersCount");
+      if (!btn || !cnt) return;
+      cnt.textContent = checked.length;
+      btn.style.display = checked.length > 0 ? "inline-block" : "none";
+    }
+
+    $("userSearchInput")?.addEventListener("input", renderUsersControlList);
+    $("userFilterSelect")?.addEventListener("change", renderUsersControlList);
+
+    $("selectAllUsersCb")?.addEventListener("change", (e) => {
+      document.querySelectorAll(".user-select-cb").forEach((cb) => {
+        cb.checked = e.target.checked;
+      });
+      updateBulkDeleteUI();
+    });
+
+    $("closeCustEditBtn")?.addEventListener("click", () => {
+      $("editCustomerModal").style.display = "none";
+    });
+
+    $("saveCustEditBtn")?.addEventListener("click", async () => {
+      const uid = $("editCustUid").value;
+      const name = $("editCustName").value.trim();
+      const email = $("editCustEmail").value.trim();
+      const phone = $("editCustPhone").value.trim();
+      const adminVerified = $("editCustVerified").checked;
+      if (!uid) return;
+
+      await updateDoc(doc(USERS_COL, uid), {
+        name,
+        email,
+        phone,
+        adminVerified
+      });
+      $("editCustomerModal").style.display = "none";
+      showToast("✅ कस्टमर अकाउंट अपडेट हो गया!");
+    });
+
+    $("bulkDeleteUsersBtn")?.addEventListener("click", async () => {
+      const checked = Array.from(document.querySelectorAll(".user-select-cb:checked"));
+      if (!checked.length) return;
+
+      const emails = checked.map((cb) => cb.dataset.email).filter(Boolean);
+      const ok = confirm(
+        `⚠️ क्या आप इन ${checked.length} fake/testing accounts को डिलीट करना चाहते हैं?\n\n` +
+        `${emails.join("\n")}\n\n` +
+        `नोट: वेबसाइट लिस्ट से हटने के बाद यदि इन्हीं ईमेल से दोबारा नया अकाउंट बनाना हो, तो खुलने वाले Firebase Auth पेज से भी इन्हें Delete कर दें।`
+      );
+      if (!ok) return;
+
+      try {
+        const batch = writeBatch(db);
+        checked.forEach((cb) => {
+          batch.delete(doc(USERS_COL, cb.value));
+        });
+        await batch.commit();
+        if ($("selectAllUsersCb")) $("selectAllUsersCb").checked = false;
+        updateBulkDeleteUI();
+        showToast(`🗑 ${checked.length} अकाउंट डिलीट हो गए!`);
+        window.open("https://console.firebase.google.com/project/surika-s-glam-up/authentication/users", "_blank");
+      } catch (err) {
+        console.error(err);
+        showToast("❌ डिलीट नहीं हो पाया (Firestore Rules जांचें)");
+      }
+    });
+
     function renderUsersControlList() {
       const box = $("usersControlList");
-      if (!allUsers.length) {
+      if (!box) return;
+      if ($("selectAllUsersCb")) $("selectAllUsersCb").checked = false;
+      updateBulkDeleteUI();
+
+      const q = ($("userSearchInput")?.value || "").trim().toLowerCase();
+      const filterMode = $("userFilterSelect")?.value || "all";
+
+      const filteredUsers = allUsers.filter((u) => {
+        const isSuper = u.uid === superAdminUid;
+        const isAdm = isSuper || u.role === "admin";
+        const isVer = isAdm || u.adminVerified === true;
+
+        const matchesSearch = !q ||
+          String(u.name || "").toLowerCase().includes(q) ||
+          String(u.email || "").toLowerCase().includes(q) ||
+          String(u.phone || "").toLowerCase().includes(q);
+
+        if (!matchesSearch) return false;
+        if (filterMode === "unverified") return !isVer;
+        if (filterMode === "verified") return isVer && !isAdm;
+        if (filterMode === "admins") return isAdm;
+        return true;
+      });
+
+      if (!filteredUsers.length) {
         box.innerHTML = `<div class="empty-state">कोई यूज़र नहीं मिला।</div>`;
         return;
       }
 
-      box.innerHTML = allUsers.map((u) => {
+      box.innerHTML = filteredUsers.map((u) => {
         const isSuper = u.uid === superAdminUid;
         const isAdm = isSuper || u.role === "admin";
+        const isVer = u.adminVerified === true;
+
         return `
-          <div class="user-row">
+          <div class="user-row" style="align-items:flex-start;">
+            <div style="padding-top:4px;">
+              ${isSuper
+                ? `👑`
+                : `<input type="checkbox" class="user-select-cb" value="${escapeHTML(u.uid)}" data-email="${escapeHTML(u.email || "")}" style="width:17px; height:17px; accent-color:var(--gold-dark);" />`
+              }
+            </div>
             <div style="min-width:0; flex:1;">
               <strong style="font-size:0.9rem; display:block; overflow:hidden; text-overflow:ellipsis;">
-                ${escapeHTML(u.name || "User")} ${isSuper ? "👑" : ""}
+                ${escapeHTML(u.name || "User")}
+                ${isVer && !isAdm ? `<span style="color:var(--income); font-size:0.75rem;">✅ Verified</span>` : ""}
               </strong>
               <span style="font-size:0.76rem; color:var(--text-muted); display:block; overflow:hidden; text-overflow:ellipsis;">
-                ${escapeHTML(u.email)} ${u.phone ? "• " + escapeHTML(u.phone) : ""}
+                ${escapeHTML(u.email)}${u.phone ? "• " + escapeHTML(u.phone) : ""}
               </span>
-            </div>
-            <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
-              ${u.email ? `<button type="button" class="btn-sm btn-gold" data-reset-email="${escapeHTML(u.email)}">🔑 Reset</button>` : ""}
-              ${isSuper
-                ? `<span class="status-badge st-completed">Super Admin</span>`
-                : isAdm
-                  ? `<button type="button" class="btn-sm btn-red" data-uid="${escapeHTML(u.uid)}" data-make="customer">Admin हटाएं</button>`
-                  : `<button type="button" class="btn-sm btn-green" data-uid="${escapeHTML(u.uid)}" data-make="admin">Admin बनाएं</button>`
-              }
+                            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:7px;">
+                ${!isSuper ? `<button type="button" class="btn-sm btn-gold" data-edit-user="${escapeHTML(u.uid)}">✏️ Edit</button>` : ""}
+                ${!isAdm ? `
+                  <button type="button" class="btn-sm ${isVer ? "btn-red" : "btn-green"}" data-verify-uid="${escapeHTML(u.uid)}" data-verify-val="${!isVer}">
+                    ${isVer ? "Unverify" : "✅ Verify"}
+                  </button>
+                ` : ""}
+                ${u.email ? `<button type="button" class="btn-sm btn-gold" data-reset-email="${escapeHTML(u.email)}">🔑 Pass Reset</button>` : ""}
+                ${isSuper
+                  ? `<span class="status-badge st-completed">Super Admin</span>`
+                  : isAdm
+                    ? `<button type="button" class="btn-sm btn-red" data-uid="${escapeHTML(u.uid)}" data-make="customer">Admin हटाएं</button>`
+                    : `<button type="button" class="btn-sm btn-green" data-uid="${escapeHTML(u.uid)}" data-make="admin">Admin बनाएं</button>`
+                }
+                ${!isSuper ? `<button type="button" class="btn-sm btn-red" data-del-uid="${escapeHTML(u.uid)}" data-del-email="${escapeHTML(u.email || "")}">🗑 Delete</button>` : ""}
+              </div>
             </div>
           </div>
         `;
       }).join("");
+
+      box.querySelectorAll(".user-select-cb").forEach((cb) => {
+        cb.addEventListener("change", updateBulkDeleteUI);
+      });
+
+      box.querySelectorAll("button[data-edit-user]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = allUsers.find((x) => x.uid === btn.dataset.editUser);
+          if (!target) return;
+          $("editCustUid").value = target.uid;
+          $("editCustName").value = target.name || "";
+          $("editCustEmail").value = target.email || "";
+          $("editCustPhone").value = target.phone || "";
+          $("editCustVerified").checked = target.adminVerified === true;
+          $("editCustomerModal").style.display = "flex";
+        });
+      });
+
+      box.querySelectorAll("button[data-verify-uid]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const uid = btn.dataset.verifyUid;
+          const val = btn.dataset.verifyVal === "true";
+          await updateDoc(doc(USERS_COL, uid), { adminVerified: val });
+          showToast(val ? "✅ कस्टमर Manually Verify हो गया" : "⏳ Unverified कर दिया गया");
+        });
+      });
 
       box.querySelectorAll("button[data-reset-email]").forEach((btn) => {
         btn.addEventListener("click", async () => {
@@ -2462,6 +2666,27 @@
 
           await updateDoc(doc(USERS_COL, targetUid), { role: newRole });
           showToast(newRole === "admin" ? "👑 नया Admin बना दिया गया" : "✅ सामान्य कस्टमर कर दिया गया");
+        });
+      });
+
+      box.querySelectorAll("button[data-del-uid]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const uid = btn.dataset.delUid;
+          const email = btn.dataset.delEmail;
+          const ok = confirm(
+            `⚠️ क्या आप ${email} का अकाउंट डिलीट करना चाहते हैं?\n\n` +
+            `वेबसाइट लिस्ट से हटने के बाद यदि इसी ईमेल से दोबारा नया अकाउंट बनाना हो, तो खुलने वाले Firebase Auth पेज से भी इसे Delete कर दें।`
+          );
+          if (!ok) return;
+
+          try {
+            await deleteDoc(doc(USERS_COL, uid));
+            showToast("🗑 यूज़र डिलीट हो गया! Auth पेज से भी ईमेल फ्री करें");
+            window.open("https://console.firebase.google.com/project/surika-s-glam-up/authentication/users", "_blank");
+          } catch (err) {
+            console.error(err);
+            showToast("❌ डिलीट नहीं हो पाया (Firestore Rules जांचें)");
+          }
         });
       });
     }
