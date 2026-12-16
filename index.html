@@ -77,6 +77,7 @@
       --warn-bg: rgba(217, 119, 6, 0.14);
       --purple: #c084fc;
       --purple-bg: rgba(168, 85, 247, 0.16);
+      --purple-grad: linear-gradient(135deg, #581c87 0%, #7e22ce 100%);
       --shadow: 0 8px 24px rgba(24, 19, 13, 0.07);
       --radius: 18px;
       --safe-top: env(safe-area-inset-top, 0px);
@@ -514,6 +515,12 @@
 
     .stat-card.income { background: var(--income-grad); }
     .stat-card.expense { background: var(--expense-grad); }
+    .stat-card.artist-share {
+      background: var(--purple-grad);
+      color: #ffffff;
+      grid-column: 1 / -1;
+      cursor: pointer;
+    }
     .stat-card.profit {
       background: var(--gold-grad);
       color: #181511;
@@ -1565,7 +1572,7 @@
     <main class="container">
 
       <!-- ============================================================
-           ADMIN TAB 1: DASHBOARD (NET STUDIO INCOME + QUICK ARTIST SEARCH)
+           ADMIN TAB 1: CLEAN & COMPACT DASHBOARD
            ============================================================ -->
       <section id="view-dashboard" class="tab-view">
         <div class="card" style="padding: 12px 15px;">
@@ -1577,12 +1584,22 @@
           <div class="stat-card income">
             <div class="stat-label">💰 Net Studio Income</div>
             <div class="stat-value" id="statIncome">₹0</div>
-            <div style="font-size:0.68rem; opacity:0.88;">Artist commission excluded</div>
+            <div style="font-size:0.68rem; opacity:0.88;">Commission excluded</div>
           </div>
           <div class="stat-card expense">
             <div class="stat-label">🧾 Total Expense</div>
             <div class="stat-value" id="statExpense">₹0</div>
             <div style="font-size:0.68rem; opacity:0.88;">Operating costs</div>
+          </div>
+          <div class="stat-card artist-share" id="dashArtistShareCard">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div class="stat-label">💄 Artist Bookings (Studio Net Share)</div>
+                <div class="stat-value" style="font-size:1.35rem;" id="statArtistShare">₹0</div>
+                <div style="font-size:0.7rem; opacity:0.9;" id="statArtistSubtext">0 Completed • Tap to manage payouts →</div>
+              </div>
+              <div style="font-size:1.8rem;">💄</div>
+            </div>
           </div>
           <div class="stat-card profit" id="netCard">
             <div class="stat-label" id="netLabel">✨ Net Studio Profit</div>
@@ -1596,25 +1613,6 @@
             <span class="today-pill in" id="todayIncome">Income: ₹0</span>
             <span class="today-pill ex" id="todayExpense">Expense: ₹0</span>
           </div>
-        </div>
-
-        <!-- Quick Artist Search & Commission Control on Dashboard -->
-        <div class="card">
-          <h3 class="card-title">
-            <span>💄 Quick Artist Search & Commission</span>
-            <button type="button" class="btn-sm btn-purple" id="dashOpenArtistLedgerBtn">Payouts Ledger →</button>
-          </h3>
-          <input type="search" id="dashArtistQuickSearch" placeholder="🔍 Search Artist by Name, Email, or Phone..." style="padding:10px 12px; font-size:0.88rem;" />
-          <div id="dashArtistQuickResults"></div>
-        </div>
-
-        <!-- Separate Artist Bookings & Payouts Box on Dashboard -->
-        <div class="card">
-          <h3 class="card-title">
-            <span>📋 Recent Artist Bookings & Settlements</span>
-            <span style="font-size:0.75rem; color:var(--purple); font-weight:700;" id="dashArtistSummaryPill">0 Completed</span>
-          </h3>
-          <div id="dashArtistBookingsPreview"></div>
         </div>
 
         <!-- Daily Breakdown Card (1 Week / 1 Month Toggle) -->
@@ -1726,7 +1724,6 @@
               📄 Download Categorized PDF Statement
             </div>
 
-            <!-- PDF Category Selector: All Dashboard vs Artist Report -->
             <div class="field-group" style="margin-bottom: 8px;">
               <label style="font-size: 11px; color: #aaa;">Report Category:</label>
               <select id="pdfReportCategory" onchange="togglePdfCategoryInputs()" style="padding: 10px; border-radius: 8px; background: #1a1a1a; color: #fff; border: 1px solid #444;">
@@ -1735,7 +1732,6 @@
               </select>
             </div>
 
-            <!-- Specific Artist Filter (Shown when Artist PDF is chosen) -->
             <div id="pdfArtistFilterBox" style="display: none; margin-bottom: 8px;">
               <label style="font-size: 11px; color: #aaa;">Select Artist Partner:</label>
               <select id="pdfArtistSelect" style="padding: 10px; border-radius: 8px; background: #1a1a1a; color: #fff; border: 1px solid #444;">
@@ -1789,7 +1785,6 @@
             <button type="button" id="markAllReadBtn" class="btn-sm btn-gold">Mark All Read</button>
           </h3>
 
-          <!-- Separate Filter Tabs for Direct Studio vs Artist Bookings -->
           <div class="bk-segment-tabs" id="adminBookingSegmentTabs">
             <button type="button" class="bk-seg-btn active" data-bk-seg="all">All Bookings</button>
             <button type="button" class="bk-seg-btn" data-bk-seg="studio">🏢 Direct Studio</button>
@@ -1936,20 +1931,23 @@
           <button type="button" class="more-sub-btn" data-more="cats">📂 Categories</button>
         </div>
 
-        <!-- MORE SECTION 0: DEDICATED ARTIST SEARCH, COMMISSION & PAYOUTS -->
+        <!-- MORE SECTION 0: SEARCH-FIRST ARTIST COMMISSION & SETTLEMENT LEDGER -->
         <div id="more-panel-artists" class="more-panel">
-          <!-- Search Artist & Set Commission % -->
+          <!-- Search Artist or Toggle All Artists -->
           <div class="card">
-            <h3 class="card-title">🔍 Search Artist & Set Commission (%)</h3>
+            <h3 class="card-title">
+              <span>🔍 Artist Search & Commission (%)</span>
+              <button type="button" id="toggleAllArtistsBtn" class="btn-sm btn-purple">Show All</button>
+            </h3>
             <input type="search" id="moreArtistSearchInput" placeholder="Search Artist by Name, Email, or Phone..." style="padding:10px 12px; font-size:0.88rem;" />
             <div id="moreArtistCommissionList"></div>
           </div>
 
           <!-- Transparent Artist Bookings & Settlement Ledger -->
           <div class="card">
-            <h3 class="card-title">💄 Artist Bookings, Commission & Settlement</h3>
+            <h3 class="card-title">💄 Artist Bookings & Payout Settlements</h3>
             <div class="field-group" style="margin-bottom:10px;">
-              <label for="adminArtistFilterSelect">Filter by Artist Partner</label>
+              <label for="adminArtistFilterSelect">Filter Bookings by Artist</label>
               <select id="adminArtistFilterSelect">
                 <option value="all">All Artist Partners</option>
               </select>
@@ -2611,6 +2609,7 @@
     let selectedLookCategory = "All";
     let selectedVenueType = "studio";
     let adminBookingSegment = "all";
+    let showAllArtistsInMore = false;
     let dailyWindowDays = 7;
     let currentEntryType = "income";
     let isSignupMode = false;
@@ -3129,7 +3128,7 @@
         p.style.display = (p.id === `more-panel-${target}`) ? "block" : "none";
       });
       if (target === "artists") {
-        renderQuickArtistCommLists();
+        renderMoreArtistSearchList();
         renderAdminArtistPayoutsDashboard();
       }
     }
@@ -3138,7 +3137,7 @@
       btn.addEventListener("click", () => openMoreSubtab(btn.dataset.more));
     });
 
-    $("dashOpenArtistLedgerBtn")?.addEventListener("click", () => openMoreSubtab("artists"));
+    $("dashArtistShareCard")?.addEventListener("click", () => openMoreSubtab("artists"));
 
     /* ============================================================
        ARTIST PARTNER FUNCTIONS (BOOKINGS + CASH LEDGER + PROFILE)
@@ -3313,129 +3312,75 @@
     });
 
     /* ============================================================
-       ADMIN QUICK ARTIST SEARCH, COMMISSION & PAYOUTS DASHBOARD
+       MORE -> ARTISTS: SEARCH-FIRST + "SHOW ALL" TOGGLE & SETTLEMENT LEDGER
        ============================================================ */
-    function renderQuickArtistCommLists() {
-      const artistsList = allUsers.filter((u) => u.role === "artist");
+    $("toggleAllArtistsBtn")?.addEventListener("click", () => {
+      showAllArtistsInMore = !showAllArtistsInMore;
+      const btn = $("toggleAllArtistsBtn");
+      if (btn) btn.textContent = showAllArtistsInMore ? "Hide All" : "Show All";
+      renderMoreArtistSearchList();
+    });
 
-      // 1. Dashboard Quick Search Widget
-      const dashBox = $("dashArtistQuickResults");
-      const dashQuery = ($("dashArtistQuickSearch")?.value || "").trim().toLowerCase();
-      if (dashBox) {
-        if (!artistsList.length) {
-          dashBox.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); margin-top:8px;">No Artist Partners added yet. Assign artists in More → Admin.</div>`;
-        } else {
-          const matched = artistsList.filter((a) =>
-            !dashQuery ||
-            String(a.name || "").toLowerCase().includes(dashQuery) ||
-            String(a.email || "").toLowerCase().includes(dashQuery) ||
-            String(a.phone || "").toLowerCase().includes(dashQuery)
-          ).slice(0, dashQuery ? 10 : 3);
+    $("moreArtistSearchInput")?.addEventListener("input", renderMoreArtistSearchList);
 
-          dashBox.innerHTML = matched.length ? matched.map((a) => {
-            const pct = getEffectiveArtistCommPct(a);
-            const doneCnt = bookings.filter((b) => b.status === "completed" && b.completedByUid === a.uid).length;
-            return `
-              <div class="artist-quick-item">
-                <div style="min-width:0; flex:1;">
-                  <strong style="font-size:0.88rem; display:block; overflow:hidden; text-overflow:ellipsis;">💄 ${escapeHTML(a.name || "Artist")}</strong>
-                  <span style="font-size:0.72rem; color:var(--text-muted); display:block; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(a.email)} • ${doneCnt} Completed</span>
-                </div>
-                <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-                  <input type="number" id="dashComm_${escapeHTML(a.uid)}" value="${pct}" min="0" max="100" style="width:64px; padding:6px 8px; font-size:0.84rem; border-radius:10px; text-align:center;" />
-                  <button type="button" class="btn-sm btn-gold" data-quick-comm-uid="${escapeHTML(a.uid)}" data-quick-src="dashComm_">Save %</button>
-                </div>
-              </div>
-            `;
-          }).join("") : `<div style="font-size:0.8rem; color:var(--text-muted); margin-top:8px;">No matching artist found.</div>`;
-        }
-      }
-
-      // 2. More -> Artists Tab Full Searchable List
+    function renderMoreArtistSearchList() {
       const moreBox = $("moreArtistCommissionList");
+      if (!moreBox) return;
+
+      const artistsList = allUsers.filter((u) => u.role === "artist");
       const moreQuery = ($("moreArtistSearchInput")?.value || "").trim().toLowerCase();
-      if (moreBox) {
-        if (!artistsList.length) {
-          moreBox.innerHTML = `<div class="empty-state" style="padding:12px;">No Artist Partners found. Promote any user to Artist in the Admin subtab.</div>`;
-        } else {
-          const matchedMore = artistsList.filter((a) =>
-            !moreQuery ||
-            String(a.name || "").toLowerCase().includes(moreQuery) ||
-            String(a.email || "").toLowerCase().includes(moreQuery) ||
-            String(a.phone || "").toLowerCase().includes(moreQuery)
-          );
 
-          moreBox.innerHTML = matchedMore.length ? matchedMore.map((a) => {
-            const pct = getEffectiveArtistCommPct(a);
-            const doneCnt = bookings.filter((b) => b.status === "completed" && b.completedByUid === a.uid).length;
-            return `
-              <div class="artist-quick-item">
-                <div style="min-width:0; flex:1;">
-                  <strong style="font-size:0.9rem; display:block; overflow:hidden; text-overflow:ellipsis;">💄 ${escapeHTML(a.name || "Artist")}</strong>
-                  <span style="font-size:0.74rem; color:var(--text-muted); display:block; overflow:hidden; text-overflow:ellipsis;">
-                    ${escapeHTML(a.email)}${a.phone ? " • " + escapeHTML(a.phone) : ""} • ${doneCnt} Bookings
-                  </span>
-                </div>
-                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                  <input type="number" id="moreComm_${escapeHTML(a.uid)}" value="${pct}" min="0" max="100" style="width:68px; padding:7px 8px; font-size:0.86rem; border-radius:10px; text-align:center;" />
-                  <button type="button" class="btn-sm btn-gold" data-quick-comm-uid="${escapeHTML(a.uid)}" data-quick-src="moreComm_">Save %</button>
-                </div>
-              </div>
-            `;
-          }).join("") : `<div class="empty-state" style="padding:12px;">No artist matches "${escapeHTML(moreQuery)}".</div>`;
-        }
-      }
-
-      document.querySelectorAll("button[data-quick-comm-uid]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const uid = btn.dataset.quickCommUid;
-          const prefix = btn.dataset.quickSrc;
-          const inp = document.getElementById(prefix + uid);
-          const pct = Math.min(100, Math.max(0, Number(inp?.value) || 0));
-          await updateDoc(doc(USERS_COL, uid), { commissionPct: pct });
-          showToast(`💰 Artist Commission updated to ${pct}%!`);
-        });
-      });
-    }
-
-    $("dashArtistQuickSearch")?.addEventListener("input", renderQuickArtistCommLists);
-    $("moreArtistSearchInput")?.addEventListener("input", renderQuickArtistCommLists);
-
-    function renderDashboardArtistPreview() {
-      const box = $("dashArtistBookingsPreview");
-      const pill = $("dashArtistSummaryPill");
-      if (!box) return;
-
-      const artistBks = bookings.filter((b) =>
-        b.completedByRole === "artist" || b.status === "completed" && b.completedByUid && b.completedByUid !== superAdminUid
-      );
-      if (pill) pill.textContent = `${artistBks.length} Completed`;
-
-      if (!artistBks.length) {
-        box.innerHTML = `<div class="empty-state" style="padding:12px;">No artist-completed bookings yet.</div>`;
+      if (!artistsList.length) {
+        moreBox.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted); margin-top:8px;">No Artist Partners added yet. Promote users to Artist in More → Admin.</div>`;
         return;
       }
 
-      box.innerHTML = artistBks.slice(0, 3).map((b) => {
-        const gross = Number(b.price) || 0;
-        const pct = Number(b.artistCommissionPct) || 0;
-        const cAmt = Number(b.artistCommissionAmt) || 0;
-        const sNet = Math.max(0, gross - cAmt);
-        const isSettled = b.artistPayoutStatus === "paid";
-        const cMode = b.paymentCollectedBy === "artist" ? "💵 Artist Cash" : "🏦 Studio Paid";
+      // Only display results if user typed a search query OR toggled "Show All"
+      if (!moreQuery && !showAllArtistsInMore) {
+        moreBox.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); margin-top:8px;">Type an Artist's name or email above to set commission %, or tap <strong>Show All</strong> (${artistsList.length} total).</div>`;
+        return;
+      }
 
+      const matchedMore = artistsList.filter((a) =>
+        !moreQuery ||
+        String(a.name || "").toLowerCase().includes(moreQuery) ||
+        String(a.email || "").toLowerCase().includes(moreQuery) ||
+        String(a.phone || "").toLowerCase().includes(moreQuery)
+      );
+
+      if (!matchedMore.length) {
+        moreBox.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted); margin-top:8px;">No artist matches "${escapeHTML(moreQuery)}".</div>`;
+        return;
+      }
+
+      moreBox.innerHTML = matchedMore.map((a) => {
+        const pct = getEffectiveArtistCommPct(a);
+        const doneCnt = bookings.filter((b) => b.status === "completed" && b.completedByUid === a.uid).length;
         return `
-          <div class="booking-card" style="margin-bottom:8px; padding:11px; border-left:4px solid ${isSettled ? "var(--income)" : "var(--purple)"};">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-              <strong style="font-size:0.88rem;">${escapeHTML(b.serviceName)} • ${formatINR(gross)}</strong>
-              <span class="status-badge ${isSettled ? "st-confirmed" : "st-pending"}">${isSettled ? "Settled" : "Pending"}</span>
+          <div class="artist-quick-item">
+            <div style="min-width:0; flex:1;">
+              <strong style="font-size:0.9rem; display:block; overflow:hidden; text-overflow:ellipsis;">💄 ${escapeHTML(a.name || "Artist")}</strong>
+              <span style="font-size:0.74rem; color:var(--text-muted); display:block; overflow:hidden; text-overflow:ellipsis;">
+                ${escapeHTML(a.email)}${a.phone ? " • " + escapeHTML(a.phone) : ""} • ${doneCnt} Bookings
+              </span>
             </div>
-            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:3px;">
-              💄 Artist: <strong>${escapeHTML(b.completedByName || "Partner")}</strong> (${pct}%: ${formatINR(cAmt)}) • Studio Net: <strong style="color:var(--income);">${formatINR(sNet)}</strong> • ${cMode}
+            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+              <input type="number" id="moreComm_${escapeHTML(a.uid)}" value="${pct}" min="0" max="100" style="width:68px; padding:7px 8px; font-size:0.86rem; border-radius:10px; text-align:center;" />
+              <button type="button" class="btn-sm btn-gold" data-quick-comm-uid="${escapeHTML(a.uid)}">Save %</button>
             </div>
           </div>
         `;
       }).join("");
+
+      moreBox.querySelectorAll("button[data-quick-comm-uid]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const uid = btn.dataset.quickCommUid;
+          const inp = document.getElementById("moreComm_" + uid);
+          const pct = Math.min(100, Math.max(0, Number(inp?.value) || 0));
+          await updateDoc(doc(USERS_COL, uid), { commissionPct: pct });
+          showToast(`💰 Artist Commission saved as ${pct}%!`);
+        });
+      });
     }
 
     $("adminArtistFilterSelect")?.addEventListener("change", renderAdminArtistPayoutsDashboard);
@@ -3744,8 +3689,8 @@
           showToast(`🔔 New Booking: ${newArrived.customerName}`);
         }
 
+        renderDashboard();
         renderAdminBookings();
-        renderDashboardArtistPreview();
         renderAdminArtistPayoutsDashboard();
       }));
 
@@ -3762,7 +3707,7 @@
         snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
         allUsers = list;
         renderUsersControlList();
-        renderQuickArtistCommLists();
+        renderMoreArtistSearchList();
         renderAdminArtistPayoutsDashboard();
         populatePdfArtistDropdown();
       }));
@@ -3853,7 +3798,6 @@
         artistPayoutStatus: isArt ? "unpaid" : "na"
       });
 
-      // Add ONLY Studio's Net Income (Commission excluded) to Dashboard Ledger
       await addDoc(ENTRIES_COL, {
         type: "income",
         amount: studioNetAmt,
@@ -5288,7 +5232,7 @@
     }
 
     /* ============================================================
-       ACCOUNTING, DASHBOARD & DUAL-CATEGORY PDF EXPORT
+       ACCOUNTING, COMPACT DASHBOARD & DUAL-CATEGORY PDF EXPORT
        ============================================================ */
     function setEntryType(type) {
       currentEntryType = type;
@@ -5344,6 +5288,7 @@
       const today = getTodayStr();
 
       let monthInc = 0, monthExp = 0, todayInc = 0, todayExp = 0;
+      let monthArtistNetShare = 0, monthArtistBkCount = 0;
       const expByCat = {}, incByCat = {};
       const yrMonthlyInc = new Array(12).fill(0);
       const yrMonthlyExp = new Array(12).fill(0);
@@ -5360,6 +5305,10 @@
           if (item.type === "income") {
             monthInc += amt;
             incByCat[item.category] = (incByCat[item.category] || 0) + amt;
+            if (item.sourceType === "artist_booking" || String(item.note || "").startsWith("Artist Booking")) {
+              monthArtistNetShare += amt;
+              monthArtistBkCount += 1;
+            }
           } else {
             monthExp += amt;
             expByCat[item.category] = (expByCat[item.category] || 0) + amt;
@@ -5376,6 +5325,9 @@
 
       $("statIncome").textContent = formatINR(monthInc);
       $("statExpense").textContent = formatINR(monthExp);
+      if ($("statArtistShare")) $("statArtistShare").textContent = formatINR(monthArtistNetShare);
+      if ($("statArtistSubtext")) $("statArtistSubtext").textContent = `${monthArtistBkCount} Artist Bookings this month • Tap to manage payouts →`;
+
       const net = monthInc - monthExp;
       const netCard = $("netCard");
       if (net >= 0) {
@@ -5650,7 +5602,7 @@
 
         const logoData = await getLogoDataUrl();
         const { jsPDF } = window.jspdf;
-        const pdfDoc = new jsPDF('l'); // Landscape for detailed 9-column Artist statement
+        const pdfDoc = new jsPDF('l');
 
         pdfDoc.setFillColor(25, 25, 25);
         pdfDoc.rect(0, 0, 297, 30, 'F');
@@ -5877,7 +5829,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=13").then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=14").then((reg) => reg.update()).catch(() => {});
       });
     }
   </script>
