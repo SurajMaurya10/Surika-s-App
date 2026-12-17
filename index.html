@@ -2173,11 +2173,16 @@
         <div class="cust-hero-banner" style="margin-bottom:12px;">
           <span class="cust-hero-badge">👛 Artist Live Wallet</span>
           <h2 class="cust-hero-title" style="font-size:1.45rem;">Commission Rate: <span id="artMyCommPct">40%</span></h2>
-          <p class="cust-hero-sub" style="margin-bottom:0;" id="artNetSettlementBanner">Checking wallet balance...</p>
+          <p class="cust-hero-sub" style="margin-bottom:0;" id="artNetSettlementBanner">Total Income: ₹0 (0 Completed)</p>
         </div>
 
         <div class="card">
-          <h3 class="card-title">💼 Wallet Balance</h3>
+          <h3 class="card-title">
+            <span>💼 Wallet Balance</span>
+            <button type="button" id="downloadMyArtistPdfBtn" class="btn-sm btn-rose-gold" onclick="downloadMyArtistEarningsPDF()">
+              📄 Download My Earnings PDF
+            </button>
+          </h3>
           <div class="wallet-bal-box zero" id="artistWalletBox">
             <div style="font-size:0.78rem; color:var(--text-muted);" id="artistWalletStatusLabel">Current Net Wallet Balance</div>
             <div class="wallet-bal-num zero" id="artistWalletBalanceNum">₹0</div>
@@ -4128,6 +4133,7 @@
       );
       const myUtrList = walletPayments.filter((w) => w.artistUid === artistUid);
 
+      let totalEarned = 0;
       let pendingFromStudio = 0;
       let dueToStudio = 0;
       let approvedUtrPaidToStudio = 0;
@@ -4139,6 +4145,7 @@
         const collectedBy = b.paymentCollectedBy || "studio";
         const isSettled = b.artistPayoutStatus === "paid";
 
+        totalEarned += cAmt;
         if (!isSettled) {
           if (collectedBy === "artist") dueToStudio += sShare;
           else pendingFromStudio += cAmt;
@@ -4157,6 +4164,7 @@
       return {
         myCompleted,
         myUtrList,
+        totalEarned,
         pendingFromStudio,
         dueToStudio: effectiveDueToStudio,
         netWalletBalance
@@ -4171,8 +4179,13 @@
       const commPct = getEffectiveArtistCommPct(currentUserProfile);
       if ($("artMyCommPct")) $("artMyCommPct").textContent = `${commPct}%`;
 
-      const { myCompleted, myUtrList, pendingFromStudio, dueToStudio, netWalletBalance } =
+      const { myCompleted, myUtrList, totalEarned, pendingFromStudio, dueToStudio, netWalletBalance } =
         computeArtistWalletMetrics(currentUser.uid, commPct);
+
+      const banner = $("artNetSettlementBanner");
+      if (banner) {
+        banner.innerHTML = `Total Income: <strong style="color:var(--gold-light); font-size:1.05rem;">${formatINR(totalEarned)}</strong> <span style="opacity:0.85;">(${myCompleted.length} Completed)</span>`;
+      }
 
       if ($("artPendingFromStudio")) $("artPendingFromStudio").textContent = formatINR(pendingFromStudio);
       if ($("artDueToStudio")) $("artDueToStudio").textContent = formatINR(dueToStudio);
@@ -4182,7 +4195,6 @@
       const balLbl = $("artistWalletStatusLabel");
       const balExp = $("artistWalletExplainText");
       const payWrap = $("artistPayDueActionWrap");
-      const banner = $("artNetSettlementBanner");
 
       if (balBox && balNum && balLbl && balExp) {
         if (netWalletBalance > 0) {
@@ -4192,7 +4204,6 @@
           balNum.textContent = `+${formatINR(netWalletBalance)}`;
           balExp.textContent = `Studio owes you ${formatINR(netWalletBalance)}. Once Admin settles, it updates automatically.`;
           if (payWrap) payWrap.style.display = "none";
-          if (banner) banner.innerHTML = `Wallet: <strong style="color:#4ade80;">+${formatINR(netWalletBalance)}</strong> (Receivable from Studio)`;
         } else if (netWalletBalance < 0) {
           const absDue = Math.abs(netWalletBalance);
           balBox.className = "wallet-bal-box minus";
@@ -4214,7 +4225,6 @@
               $("artistDirectUpiLinkBtn").style.display = "none";
             }
           }
-          if (banner) banner.innerHTML = `Wallet: <strong style="color:#FF75A0;">−${formatINR(absDue)}</strong> (Payable to Studio)`;
         } else {
           balBox.className = "wallet-bal-box zero";
           balNum.className = "wallet-bal-num zero";
@@ -4222,7 +4232,6 @@
           balNum.textContent = "₹0";
           balExp.textContent = "No pending dues either way.";
           if (payWrap) payWrap.style.display = "none";
-          if (banner) banner.textContent = "Wallet: ₹0 (All Settled)";
         }
       }
 
@@ -7116,6 +7125,94 @@
       pdfDoc.autoTable({ startY: 55, head: [['#', 'Date', 'Type', 'Category / Transparent Note', 'Mode', 'Net Amount']], body: tableRows, theme: 'grid', headStyles: { fillColor: [23, 20, 26], textColor: [212, 175, 55] }, styles: { fontSize: 8.5, overflow: 'linebreak', cellPadding: 2.5 } });
       pdfDoc.save(`Surikas_Studio_Statement_${rangeLabel.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`);
       showToast("📄 Studio Statement PDF downloaded!");
+    };
+
+    window.downloadMyArtistEarningsPDF = async function () {
+      if (!currentUser || currentRole !== "artist") return;
+      const commPct = getEffectiveArtistCommPct(currentUserProfile);
+      const artistName = (currentUserProfile?.name || (currentUser.email || "Artist").split("@")[0]).trim();
+      const { myCompleted, totalEarned, pendingFromStudio, dueToStudio, netWalletBalance } =
+        computeArtistWalletMetrics(currentUser.uid, commPct);
+
+      if (!myCompleted.length) {
+        showToast("No completed bookings found to generate PDF!");
+        return;
+      }
+
+      const cleanPdfText = (str) => String(str || "").replace(/[^\x20-\x7E]/g, "").replace(/\s+/g, " ").trim();
+      const getLogoDataUrl = () => new Promise((resolve) => {
+        const headerImg = document.querySelector(".header-logo");
+        const logoSrc = (headerImg && headerImg.src) ? headerImg.src : "icon-192.png";
+        const img = new Image();
+        img.crossOrigin = "Anonymous";
+        img.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = 200; canvas.height = 200;
+            const ctx = canvas.getContext("2d");
+            ctx.beginPath(); ctx.arc(100, 100, 100, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+            ctx.drawImage(img, 0, 0, 200, 200);
+            resolve(canvas.toDataURL("image/png"));
+          } catch (e) { resolve(null); }
+        };
+        img.onerror = () => resolve(null);
+        img.src = logoSrc;
+      });
+
+      const rows = myCompleted.map((b, idx) => {
+        const bill = Math.round(Number(b.price) || 0);
+        const pct = Number(b.artistCommissionPct ?? commPct);
+        const cAmt = Math.round(Number(b.artistCommissionAmt) || Math.round(bill * (pct / 100)));
+        const sNet = Math.max(0, bill - cAmt);
+        const collectedBy = b.paymentCollectedBy === "artist" ? "Artist Cash" : "Studio Paid";
+        const st = b.artistPayoutStatus === "paid" ? "Settled" : "Pending";
+        return [
+          idx + 1,
+          b.date || "-",
+          `${cleanPdfText(b.serviceName)} (${cleanPdfText(b.customerName)})`,
+          `Rs.${bill}`,
+          `${pct}% / Rs.${cAmt}`,
+          `Rs.${sNet}`,
+          collectedBy,
+          st
+        ];
+      });
+
+      const logoData = await getLogoDataUrl();
+      const { jsPDF } = window.jspdf;
+      const pdfDoc = new jsPDF("l");
+      pdfDoc.setFillColor(11, 11, 15);
+      pdfDoc.rect(0, 0, 297, 30, "F");
+      let startX = 14;
+      if (logoData) { pdfDoc.addImage(logoData, "PNG", 12, 4, 22, 22); startX = 38; }
+
+      pdfDoc.setTextColor(212, 175, 55);
+      pdfDoc.setFontSize(16);
+      pdfDoc.text(`Surika's Glam Up - My Earnings Statement (${cleanPdfText(artistName)})`, startX, 14);
+      pdfDoc.setTextColor(232, 232, 232);
+      pdfDoc.setFontSize(9.5);
+      pdfDoc.text(`Generated: ${new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}   |   Commission Rate: ${commPct}%`, startX, 23);
+
+      pdfDoc.setTextColor(0, 0, 0);
+      pdfDoc.setFontSize(11);
+      pdfDoc.text(`Total Commission Income: Rs. ${Math.round(totalEarned)}`, 14, 40);
+      pdfDoc.text(`Studio Owes You (+): Rs. ${Math.round(pendingFromStudio)}`, 105, 40);
+      pdfDoc.text(`You Owe Studio (-): Rs. ${Math.round(dueToStudio)}`, 190, 40);
+      pdfDoc.setFontSize(9.5);
+      pdfDoc.setTextColor(80, 80, 80);
+      pdfDoc.text(`Net Wallet Balance: Rs. ${Math.round(netWalletBalance)}   |   Completed Bookings: ${myCompleted.length}`, 14, 47);
+
+      pdfDoc.autoTable({
+        startY: 52,
+        head: [["#", "Date", "Service & Customer", "Gross Bill", "Your Comm", "Studio Share", "Collected By", "Status"]],
+        body: rows,
+        theme: "grid",
+        headStyles: { fillColor: [23, 20, 26], textColor: [212, 175, 55] },
+        styles: { fontSize: 8.5, cellPadding: 2.4 }
+      });
+
+      pdfDoc.save(`My_Earnings_${cleanPdfText(artistName).replace(/[^a-zA-Z0-9]/g, "_")}.pdf`);
+      showToast("📄 Earnings PDF downloaded!");
     };
 
     function renderCategoriesTab() {
