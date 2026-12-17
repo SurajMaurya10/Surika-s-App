@@ -860,6 +860,13 @@
       font-size: 1.45rem;
       box-shadow: var(--shadow);
       transition: all 0.18s ease;
+      overflow: hidden;
+    }
+    .occ-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
     }
     .occ-item.active .occ-circle {
       background: var(--pink-grad);
@@ -1493,8 +1500,16 @@
 
     .nav-btn span.ico { font-size: 1.2rem; }
     .nav-btn.active {
-      background: var(--pink-grad);
-      color: #FFFFFF;
+      background: transparent;
+      color: var(--pink);
+    }
+    .nav-btn.active::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--pink);
+      margin-top: 2px;
     }
 
     .nav-dot {
@@ -1547,6 +1562,181 @@
       margin-top: 10px;
       font-weight: 600;
     }
+
+    /* ===== LUXURY CUSTOMER HOME REDESIGN & NOTIFICATIONS ===== */
+    .cust-greeting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cust-hello {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      line-height: 1.15;
+    }
+    .notif-enable-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(233, 30, 99, 0.14);
+      border: 1px solid rgba(233, 30, 99, 0.45);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+      color: #FFFFFF;
+    }
+    .notif-enable-btn {
+      background: var(--pink-grad);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .next-session-strip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(90deg, #1E141C 0%, #2C1826 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 0.75rem;
+      color: #FFFFFF;
+    }
+    .next-session-strip button {
+      background: none;
+      border: none;
+      color: #FF75A0;
+      font-weight: 700;
+      font-size: 0.74rem;
+      cursor: pointer;
+      white-space: nowrap;
+      padding: 0;
+    }
+    .sig-hero-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(110deg, #120C14 40%, rgba(18,12,20,0.35) 100%),
+                  var(--hero-bg-img, url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80')) right center / cover no-repeat;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .sig-hero-inner {
+      padding: 18px 16px 14px;
+      max-width: 72%;
+    }
+    .sig-hero-kicker {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+    .sig-hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.32rem;
+      color: var(--gold-dark);
+      margin: 4px 0 6px;
+      line-height: 1.2;
+    }
+    .sig-hero-desc {
+      font-size: 0.74rem;
+      color: #E8E8E8;
+      line-height: 1.4;
+      margin: 0 0 8px;
+    }
+    .sig-hero-trust {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      background: rgba(11, 11, 15, 0.84);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px;
+      font-size: 0.68rem;
+      color: #E8E8E8;
+      white-space: nowrap;
+      overflow-x: auto;
+    }
+    .excl-slider {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .excl-slider::-webkit-scrollbar { display: none; }
+    .excl-card {
+      min-width: 148px;
+      max-width: 148px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+    }
+    .excl-img {
+      position: relative;
+      height: 112px;
+      background: #241720;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      overflow: hidden;
+    }
+    .excl-img img { width: 100%; height: 100%; object-fit: cover; }
+    .excl-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(11, 11, 15, 0.84);
+      color: var(--gold-light);
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(212,175,55,0.4);
+    }
+    .excl-body { padding: 8px 9px; }
+    .excl-title { font-size: 0.8rem; font-weight: 700; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .excl-row { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; font-size: 0.74rem; }
+    .excl-book-btn { background: none; border: none; color: #FF75A0; font-size: 0.7rem; font-weight: 700; padding: 0; cursor: pointer; }
+    .quick-tiles-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .q-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 4px;
+      text-align: center;
+      cursor: pointer;
+      color: #FFFFFF;
+      font-family: inherit;
+    }
+    .q-tile span.ico { display: block; font-size: 1.35rem; margin-bottom: 3px; }
+    .q-tile span.lbl { font-size: 0.67rem; font-weight: 600; color: var(--text-muted); }
   </style>
 </head>
 <body>
@@ -1865,6 +2055,11 @@
             <button type="button" id="markAllReadBtn" class="btn-sm btn-gold">Mark All Read</button>
           </h3>
 
+          <div class="notif-enable-bar" id="artistNotifEnableBar">
+            <span>🔔 Enable live new booking &amp; chat alerts</span>
+            <button type="button" class="notif-enable-btn" onclick="document.getElementById('enableNotifBtn')?.click()">Allow Alerts</button>
+          </div>
+
           <div class="bk-segment-tabs" id="adminBookingSegmentTabs">
             <button type="button" class="bk-seg-btn active" data-bk-seg="all">All Bookings</button>
             <button type="button" class="bk-seg-btn" data-bk-seg="studio">🏢 Direct Studio</button>
@@ -2061,8 +2256,20 @@
           </div>
         </div>
 
-        <!-- MORE SECTION 1: ADD / EDIT SERVICE -->
+        <!-- MORE SECTION 1: HERO BANNER PHOTO + ADD / EDIT SERVICE -->
         <div id="more-panel-services" class="more-panel" style="display:none;">
+          <div class="card">
+            <h3 class="card-title">🖼️ Customer Home Hero Banner Photo</h3>
+            <p style="font-size:0.76rem; color:var(--text-muted); margin-top:-6px;">
+              Upload a Bridal / Studio photo to display on the Customer Home Hero Card.
+            </p>
+            <input type="file" id="heroBannerUploadInput" accept="image/*" style="padding:9px; margin-bottom:10px;" />
+            <div id="heroBannerPreviewWrap" style="display:none; align-items:center; gap:10px;">
+              <img id="heroBannerPreviewImg" src="" alt="Hero Banner" style="width:96px; height:64px; border-radius:12px; object-fit:cover; border:1.5px solid var(--gold-dark);" />
+              <button type="button" id="resetHeroBannerBtn" class="btn-sm btn-red">↺ Reset Default</button>
+            </div>
+          </div>
+
           <div class="card">
             <h3 class="card-title">💄 Add / Edit Services & Packages</h3>
             <form id="addServiceForm">
@@ -2281,6 +2488,14 @@
                 <input type="text" id="occNameInput" placeholder="e.g. Haldi, Mehndi, Bridal..." required maxlength="30" />
                 <input type="text" id="occIconInput" placeholder="Emoji" value="✨" maxlength="4" style="text-align:center;" />
               </div>
+              <div class="field-group" style="margin-bottom:8px;">
+                <label for="occImageUploadInput" style="font-size:0.76rem;">Circle Photo (Optional — replaces emoji)</label>
+                <input type="file" id="occImageUploadInput" accept="image/*" style="padding:8px; font-size:0.82rem;" />
+                <div id="occImgPreviewWrap" style="display:none; margin-top:6px; align-items:center; gap:8px;">
+                  <img id="occImgPreview" src="" alt="Occasion" style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:1.5px solid var(--pink);" />
+                  <button type="button" id="removeOccImgBtn" class="btn-sm btn-red" style="padding:4px 8px; font-size:0.72rem;">Remove</button>
+                </div>
+              </div>
               <div style="display:flex; gap:8px; align-items:center;">
                 <button type="submit" id="occSubmitBtn" class="btn-primary" style="padding:10px 14px;">+ Add Occasion</button>
                 <button type="button" id="occCancelEditBtn" class="btn-sm btn-red" style="display:none; padding:10px 14px;">Cancel</button>
@@ -2310,18 +2525,28 @@
       </section>
 
       <!-- ============================================================
-           CUSTOMER TAB 1: HOME
+           CUSTOMER TAB 1: HOME (LUXURY REDESIGN)
            ============================================================ -->
       <section id="view-cust-book" class="tab-view">
-        <div class="cust-top-bar">
-          <div class="cust-loc-pill">📍 Rajajipuram, Lucknow</div>
+        <!-- Push Notification Enable Bar (Auto-hides once granted) -->
+        <div class="notif-enable-bar" id="notifEnableBar">
+          <span>🔔 Get WhatsApp-style booking &amp; chat alerts</span>
+          <button type="button" class="notif-enable-btn" id="enableNotifBtn">Allow Alerts</button>
+        </div>
+
+        <!-- Greeting & Coins Row -->
+        <div class="cust-greeting-row">
+          <div>
+            <div class="cust-hello">Hello, <span id="custGreetingName">Guest</span>! ✨</div>
+            <div class="cust-loc-pill" style="font-size:0.76rem; color:var(--text-muted);">📍 Rajajipuram, Lucknow</div>
+          </div>
           <button type="button" class="cust-coins-pill" id="topCoinsBadge">
-            🪙 <span id="topCoinsCount">0</span> Coins
+            🪙 <span id="topCoinsCount">0</span> Coins +
           </button>
         </div>
 
         <div class="field-group" style="margin-bottom:9px;">
-          <input type="search" id="custServiceSearch" placeholder="🔍 Search packages, occasions or looks..." />
+          <input type="search" id="custServiceSearch" placeholder="🔍 Search bridal, party looks, hair, skin..." />
         </div>
 
         <div class="sec-head">
@@ -2330,33 +2555,49 @@
         </div>
         <div class="occasions-row" id="occasionsRow"></div>
 
-        <div class="cust-hero-banner">
-          <span class="cust-hero-badge">✨ Luxury Beauty Studio</span>
-          <h2 class="cust-hero-title">A look for every occasion</h2>
-          <p class="cust-hero-sub">Bridal glam, party looks and more, by Samarthika — at studio or your venue.</p>
-          <button type="button" class="btn-sm btn-gold" id="bannerExploreBtn">Explore Looks & Packages →</button>
+        <!-- Live Next Session Bar -->
+        <div class="next-session-strip" id="nextSessionStrip">
+          <span id="nextSessionText">⏳ Next Session: Upcoming</span>
+          <button type="button" id="nextSessionTrackBtn">View Live Tracking →</button>
         </div>
 
-        <div class="studio-card">
-          <div class="studio-top">
-            <img src="icon-512.png" alt="Surika's Glam Up" class="studio-avatar" />
-            <div style="flex:1; min-width:0;">
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
-                <strong style="font-size:1rem; color:var(--gold-dark);">Surika's Glam Up</strong>
-                <span class="avail-pill">● Available for bookings</span>
-              </div>
-              <div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">
-                📍 Rajajipuram, Lucknow • By Samarthika
-              </div>
-              <div style="font-size:0.74rem; color:#FF8EB2; font-weight:600; margin-top:3px;">
-                🏠 At your venue &nbsp;•&nbsp; 💄 Studio appointments
-              </div>
+        <!-- Samarthika's Signature Hero Banner -->
+        <div class="sig-hero-card" id="sigHeroCard">
+          <div class="sig-hero-inner">
+            <div class="sig-hero-kicker">✨ Samarthika's Signature</div>
+            <h2 class="sig-hero-title">Bridal HD Luxury Glam</h2>
+            <p class="sig-hero-desc">Flawless HD makeup, hair design &amp; draping by Samarthika. At your venue or our luxury studio.</p>
+            <div style="font-size:0.76rem; font-weight:700; color:#FFFFFF; margin-bottom:10px;">
+              ⭐ <span id="heroAvgRating">4.9</span> <span style="color:var(--text-muted); font-weight:400;" id="heroRevCount">(140+ Reviews)</span>
             </div>
+            <button type="button" class="btn-sm btn-gold" id="bannerExploreBtn" style="padding:9px 15px; border-radius:12px;">Book Appointment →</button>
+          </div>
+          <div class="sig-hero-trust">
+            <span>✨ MAC &amp; Huda Beauty</span>
+            <span>|</span>
+            <span>🏠 At-Venue Available</span>
+            <span>|</span>
+            <span>🔒 Sanitized Kit</span>
           </div>
         </div>
 
+        <!-- Exclusive Services Horizontal Slider -->
         <div class="sec-head">
-          <h3>Services & Packages</h3>
+          <h3>Exclusive Services</h3>
+          <button type="button" class="sec-link" onclick="document.querySelector('[data-tab=cust-explore]').click()">See All ></button>
+        </div>
+        <div class="excl-slider" id="exclusiveServicesSlider"></div>
+
+        <!-- 4 Quick Action Tiles -->
+        <div class="quick-tiles-4">
+          <button type="button" class="q-tile" data-qocc="Skin & Hair"><span class="ico">🧖🏻‍♀️</span><span class="lbl">Facial &amp; Spa</span></button>
+          <button type="button" class="q-tile" data-qocc="Party"><span class="ico">💅🏻</span><span class="lbl">Nail Art</span></button>
+          <button type="button" class="q-tile" data-qocc="Bridal"><span class="ico">💇🏻‍♀️</span><span class="lbl">Hair Styling</span></button>
+          <button type="button" class="q-tile" onclick="document.getElementById('bookingFormCard').scrollIntoView({behavior:'smooth'})"><span class="ico">🎁</span><span class="lbl">Offers</span></button>
+        </div>
+
+        <div class="sec-head">
+          <h3>Services &amp; Packages</h3>
           <span style="font-size:0.75rem; color:var(--text-muted);" id="pkgFilterLabel">All Packages</span>
         </div>
         <div id="customerServicesGrid"></div>
@@ -2681,11 +2922,11 @@
       "Salary", "Marketing", "Other"
     ];
     const DEFAULT_OCCASIONS = [
-      { id: "occ_bridal", name: "Bridal", icon: "👰🏻‍♀️", active: true },
-      { id: "occ_eng", name: "Engagement", icon: "💍", active: true },
-      { id: "occ_party", name: "Party", icon: "🎉", active: true },
-      { id: "occ_rec", name: "Reception", icon: "👑", active: true },
-      { id: "occ_skin", name: "Skin & Hair", icon: "💆🏻‍♀️", active: true }
+      { id: "occ_bridal", name: "Bridal", icon: "👰🏻‍♀️", active: true, image: "" },
+      { id: "occ_eng", name: "Engagement", icon: "💍", active: true, image: "" },
+      { id: "occ_party", name: "Party", icon: "🎉", active: true, image: "" },
+      { id: "occ_rec", name: "Reception", icon: "👑", active: true, image: "" },
+      { id: "occ_skin", name: "Skin & Hair", icon: "💆🏻‍♀️", active: true, image: "" }
     ];
     const DEFAULT_SERVICES = [
       { id: "s1", name: "Bridal HD Makeup", price: 8000, duration: "2 hr", occasion: "Bridal", makeupType: "HD", desc: "Brands: MAC • Huda Beauty | Hairstyle & draping included" },
@@ -2711,7 +2952,8 @@
       welcomeCoins: 50,
       referralCoins: 100,
       bookingRewardCoins: 50,
-      maxRedeemPct: 25
+      maxRedeemPct: 25,
+      heroBannerImage: ""
     };
     let currentRole = "customer";
     let superAdminUid = "";
@@ -2740,6 +2982,7 @@
     let initialBookingsLoaded = false;
     let deferredInstallPrompt = null;
     let currentServiceImageBase64 = "";
+    let currentOccImageBase64 = "";
     let selectedReviewStars = 5;
 
     const $ = (id) => document.getElementById(id);
@@ -2802,6 +3045,59 @@
       } catch (e) {}
     }
 
+    /* ===== WHATSAPP / INSTAGRAM STYLE NOTIFICATIONS ===== */
+    function checkNotificationBar() {
+      const show = ("Notification" in window) && Notification.permission === "default";
+      if ($("notifEnableBar")) $("notifEnableBar").style.display = show ? "flex" : "none";
+      if ($("artistNotifEnableBar")) $("artistNotifEnableBar").style.display = (show && currentRole === "artist") ? "flex" : "none";
+    }
+
+    $("enableNotifBtn")?.addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        showToast("⚠️ Notifications not supported on this browser");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      checkNotificationBar();
+      if (perm === "granted") {
+        showToast("🔔 Notifications enabled! You'll get live booking alerts.");
+        try {
+          new Notification("Surika's Glam Up", {
+            body: "Live booking & chat alerts are now active!",
+            icon: "icon-192.png"
+          });
+        } catch (e) {}
+      }
+    });
+
+    function triggerNativeNotification(title, body, targetTab) {
+      playNotificationSound();
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          const n = new Notification(title, { body, icon: "icon-192.png", badge: "icon-192.png" });
+          n.onclick = () => {
+            window.focus();
+            if (targetTab) switchTab(targetTab);
+            n.close();
+          };
+        } catch (e) {}
+      }
+    }
+
+    function applyHeroBannerToUI(url) {
+      const card = $("sigHeroCard");
+      const wrap = $("heroBannerPreviewWrap");
+      const img = $("heroBannerPreviewImg");
+      if (card) {
+        if (url) card.style.setProperty("--hero-bg-img", `url('${url}')`);
+        else card.style.removeProperty("--hero-bg-img");
+      }
+      if (wrap && img) {
+        if (url) { img.src = url; wrap.style.display = "flex"; }
+        else { img.src = ""; wrap.style.display = "none"; }
+      }
+    }
+
     function getChatSenderTag(m) {
       if (m.senderRole === "artist" || m.sender === "artist") {
         return `Artist ${(m.senderName || "Partner").trim()}`;
@@ -2825,6 +3121,7 @@
         $("referralBannerInSignup").style.display = "block";
       }
       renderOccasionControls();
+      checkNotificationBar();
     });
 
     function updateSyncBadge(fromCache = false) {
@@ -2851,12 +3148,51 @@
     });
 
     /* ============================================================
+       HERO BANNER & OCCASION CIRCLE IMAGE UPLOADS
+       ============================================================ */
+    $("heroBannerUploadInput")?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      showToast("⏳ Uploading Hero Banner...");
+      const b64 = await compressServiceImage(file);
+      if (!b64) return;
+      await setDoc(CONFIG_DOC, { heroBannerImage: b64 }, { merge: true });
+      applyHeroBannerToUI(b64);
+      showToast("✅ Hero Banner updated for all customers!");
+    });
+
+    $("resetHeroBannerBtn")?.addEventListener("click", async () => {
+      await setDoc(CONFIG_DOC, { heroBannerImage: "" }, { merge: true });
+      applyHeroBannerToUI("");
+      if ($("heroBannerUploadInput")) $("heroBannerUploadInput").value = "";
+      showToast("↺ Hero Banner reset to default");
+    });
+
+    $("occImageUploadInput")?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      showToast("⏳ Processing circle photo...");
+      currentOccImageBase64 = await compressServiceImage(file);
+      if (currentOccImageBase64) {
+        $("occImgPreview").src = currentOccImageBase64;
+        $("occImgPreviewWrap").style.display = "flex";
+        showToast("✅ Circle photo ready—click Add/Update");
+      }
+    });
+
+    $("removeOccImgBtn")?.addEventListener("click", () => {
+      currentOccImageBase64 = "";
+      if ($("occImageUploadInput")) $("occImageUploadInput").value = "";
+      if ($("occImgPreviewWrap")) $("occImgPreviewWrap").style.display = "none";
+    });
+
+    /* ============================================================
        DYNAMIC OCCASION CATEGORIES (ADMIN + CUSTOMER SYNC)
        ============================================================ */
     function renderOccasionControls() {
       const activeOccs = occasionCategories.filter((o) => o.active !== false);
 
-      // 1. Customer Home Row
+      // 1. Customer Home Row (Supports uploaded circle photos)
       const homeRow = $("occasionsRow");
       if (homeRow) {
         homeRow.innerHTML =
@@ -2866,7 +3202,7 @@
           </button>` +
           activeOccs.map((o) => `
             <button type="button" class="occ-item ${selectedOccasionFilter === o.name ? "active" : ""}" data-occ="${escapeHTML(o.name)}">
-              <div class="occ-circle">${escapeHTML(o.icon || "✨")}</div>
+              <div class="occ-circle">${o.image ? `<img src="${o.image}" alt="${escapeHTML(o.name)}" />` : escapeHTML(o.icon || "✨")}</div>
               <span class="occ-label">${escapeHTML(o.name)}</span>
             </button>
           `).join("");
@@ -2919,7 +3255,10 @@
           return `
             <div class="entry-item" style="margin-bottom:8px; padding:10px 12px;">
               <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <span style="font-size:1.3rem;">${escapeHTML(o.icon || "✨")}</span>
+                ${o.image
+                  ? `<img src="${o.image}" alt="" style="width:36px; height:36px; border-radius:50%; object-fit:cover; border:1.5px solid var(--pink); flex-shrink:0;" />`
+                  : `<span style="font-size:1.3rem;">${escapeHTML(o.icon || "✨")}</span>`
+                }
                 <div>
                   <strong style="font-size:0.9rem;">${escapeHTML(o.name)}</strong>
                   <div style="font-size:0.72rem; color:${isAct ? "var(--income)" : "var(--warn)"};">
@@ -2954,6 +3293,13 @@
             $("editingOccId").value = target.id;
             $("occNameInput").value = target.name;
             $("occIconInput").value = target.icon || "✨";
+            currentOccImageBase64 = target.image || "";
+            if (currentOccImageBase64) {
+              $("occImgPreview").src = currentOccImageBase64;
+              $("occImgPreviewWrap").style.display = "flex";
+            } else {
+              $("occImgPreviewWrap").style.display = "none";
+            }
             $("occSubmitBtn").textContent = "💾 Update";
             $("occCancelEditBtn").style.display = "inline-block";
             $("occNameInput").focus();
@@ -2984,6 +3330,9 @@
       $("editingOccId").value = "";
       $("occNameInput").value = "";
       $("occIconInput").value = "✨";
+      currentOccImageBase64 = "";
+      if ($("occImageUploadInput")) $("occImageUploadInput").value = "";
+      if ($("occImgPreviewWrap")) $("occImgPreviewWrap").style.display = "none";
       $("occSubmitBtn").textContent = "+ Add Occasion";
       $("occCancelEditBtn").style.display = "none";
     });
@@ -2997,14 +3346,14 @@
 
       if (editId) {
         occasionCategories = occasionCategories.map((o) =>
-          o.id === editId ? { ...o, name, icon } : o
+          o.id === editId ? { ...o, name, icon, image: currentOccImageBase64 } : o
         );
       } else {
         if (occasionCategories.some((o) => o.name.toLowerCase() === name.toLowerCase())) {
           showToast("⚠️ This occasion already exists");
           return;
         }
-        occasionCategories.push({ id: "occ_" + Date.now(), name, icon, active: true });
+        occasionCategories.push({ id: "occ_" + Date.now(), name, icon, active: true, image: currentOccImageBase64 });
       }
       $("occCancelEditBtn").click();
       await saveOccasionsToCloud();
@@ -3197,6 +3546,7 @@
             referralCoins: 100,
             bookingRewardCoins: 50,
             maxRedeemPct: 25,
+            heroBannerImage: "",
             createdAt: serverTimestamp()
           });
           superAdminUid = user.uid;
@@ -3210,7 +3560,8 @@
             welcomeCoins: Number(cData.welcomeCoins ?? 50),
             referralCoins: Number(cData.referralCoins ?? 100),
             bookingRewardCoins: Number(cData.bookingRewardCoins ?? 50),
-            maxRedeemPct: Number(cData.maxRedeemPct ?? 25)
+            maxRedeemPct: Number(cData.maxRedeemPct ?? 25),
+            heroBannerImage: cData.heroBannerImage || ""
           };
         }
 
@@ -3242,7 +3593,8 @@
             welcomeCoins: Number(d.welcomeCoins ?? 50),
             referralCoins: Number(d.referralCoins ?? 100),
             bookingRewardCoins: Number(d.bookingRewardCoins ?? 50),
-            maxRedeemPct: Number(d.maxRedeemPct ?? 25)
+            maxRedeemPct: Number(d.maxRedeemPct ?? 25),
+            heroBannerImage: d.heroBannerImage || ""
           };
           applyStudioConfigToUI();
         });
@@ -3308,6 +3660,7 @@
           $("custDirectCallBtn").style.display = "none";
         }
       }
+      applyHeroBannerToUI(studioConfig.heroBannerImage || "");
       if (currentRole === "artist") {
         updateArtistProfileUI(currentUserProfile);
       }
@@ -3389,6 +3742,7 @@
       }
       applyStudioConfigToUI();
       renderOccasionControls();
+      checkNotificationBar();
     }
 
     function bindNavEvents() {
@@ -3651,7 +4005,6 @@
         list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
         bookings = list;
 
-        // Visible pending unassigned bookings count for artist
         const availableOrMine = bookings.filter((b) =>
           (!b.assignedArtistUid && b.status === "pending") ||
           b.assignedArtistUid === currentUser.uid
@@ -3660,7 +4013,11 @@
         updateNotificationBadges(unreadCount);
 
         if (newArrived) {
-          playNotificationSound();
+          triggerNativeNotification(
+            "New Booking Request — Surika's Glam Up",
+            `${newArrived.serviceName} (${formatINR(newArrived.price)}) • Tap to accept!`,
+            "admin-bookings"
+          );
           $("liveAlertText").textContent = `🔔 New Open Booking: ${newArrived.serviceName} (${formatINR(newArrived.price)})`;
           $("liveAlertBanner").style.display = "flex";
           showToast(`🔔 New Booking Available: ${newArrived.serviceName}`);
@@ -3806,7 +4163,6 @@
 
       const selectedArtistUid = filterSel.value;
 
-      // KPIs for selected artist (or all artists)
       const allArtistAssignedOrDone = bookings.filter((b) => {
         const isArtBk = b.assignedArtistUid || b.completedByRole === "artist";
         if (!isArtBk) return false;
@@ -3970,6 +4326,8 @@
 
       const avg = (approved.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) / approved.length).toFixed(1);
       if (badge) badge.textContent = `⭐ ${avg} (${approved.length} Reviews)`;
+      if ($("heroAvgRating")) $("heroAvgRating").textContent = avg;
+      if ($("heroRevCount")) $("heroRevCount").textContent = `(${approved.length} Reviews)`;
 
       box.innerHTML = approved.slice(0, 10).map((r) => {
         const stars = "★".repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
@@ -4213,7 +4571,11 @@
         updateNotificationBadges(unreadCount);
 
         if (newArrived) {
-          playNotificationSound();
+          triggerNativeNotification(
+            "New Booking — Surika's Glam Up",
+            `${newArrived.customerName} (${newArrived.serviceName} - ${formatINR(newArrived.price)})`,
+            "admin-bookings"
+          );
           $("liveAlertText").textContent = `🔔 New Booking: ${newArrived.customerName} (${newArrived.serviceName} - ${formatINR(newArrived.price)})`;
           $("liveAlertBanner").style.display = "flex";
           showToast(`🔔 New Booking: ${newArrived.customerName}`);
@@ -4415,7 +4777,6 @@
       let listToRender = bookings;
 
       if (currentRole === "artist") {
-        // Smart Visibility: Artists see ONLY unassigned pending bookings OR bookings assigned to THEM
         listToRender = bookings.filter((b) =>
           (!b.assignedArtistUid && b.status === "pending") ||
           b.assignedArtistUid === currentUser.uid
@@ -4474,7 +4835,6 @@
           commPreviewBadge += `<div style="font-size:0.76rem; color:var(--income); font-weight:600; margin-top:3px;">💰 Your Commission (${myPct}%): ${formatINR(estComm)}</div>`;
         }
 
-        // Privacy: Hide customer phone/address from artists until accepted
         const showFullCustomerInfo = currentRole === "admin" || isAssignedToMe || b.completedByUid === currentUser.uid;
 
         return `
@@ -5247,12 +5607,67 @@
 
     function updateCustomerWalletUI(userData) {
       const coins = Number(userData?.coins) || 0;
+      const firstName = (userData?.name || "Guest").trim().split(" ")[0];
+      if ($("custGreetingName")) $("custGreetingName").textContent = firstName;
       if ($("topCoinsCount")) $("topCoinsCount").textContent = coins;
       if ($("walletCoinsBig")) $("walletCoinsBig").textContent = coins;
       if ($("profCustName")) $("profCustName").textContent = userData?.name || "-";
       if ($("profCustEmail")) $("profCustEmail").textContent = currentUser?.email || "-";
       if ($("profCustPhone")) $("profCustPhone").textContent = userData?.phone || "-";
+      updateNextSessionBar();
       recalculateBookingSummary();
+    }
+
+    function updateNextSessionBar() {
+      const strip = $("nextSessionStrip");
+      const txt = $("nextSessionText");
+      if (!strip || !txt) return;
+      const activeBk = bookings.find((b) => b.status !== "completed" && b.status !== "cancelled");
+      if (!activeBk) { strip.style.display = "none"; return; }
+      strip.style.display = "flex";
+      const stLabel = String(activeBk.status || "pending").toUpperCase();
+      txt.textContent = `⏳ Next Session: ${activeBk.date} • ${stLabel}`;
+    }
+
+    $("nextSessionTrackBtn")?.addEventListener("click", () => switchTab("cust-mybookings"));
+
+    document.querySelectorAll(".q-tile[data-qocc]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedOccasionFilter = btn.dataset.qocc;
+        renderOccasionControls();
+        renderCustomerServicesGrid();
+        $("customerServicesGrid")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+
+    function renderExclusiveSlider() {
+      const slider = $("exclusiveServicesSlider");
+      if (!slider) return;
+      const badges = ["⭐ Top Choice", "✨ Best Seller", "👑 Royal"];
+      slider.innerHTML = services.slice(0, 6).map((s, i) => `
+        <div class="excl-card">
+          <div class="excl-img">
+            ${s.image ? `<img src="${s.image}" alt="${escapeHTML(s.name)}" loading="lazy" />` : `<span>💄</span>`}
+            ${i < 3 ? `<span class="excl-badge">${badges[i]}</span>` : ""}
+          </div>
+          <div class="excl-body">
+            <div class="excl-title">${escapeHTML(s.name)}</div>
+            <div class="excl-row">
+              <strong style="color:var(--gold-dark);">${formatINR(s.price)}</strong>
+              <button type="button" class="excl-book-btn" data-excl-id="${escapeHTML(s.id)}">Book Similar ></button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      slider.querySelectorAll("[data-excl-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedServiceId = btn.dataset.exclId;
+          renderCustomerServicesGrid();
+          recalculateBookingSummary();
+          $("bookingFormCard")?.scrollIntoView({ behavior: "smooth" });
+        });
+      });
     }
 
     function startCustomerStreams() {
@@ -5301,11 +5716,12 @@
         }
 
         if (hasNewStudioMsg && activeTab !== "cust-mybookings") {
-          playNotificationSound();
+          triggerNativeNotification("Surika's Glam Up", "New booking update or chat message received!", "cust-mybookings");
           $("liveAlertText").textContent = "💬 New update or message from Surika's Glam Up!";
           $("liveAlertBanner").style.display = "flex";
         }
 
+        updateNextSessionBar();
         renderCustomerBookingsList();
       }));
 
@@ -5321,7 +5737,9 @@
 
     $("bkTime").addEventListener("change", recalculateBookingSummary);
 
-    $("bannerExploreBtn").addEventListener("click", () => switchTab("cust-explore"));
+    $("bannerExploreBtn").addEventListener("click", () => {
+      $("bookingFormCard")?.scrollIntoView({ behavior: "smooth" });
+    });
     $("topCoinsBadge").addEventListener("click", () => switchTab("cust-help"));
     $("custServiceSearch").addEventListener("input", renderCustomerServicesGrid);
 
@@ -5337,6 +5755,8 @@
           String(s.occasion || "").toLowerCase().includes(q);
         return occMatch && searchMatch;
       });
+
+      renderExclusiveSlider();
 
       if (!filteredList.length) {
         grid.innerHTML = `<div class="empty-state">No packages found in this category.</div>`;
@@ -6246,7 +6666,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=15").then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=16").then((reg) => reg.update()).catch(() => {});
       });
     }
   </script>
